@@ -1,0 +1,41 @@
+/* TASA 簡報風格（依 TASA-MR 簡報模板 16:9 中文版）
+   白底內文頁：頂端深藍細線＋左上標題＋右上 TASA 標誌；封面/章節/感謝頁：藍底白字 */
+:root {
+  --tasa: #002B8A;        /* 主色 深藍 dk2/accent1 */
+  --tasa-2: #1f4fb8;      /* 主色較亮 */
+  --tasa-light: #e8eefb;  /* 淺藍底 */
+  --purple: #9240F2;      /* accent2 */
+  --red: #FF3A41;         /* accent3 */
+  --orange: #FFA200;      /* accent4 */
+  --green: #1C9F47;       /* accent5 */
+  --teal: #2F8083;        /* accent6 */
+  --link: #F55105;        /* hlink */
+  --ink: #1d2433;         /* 內文 */
+  --muted: #5b6478;
+  --line: #d5dcea;
+  --font: "Microsoft JhengHei", "微軟正黑體", "Noto Sans TC", "PingFang TC", sans-serif;
+}
+
+/* ===== 資訊圖表頁面（1600×900 固定畫布）===== */
+.info-page {
+  width: 1600px; height: 900px; box-sizing: border-box; position: relative; overflow: hidden;
+  background: #fff; color: var(--ink); font-family: var(--font);
+  padding: 150px 60px 56px;  /* 內容區：x 60–1540, y 150–844 */
+}
+.info-page::before { /* 頂端深藍細線 */
+  content: ""; position: absolute; left: 56px; right: 56px; top: 44px; height: 3px; background: var(--tasa);
+}
+.info-page .info-logo { position: absolute; right: 60px; top: 58px; height: 30px; }
+.info-page .info-title {
+  position: absolute; left: 60px; top: 56px; margin: 0; font-size: 34px; font-weight: 800; color: var(--tasa); letter-spacing: 1px;
+}
+.info-page .info-kicker {
+  position: absolute; left: 60px; top: 100px; font-size: 18px; color: var(--muted);
+}
+.info-page .info-foot {
+  position: absolute; left: 60px; right: 60px; bottom: 18px; font-size: 14px; color: var(--muted);
+  display: flex; justify-content: space-between;
+}
+.chip { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 15px; font-weight: 700; color: #fff; background: var(--tasa); }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 4px 14px rgba(0,43,138,.08); }
+.card-top { border-top: 6px solid var(--tasa); }

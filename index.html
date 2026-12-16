@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>衛星飛行操作｜衛星科技與工程導論</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.css">
+<link rel="stylesheet" href="assets/tasa.css">
+<link rel="stylesheet" href="assets/deck.css">
+<script src="https://cdn.jsdelivr.net/npm/wordcloud@1.2.2/src/wordcloud2.min.js"></script>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- ================= 開場 ================= -->
+<!-- 1 封面 -->
+<section class="b" data-background-color="#002B8A" data-background-image="images/bg_cover.jpg" data-background-opacity="0.75">
+  <div class="cover">
+    <div class="tag">衛星科技與工程導論</div>
+    <h1>衛星飛行操作</h1>
+    <div class="line"></div>
+    <p>Satellite Flight Operations</p>
+    <p>從一次通聯，看懂衛星在太空的每一天</p>
+    <p style="margin-top:40px;font-size:24px;opacity:.8">國家太空中心 TASA｜3 小時課程</p>
+  </div>
+  <aside class="notes">開場 2 分鐘：自我介紹、說明今天三節課的節奏。</aside>
+</section>
+
+<!-- 2 破冰文字雲 -->
+<section class="w" id="slide-wc-icebreaker" data-wc="icebreaker">
+  <h2>衛星發射成功後，接下來呢？</h2>
+  <div class="sub">掃 QR Code，輸入一個詞：你覺得「發射後」最重要的事是什麼？</div>
+  <div style="display:grid;grid-template-columns:340px 1fr;gap:30px;margin-top:10px">
+    <div style="text-align:center">
+      <img class="qr" src="images/qr_wc_icebreaker.png" alt="QR code">
+      <p style="font-size:22px;margin:10px 0 4px">手機掃碼作答</p>
+      <p style="font-size:20px;color:var(--muted)"><span class="live">LIVE</span>　已收到 <b class="wc-total">0</b> 個詞</p>
+      <div class="callout blue" style="font-size:20px;text-align:left;margin-top:14px">斷線的風箏？太空垃圾？<br>還是……有人一直在照顧它？</div>
+    </div>
+    <div class="wc-box"><canvas width="1100" height="600"></canvas><div class="wc-empty">等待第一個答案…</div></div>
+  </div>
+  <aside class="notes">約 5 分鐘。收集後點出：衛星不是放出去就不管，地面每天都在「照顧」它——這就是飛行操作。</aside>
+</section>
+
+<!-- 3 學習目標 -->
+<section class="w">
+  <h2>本單元學習目標</h2>
+  <div class="sub">上完這 3 小時，你應該能夠……</div>
+  <div class="g4" style="margin-top:20px">
+    <div class="c t"><div class="ico" data-i="book"></div><h3>說出</h3>衛星任務三大部分，以及地面操控系統的組成與分工</div>
+    <div class="c t p"><div class="ico" data-i="orbit"></div><h3>解釋</h3>軌道高度、週期與通聯（AOS/LOS）的關係，以及遙控遙測鏈路</div>
+    <div class="c t o"><div class="ico" data-i="tool"></div><h3>應用</h3>依遙測數值與保護門檻，判斷衛星狀態與該採取的操作</div>
+    <div class="c t g"><div class="ico" data-i="bulb"></div><h3>分析・評鑑</h3>FDIR 與冗餘設計的理由，並在衛星概念設計時納入「可操作性」</div>
+  </div>
+  <div class="callout blue" style="margin-top:34px">課後：依自己的程度選讀導讀報告 A（基礎）／B（進階）／C（挑戰），並完成 10 題線上測驗。</div>
+</section>
+
+<!-- 4 議程 -->
+<section class="w">
+  <h2>今日議程</h2>
+  <div class="sub">三節課・12 個重點・每個重點一張資訊圖表</div>
+  <table class="tb" style="margin-top:10px">
+    <tr><th style="width:200px">時段</th><th style="width:420px">主題</th><th>重點</th></tr>
+    <tr><td>第一節 50 分</td><td>任務、軌道與通聯</td><td>① 衛星計畫三大部分　② 軌道高度與週期</td></tr>
+    <tr><td>第二節 50 分</td><td>地面系統、TT&amp;C 與發射初期</td><td>③ 地面操控系統　④ 操控中心五大工作　⑤ TT&amp;C 鏈路　⑥ 一次通聯　⑦ 第一次接觸</td></tr>
+    <tr><td>第三節 50 分</td><td>次系統、異常處理、酬載與趨勢</td><td>⑧ 次系統監控　⑨ 推進與軌道維持　⑩ FDIR　⑪ 酬載資料流　⑫ 趨勢分析</td></tr>
+    <tr><td>最後 10 分</td><td>情境演練＋測驗</td><td>掃 QR Code 作答，系統記錄學號與成績</td></tr>
+  </table>
+</section>
+
+<!-- ================= Part 1 ================= -->
+<!-- 5 章節 -->
+<section class="b" data-background-color="#002B8A" data-background-image="images/bg_leop.jpg" data-background-opacity="0.6">
+  <div class="chapter"><div class="no">01</div><h1>衛星任務與軌道</h1><p>衛星為什麼不會掉下來？什麼時候才「看得到」它？</p></div>
+</section>
+
+<!-- 6 INFO01 -->
+<section class="info"><img class="full" src="infographics/info01.png" alt="資訊圖表：衛星計畫三大部分">
+  <aside class="notes">重點①：空中、發射、地面三部分。飛行操作屬於地面部分：衛星監控、操作、資料接收與處理。</aside>
+</section>
+
+<!-- 7 台灣衛星計畫演進 -->
+<section class="w">
+  <h2>台灣衛星計畫演進</h2>
+  <div class="sub">從委託合作到自主研製，操控中心也一路升級</div>
+  <div class="g5" style="margin-top:10px">
+    <div class="c t"><h3>福衛一號</h3>1999–2004<br>科學實驗<br>600 km・96.7 分</div>
+    <div class="c t"><h3>福衛二號</h3>2004–2016<br>遙測／科學<br>891 km 太陽同步</div>
+    <div class="c t p"><h3>福衛三號</h3>2006–2020<br>6 顆微衛星<br>氣象／掩星觀測</div>
+    <div class="c t o"><h3>福衛五號</h3>2017–<br>首顆自製遙測衛星<br>720 km・2 m/4 m</div>
+    <div class="c t g"><h3>福衛七號</h3>2019–<br>6 顆・台美合作<br>掩星觀測</div>
+  </div>
+  <div class="g3" style="margin-top:24px">
+    <div class="c"><b>操控中心沿革</b><br>1993–2013：FS-1/2/3<br>2013–2019：FS-5/7<br>2019–：太空三期計畫</div>
+    <div class="c"><b>研製中／新任務</b><br>獵風者 Triton（GNSS-R）<br>福衛八號（光學）・福衛九號（SAR）<br>B5G 通訊衛星</div>
+    <div class="c"><b>機構</b><br>1991 籌備處成立<br>2023 升格行政法人<br>Taiwan Space Agency（TASA）</div>
+  </div>
+  <div class="src">資料來源：衛星地面操控系統於衛星任務之應用</div>
+</section>
+
+<!-- 8 福衛八號 -->
+<section class="w">
+  <h2>今天的主角：福衛八號星系</h2>
+  <div class="sub">先導型高解析度光學遙測衛星星系</div>
+  <div class="g4" style="margin-top:20px">
+    <div class="c"><div class="kpi">6+2<small>顆</small></div><div class="lbl">星系規模</div></div>
+    <div class="c"><div class="kpi">561<small>km</small></div><div class="lbl">太陽同步軌道高度</div></div>
+    <div class="c"><div class="kpi">1 / 2<small>m</small></div><div class="lbl">黑白 / 彩色解析度</div></div>
+    <div class="c"><div class="kpi">12<small>km</small></div><div class="lbl">刈幅</div></div>
+  </div>
+  <div class="g2" style="margin-top:26px">
+    <div class="c t"><h3>任務</h3><ul><li>全色＋多光譜（R、G、B、NIR、RE-1、RE-2）推掃式取像</li><li>國土安全、環境監控、防災勘災</li><li>驗證國產關鍵元件、建立通用衛星平台</li></ul></div>
+    <div class="c t o"><h3>操作現況</h3><ul><li>FS-8A：2025/11/29 由 Falcon 9 發射</li><li>FS-8A 的在軌經驗，已回饋到 FS-8B 的設計與操作程序</li><li>本課的操作實例多取自 FS-8B 訓練教材</li></ul></div>
+  </div>
+  <div class="src">資料來源：TASA 簡介、FS8B MDI</div>
+</section>
+
+<!-- 9 為什麼不會掉下來 -->
+<section class="w">
+  <h2>衛星為什麼不會掉下來？</h2>
+  <div class="sub">它一直在「掉」，只是同時往前飛得夠快</div>
+  <div class="g2" style="margin-top:10px;align-items:center">
+    <svg viewBox="0 0 600 520" style="width:100%;height:520px">
+      <circle cx="300" cy="300" r="150" fill="#e8eefb" stroke="#002B8A" stroke-width="3"/>
+      <text x="300" y="308" text-anchor="middle" font-size="28" fill="#002B8A" font-weight="700">地球</text>
+      <circle cx="300" cy="300" r="250" fill="none" stroke="#9240F2" stroke-width="3" stroke-dasharray="10 8"/>
+      <circle cx="300" cy="50" r="18" fill="#FFA200"/>
+      <line x1="300" y1="50" x2="470" y2="50" stroke="#1C9F47" stroke-width="5" marker-end="url(#a1)"/>
+      <line x1="300" y1="50" x2="300" y2="150" stroke="#FF3A41" stroke-width="5" marker-end="url(#a2)"/>
+      <text x="480" y="44" font-size="24" fill="#1C9F47" font-weight="700">速度</text>
+      <text x="312" y="140" font-size="24" fill="#FF3A41" font-weight="700">引力</text>
+      <defs><marker id="a1" markerWidth="10" markerHeight="10" refX="6" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1C9F47"/></marker>
+      <marker id="a2" markerWidth="10" markerHeight="10" refX="6" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#FF3A41"/></marker></defs>
+    </svg>
+    <div>
+      <div class="callout blue" style="font-size:30px"><b>萬有引力 ＝ 向心力</b><br>引力提供轉彎所需的力，衛星就沿軌道持續繞行</div>
+      <table class="tb" style="margin-top:24px">
+        <tr><th>宇宙速度</th><th>數值</th><th>意義</th></tr>
+        <tr><td>第一</td><td>約 8 km/s</td><td>繞地球飛行</td></tr>
+        <tr><td>第二</td><td>11.2 km/s</td><td>脫離地球</td></tr>
+        <tr><td>第三</td><td>16.7 km/s</td><td>脫離太陽系</td></tr>
+      </table>
+      <p style="font-size:22px;color:var(--muted)">人類第一顆人造衛星：蘇聯 Sputnik 1（1957.10.04）</p>
+    </div>
+  </div>
+  <div class="src">資料來源：衛星地面操控系統於衛星任務之應用</div>
+</section>
+
+<!-- 10 軌道分類 -->
+<section class="w">
+  <h2>軌道的分類</h2>
+  <div class="sub">看高度、看傾角，就知道衛星適合做什麼</div>
+  <div class="g2" style="margin-top:10px">
+    <table class="tb">
+      <tr><th>依高度</th><th>範圍</th><th>典型任務</th></tr>
+      <tr><td><b>LEO</b> 低軌</td><td>2000 km 以內</td><td>地球觀測（福衛）、低軌通訊</td></tr>
+      <tr><td><b>MEO</b> 中軌</td><td>2000～35786 km</td><td>GPS 等導航衛星</td></tr>
+      <tr><td><b>GEO</b> 同步</td><td>35,786 km</td><td>通訊、廣播、氣象</td></tr>
+      <tr><td><b>HEO</b> 高橢圓</td><td>35786 km 以上</td><td>特殊覆蓋需求</td></tr>
+    </table>
+    <div>
+      <div class="c t p" style="margin-bottom:18px"><h3>依傾角</h3><ul><li><b>繞極軌道</b>：經過南北兩極，可涵蓋全球</li><li><b>傾斜軌道</b>：依任務偏一個角度，如福衛七號 24°</li><li><b>赤道軌道</b>：靜止衛星，地面看起來不動</li></ul></div>
+      <div class="c t o"><h3>太陽同步軌道</h3>多在 600～800 km，每次經過同一地點的當地時間相同，光照條件一致，適合光學遙測（福衛五號、八號）</div>
+    </div>
+  </div>
+  <div class="src">資料來源：衛星地面操控系統於衛星任務之應用</div>
+</section>
+
+<!-- 11 INFO02 -->
+<section class="info"><img class="full" src="infographics/info02.png" alt="資訊圖表：軌道高度與週期">
+  <aside class="notes">重點②：561 km 約 1.6 小時一圈、一天約 15 圈。追問：那台灣的地面站一天能看到它幾次？引出「通聯」概念。</aside>
+</section>
+
+<!-- 12 AOS/LOS -->
+<section class="w">
+  <h2>通聯的語言：AOS、LOS 與軌道計數</h2>
+  <div class="sub">低軌衛星只有「飛過地面站上空」的幾分鐘才能聯絡</div>
+  <div class="flow" style="margin-top:20px;height:200px">
+    <div class="st"><b>AOS</b>Acquisition Of Signal<br>獲得衛星訊號</div><div class="ar">→</div>
+    <div class="st" style="flex:1.6;background:#fff7e6;border-color:var(--orange)"><b style="color:#c77e00">通聯中（Pass）</b>上傳指令・下載遙測・下載資料</div><div class="ar">→</div>
+    <div class="st"><b>LOS</b>Loss Of Signal<br>失去衛星訊號</div>
+  </div>
+  <div class="g2" style="margin-top:30px">
+    <div class="c t"><h3>操控資訊四要素</h3><ul><li>時間系統</li><li>地面站位置</li><li>AOS / LOS 時間</li><li>軌道繞行計數</li></ul></div>
+    <div class="c t g"><h3>軌道計數 Orbit Number</h3><ul><li>每次<b>向北通過赤道</b>（升交點 Ascending Node）加 1 軌</li><li>發射後到第一次通過升交點之前為<b>第 0 軌</b></li><li>操作紀錄、事件報告都用軌道號對時</li></ul></div>
+  </div>
+  <div class="src">資料來源：衛星地面操控系統於衛星任務之應用</div>
+</section>
+
+<!-- 13 時間系統與 TLE -->
+<section class="w">
+  <h2>時間系統與 TLE</h2>
+  <div class="sub">差一秒，衛星就差了 7 公里以上——時間是飛行操作的地基</div>
+  <div class="g2" style="margin-top:10px">
+    <div>
+      <table class="tb">
+        <tr><th>時間系統</th><th>說明</th></tr>
+        <tr><td>GMT / UT1</td><td>天文觀測時間</td></tr>
+        <tr><td>UTC（1972）</td><td>銫原子鐘時間</td></tr>
+        <tr><td>GPS 時間</td><td>自 1980-01-06 起算，以週數＋週內秒表示</td></tr>
+        <tr><td>閏秒</td><td>由 IERS 發布，修正 UTC 與 UT1 的差</td></tr>
+      </table>
+      <div class="callout red" style="margin-top:20px;font-size:22px">GPS 週數若只用 10 bits，每 1024 週歸零（1999、2019、2038…）；改 13 bits 可用到 2137 年。<br>FS-8B 的 GPS leap second 設為 18 秒。</div>
+    </div>
+    <div class="c t p"><h3>TLE 兩行軌道要素</h3>
+      <p style="margin:0 0 12px">一種軌道編碼方式，描述「某一曆元時刻」衛星的軌道根數，是全世界交換軌道資訊的通用格式。</p>
+      <pre style="font-size:21px;background:#f5f8fe;padding:14px;border-radius:10px;box-shadow:none;width:100%;margin:0">1 NNNNNU NNNNNAAA NNNNN.NNNNNNNN ...
+2 NNNNN NNN.NNNN NNN.NNNN NNNNNNN ...</pre>
+      <p style="font-size:22px;color:var(--muted);margin-top:12px">傾角、升交點赤經、離心率、近地點幅角、平近點角、平均運動……</p>
+    </div>
+  </div>
+  <div class="src">資料來源：衛星地面操控系統於衛星任務之應用、FS-8B AOCS 次系統設計與操作</div>
+  <aside class="notes">「差一秒差 7 公里」由軌道速度約 7.5 km/s 推得，可當課堂推算題。</aside>
+</section>
+
+<!-- 14 投票 -->
+<section class="w" id="slide-poll-orbit" data-poll="orbit">
+  <h2>概念檢核：動手猜猜看</h2>
+  <div class="sub">一顆 561 km 高的低軌衛星，一天大約繞地球幾圈？</div>
+  <div style="display:grid;grid-template-columns:340px 1fr;gap:40px;margin-top:10px">
+    <div style="text-align:center"><img class="qr" src="images/qr_poll_orbit.png" alt="QR code">
+      <p style="font-size:22px"><span class="live">LIVE</span>　已投 <b class="poll-total">0</b> 票</p>
+      <button class="poll-reveal" style="font-size:22px;padding:10px 24px;border-radius:10px;border:2px solid var(--tasa);background:#fff;color:var(--tasa);cursor:pointer">揭曉答案</button></div>
+    <div class="poll-bars" style="padding-top:20px"></div>
+  </div>
+  <aside class="notes">答案：約 15 圈（週期 1.60 小時，24 ÷ 1.6 = 15）。</aside>
+</section>
+
+<!-- ================= Part 2 ================= -->
+<!-- 15 章節 -->
+<section class="b" data-background-color="#002B8A" data-background-image="images/bg_ground.jpg" data-background-opacity="0.6">
+  <div class="chapter"><div class="no">02</div><h1>地面操控系統</h1><p>衛星在天上，照顧它的人在地上</p></div>
+</section>
+
+<!-- 16 INFO03 -->
+<section class="info"><img class="full" src="infographics/info03.png" alt="資訊圖表：地面操控系統架構">
+  <aside class="notes">重點③：SOCC 三中心、S 頻段站（中壢、台南）負責指令與健康資料；X 頻段站（新竹）收影像；海外站補足通聯機會。</aside>
+</section>
+
+<!-- 17 世界的飛控中心 -->
+<section class="w">
+  <h2>世界的飛行控制中心</h2>
+  <div class="sub">規模不同，核心任務一樣：24 小時看顧衛星</div>
+  <div class="g3" style="margin-top:20px">
+    <div class="c t"><h3>NASA ISS 飛控中心</h3>國際太空站飛行控制室，載人任務，全天候輪班</div>
+    <div class="c t p"><h3>ESA ESOC</h3>European Space Operations Centre，位於德國，負責歐洲太空總署任務操作</div>
+    <div class="c t o"><h3>TASA 衛星操控中心</h3>新竹科學園區總部，同時操作多顆福衛衛星，含任務控制、飛行動態、資料控制三中心</div>
+  </div>
+  <div class="callout blue" style="margin-top:34px">衛星操控中心的角色：<b>提供衛星進行操作與控制之系統</b>——操作人員、程序、軟體與天線站的整合。</div>
+  <div class="src">資料來源：衛星地面操控系統於衛星任務之應用</div>
+</section>
+
+<!-- 18 INFO04 -->
+<section class="info"><img class="full" src="infographics/info04.png" alt="資訊圖表：衛星操控中心五大工作">
+  <aside class="notes">重點④：任務操作、活動規劃、地面通訊、飛行動態分析、資料控制。強調 24/7/365 與資安。</aside>
+</section>
+
+<!-- 19 地面天線站 -->
+<section class="w">
+  <h2>地面天線站</h2>
+  <div class="sub">碟型天線＋自動追蹤：跟著衛星從地平線轉到另一邊</div>
+  <div class="g2" style="margin-top:10px">
+    <div class="c t"><h3>S 頻段站（中壢、台南）</h3>
+      <div class="kpi">8<small>m 碟型天線・3 軸控制</small></div>
+      <ul><li>上鏈 2025～2120 MHz：發送指令</li><li>下鏈 2200～2300 MHz：健康狀態與科學酬載資料</li></ul></div>
+    <div class="c t o"><h3>X 頻段站（新竹）</h3>
+      <div class="kpi">7.2<small>m 碟型天線・3 軸控制</small></div>
+      <ul><li>8025～8400 MHz</li><li>最高接收 600 Mbps（可升級）</li><li>遙測影像資料接收</li></ul></div>
+  </div>
+  <div class="g3" style="margin-top:24px">
+    <div class="c"><b>射頻系統</b><br>天線盤、饋電、功率放大器、低噪放大器</div>
+    <div class="c"><b>天線基座</b><br>伺服馬達、編碼器、極限開關、配重</div>
+    <div class="c"><b>自動追蹤</b><br>Step-Tracking、Monopulse tracking</div>
+  </div>
+  <div class="src">資料來源：衛星地面操控系統於衛星任務之應用</div>
+</section>
+
+<!-- 20 海外支援站 -->
+<section class="w">
+  <h2>海外支援站：為什麼要去南極、北極？</h2>
+  <div class="sub">台灣的站一天只看得到衛星幾次；關鍵時刻需要更多通聯機會</div>
+  <div class="g4" style="margin-top:20px">
+    <div class="c t"><h3>南極</h3>McMurdo</div>
+    <div class="c t"><h3>挪威</h3>Tromso</div>
+    <div class="c t"><h3>阿拉斯加</h3>Fairbanks</div>
+    <div class="c t"><h3>北極</h3>Svalbard</div>
+  </div>
+  <div class="g2" style="margin-top:26px">
+    <div class="c t g"><h3>什麼時候用？</h3><ul><li>發射與早期軌道（LEOP）</li><li>衛星緊急狀況</li><li>軌道轉換作業</li></ul></div>
+    <div class="c t p"><h3>怎麼取得？</h3><ul><li>委託服務</li><li>國際合作</li></ul><p style="font-size:22px;color:var(--muted);margin:8px 0 0">想一想：太陽同步軌道經過兩極附近，極區站為什麼特別有用？</p></div>
+  </div>
+  <div class="src">資料來源：衛星地面操控系統於衛星任務之應用</div>
+</section>
+
+<!-- 21 INFO05 -->
+<section class="info"><img class="full" src="infographics/info05.png" alt="資訊圖表：TT&C 通訊鏈路">
+  <aside class="notes">重點⑤：上行 32 kbps 固定；下行依模式 50k/250k/2M。問學生：為什麼安全模式下行反而較慢？（功率、天線指向、穩健性）</aside>
+</section>
+
+<!-- 22 數位訊號與 CCSDS -->
+<section class="w">
+  <h2>指令與遙測：數位通訊的規矩</h2>
+  <div class="sub">TC 往上、TM 往下，全部依國際標準 CCSDS 打包</div>
+  <div class="g3" style="margin-top:10px">
+    <div class="c t"><h3>遙控指令 TC</h3>地面 → 衛星<br>指令編碼、上鏈、需<b>身分驗證</b>，避免他人冒送指令</div>
+    <div class="c t g"><h3>遙測資料 TM</h3>衛星 → 地面<br>健康資料 SOH（預設 VC0+VC1）、事件報告、酬載資料</div>
+    <div class="c t p"><h3>虛擬通道 VC</h3>一條實體鏈路分成 7 個虛擬通道，不同資料各走各的</div>
+  </div>
+  <div class="g2" style="margin-top:24px">
+    <div class="c"><b>為什麼用數位訊號？</b><ul><li>容易儲存與傳送</li><li>容易偵錯與除錯</li><li>容易加密與解密</li><li>可直接由電腦處理</li></ul></div>
+    <div class="c"><b>FS-8B 的 TMTC 單元</b><ul><li>符合 CCSDS</li><li>Reed-Solomon 編碼（抗雜訊）</li><li>Pseudo-Randomizer（訊號擾頻）</li><li>指令身分驗證（Authentication）</li></ul></div>
+  </div>
+  <div class="src">資料來源：衛星地面操控系統於衛星任務之應用、FS8B CDH</div>
+</section>
+
+<!-- 23 INFO06 -->
+<section class="info"><img class="full" src="infographics/info06.png" alt="資訊圖表：一次通聯的操作閉環">
+  <aside class="notes">重點⑥：一次通聯只有幾分鐘，所有動作都要事先排好。</aside>
+</section>
+
+<!-- 24 衛星功課表 -->
+<section class="w">
+  <h2>衛星的功課表：任務規劃</h2>
+  <div class="sub">通聯時間有限、資源有限，所有活動都要事先排程、解衝突</div>
+  <div class="g2" style="margin-top:10px">
+    <div class="c t"><h3>操控中心日常</h3><ul><li>依衛星軌道，安排衛星功課表</li><li>安排指令上傳與觀測資料下載的時間</li><li>判斷衛星運行與功能是否健康、資料是否正常</li><li>維持地面通訊軟硬體設施</li></ul></div>
+    <div class="c t o"><h3>常態活動規劃</h3><ul><li>軌道事件處理（日蝕、過站）</li><li>衛星資源管理（電力、記憶體、通聯）</li><li>排程事件規劃 → 衛星指令集產生</li><li>天線站管理、歷史活動查詢</li></ul></div>
+  </div>
+  <div class="callout" style="margin-top:26px"><b>衝突範例：</b>同一時段兩個取像需求＋一次下傳，但記憶體與電力只夠其中兩件——誰先？這就是「操作時程衝突解決」。</div>
+  <div class="src">資料來源：衛星地面操控系統於衛星任務之應用</div>
+</section>
+
+<!-- 25 章節 Part 3 -->
+<section class="b" data-background-color="#002B8A" data-background-image="images/bg_leop.jpg" data-background-opacity="0.6">
+  <div class="chapter"><div class="no">03</div><h1>發射與早期軌道</h1><p>LEOP：與衛星的第一次親密接觸</p></div>
+</section>
+
+<!-- 26 INFO07 -->
+<section class="info"><img class="full" src="infographics/info07.png" alt="資訊圖表：發射後第一次接觸">
+  <aside class="notes">重點⑦：沒抓到訊號不要慌，重新算下一次過站。</aside>
+</section>
+
+<!-- 27 PRE-SELECTION -->
+<section class="w">
+  <h2>發射前就要想好：PRE-SELECTION</h2>
+  <div class="sub">飛行軟體啟動後套用的構型旗標，發射場最後一次開機時設定</div>
+  <div class="g2" style="margin-top:10px">
+    <div class="c t"><h3>為什麼需要？</h3>分離後到第一次通聯之間，地面<b>完全碰不到衛星</b>——衛星必須自己知道要做什麼。</div>
+    <div class="c t o"><h3>重要項目</h3><ul><li>自動展開太陽能板</li><li>各單元故障時切換到 B 側</li><li>自動開啟 S 頻段發射機（預設 250 kbps）</li><li>星象儀／陀螺選擇</li></ul></div>
+  </div>
+  <div class="callout blue" style="margin-top:28px">操作守則：每次重大異常（自動恢復重開）後，要把 PRE-SELECTION <b>改回需求構型</b>，否則下次重開可能用到錯的設備。</div>
+  <div class="src">資料來源：FS8B FSW PRESELECTION 介紹與操作說明</div>
+</section>
+
+<!-- 28 早期軌道活動 -->
+<section class="w">
+  <h2>早期軌道活動：衛星的「新生兒健檢」</h2>
+  <div class="sub">以福衛七號為例</div>
+  <div class="flow" style="margin-top:30px;height:230px">
+    <div class="st"><b>①</b>衛星本體<br>健康檢查</div><div class="ar">→</div>
+    <div class="st"><b>②</b>酬載儀器<br>健康檢查</div><div class="ar">→</div>
+    <div class="st"><b>③</b>資料驗證</div><div class="ar">→</div>
+    <div class="st" style="background:#fff7e6;border-color:var(--orange)"><b style="color:#c77e00">④</b>調整軌道<br>角度與高度</div>
+  </div>
+  <div class="g2" style="margin-top:34px">
+    <div class="c"><b>為什麼先本體、後酬載？</b><br>電力、姿態、通訊穩定了，酬載才有條件開機；先保命，再工作。</div>
+    <div class="c"><b>為什麼最後才調軌道？</b><br>點火是高風險操作，需要確認姿態控制、推進系統都正常。</div>
+  </div>
+  <div class="src">資料來源：衛星地面操控系統於衛星任務之應用</div>
+</section>
+
+<!-- 29 福衛七號部署 -->
+<section class="w">
+  <h2>案例：福衛七號星系部署</h2>
+  <div class="sub">六顆衛星一起發射，再一顆一顆送到任務軌道</div>
+  <div class="g4" style="margin-top:20px">
+    <div class="c"><div class="kpi">19<small>個月</small></div><div class="lbl">星系部署總時間</div></div>
+    <div class="c"><div class="kpi">108<small>天</small></div><div class="lbl">每隔多久送一顆</div></div>
+    <div class="c"><div class="kpi">3<small>週</small></div><div class="lbl">每次軌道轉換</div></div>
+    <div class="c"><div class="kpi">~4,000<small>筆/日</small></div><div class="lbl">南北緯 50° 間資料</div></div>
+  </div>
+  <div class="callout blue" style="margin-top:30px">部署完成：高度 550 km、傾角 24°、繞地一圈約 97 分鐘。資料已納入中央氣象局數值天氣預報，120 小時颱風路徑預報誤差改善 7%。</div>
+  <div class="src">資料來源：衛星地面操控系統於衛星任務之應用</div>
+  <aside class="notes">休息 10 分鐘。</aside>
+</section>
+
+<!-- ================= Part 4 ================= -->
+<!-- 30 章節 -->
+<section class="b" data-background-color="#002B8A" data-background-image="images/bg_subsys.jpg" data-background-opacity="0.6">
+  <div class="chapter"><div class="no">04</div><h1>次系統操作</h1><p>操作者每天盯的那些數字</p></div>
+</section>
+
+<!-- 31 INFO08 -->
+<section class="info"><img class="full" src="infographics/info08.png" alt="資訊圖表：衛星次系統與監控重點">
+  <aside class="notes">重點⑧：本體六大次系統＋酬載，每個次系統都有操作者要盯的參數。</aside>
+</section>
+
+<!-- 32 AOCS 感測器與制動器 -->
+<section class="w">
+  <h2>姿態控制：感測器與制動器</h2>
+  <div class="sub">先知道「自己朝哪裡」，再決定「怎麼轉」</div>
+  <div class="g2" style="margin-top:10px">
+    <div class="c t"><h3>感測器：我在哪、朝哪</h3>
+      <table class="tb" style="font-size:22px"><tr><td>星象儀 STR ×2</td><td>看星星定姿態，精度最高</td></tr>
+      <tr><td>光纖陀螺 FOG ×4</td><td>量角速度</td></tr>
+      <tr><td>GPS ×2</td><td>位置、時間</td></tr>
+      <tr><td>太陽感測器 DSS</td><td>找太陽方向</td></tr>
+      <tr><td>磁力計 MAG</td><td>量地磁場</td></tr></table></div>
+    <div class="c t o"><h3>制動器：怎麼轉</h3>
+      <table class="tb" style="font-size:22px"><tr><td>反應輪 RW ×4</td><td>0.25 Nm、4 Nms、±6000 rpm</td></tr>
+      <tr><td>磁力矩器 MTQ</td><td>與地磁作用，卸載反應輪動量</td></tr>
+      <tr><td>推力器</td><td>軌道控制（見推進次系統）</td></tr></table>
+      <div class="callout blue" style="margin-top:16px;font-size:21px">座標系：Body、ECI、ECEF、LVLH——同一個姿態，在不同座標系有不同描述。</div></div>
+  </div>
+  <div class="src">資料來源：FS-8B AOCS 次系統設計與操作</div>
+</section>
+
+<!-- 33 AOCS 三層模式 -->
+<section class="w">
+  <h2>AOCS 三層模式</h2>
+  <div class="sub">安全優先，條件滿足才能往上走</div>
+  <div class="flow" style="margin-top:20px;height:260px">
+    <div class="st" style="background:#fff0f0;border-color:var(--red)"><b style="color:var(--red)">ASH</b>姿態獲取與安全保持<br><span style="font-size:20px">子模式 STAB、STRA、SLO<br>對準太陽、保電保命</span></div><div class="ar">⇄</div>
+    <div class="st"><b>NM 正常模式</b>日常任務<br><span style="font-size:20px">含 GAT 追蹤地面目標、MAN 姿態機動等</span></div><div class="ar">⇄</div>
+    <div class="st" style="background:#fff7e6;border-color:var(--orange)"><b style="color:#c77e00">OCM</b>軌道控制模式<br><span style="font-size:20px">推力器點火<br>改變軌道</span></div>
+  </div>
+  <div class="c t g" style="margin-top:30px"><h3>ASH → NM 的條件（操作者要逐項確認）</h3>
+    <ul><li>GPS 導航可用（NAV 為 GPS_NAV）</li><li>姿態估測器可用（IAE_AVAILABLE）</li><li>太陽鎖定時間超過 300 秒</li></ul></div>
+  <div class="src">資料來源：FS-8B AOCS 次系統設計與操作、AOCS FSW 功能說明</div>
+</section>
+
+<!-- 34 EPS -->
+<section class="w">
+  <h2>電力次系統：衛星的心臟</h2>
+  <div class="sub">有太陽時充電，進入地球陰影（日蝕）就靠電池</div>
+  <div class="flow" style="margin-top:10px;height:190px">
+    <div class="st"><b>太陽電池陣列</b>光 → 電</div><div class="ar">→</div>
+    <div class="st"><b>PCU</b>控制・分配・保護</div><div class="ar">⇄</div>
+    <div class="st"><b>電池</b>SAFT 18 Ah<br>32 顆（8S4P）</div><div class="ar">→</div>
+    <div class="st"><b>各次系統與酬載</b>主匯流排供電</div>
+  </div>
+  <div class="g2" style="margin-top:28px">
+    <div class="c t"><h3>操作者盯什麼</h3><ul><li>電池電壓、充電／放電電流</li><li>主匯流排電壓</li><li>太陽電池陣列分段電流電壓</li><li>過壓旗標</li></ul></div>
+    <div class="c t o"><h3>電力預算的思考</h3><ul><li>每圈約 1.6 小時，其中一段在日蝕</li><li>取像、下傳、加熱器、推進預熱都耗電</li><li>規劃時要確保電池不會掉到保護門檻</li></ul></div>
+  </div>
+  <div class="src">資料來源：EPS 次系統設計與操作</div>
+</section>
+
+<!-- 35 電池門檻 -->
+<section class="w">
+  <h2>電池保護門檻：一條會自動反應的電壓尺</h2>
+  <div class="sub">每一條線，都對應一個自動動作</div>
+  <svg viewBox="0 0 1440 560" style="width:1440px;height:560px;margin-top:10px">
+    <defs><linearGradient id="vg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF3A41"/><stop offset=".3" stop-color="#1C9F47"/><stop offset=".7" stop-color="#FFA200"/><stop offset="1" stop-color="#FF3A41"/></linearGradient></defs>
+    <rect x="80" y="20" width="60" height="520" rx="14" fill="url(#vg)"/>
+    <g font-size="28" font-family="Microsoft JhengHei">
+      <line x1="140" y1="60" x2="560" y2="60" stroke="#FF3A41" stroke-width="3"/><text x="580" y="70" fill="#FF3A41" font-weight="700">32.6 V　電池過壓保護啟動（32.0 V 解除）</text>
+      <line x1="140" y1="200" x2="560" y2="200" stroke="#1C9F47" stroke-width="3" stroke-dasharray="8 6"/><text x="580" y="210" fill="#1C9F47" font-weight="700">正常工作範圍</text>
+      <line x1="140" y1="300" x2="560" y2="300" stroke="#FFA200" stroke-width="3"/><text x="580" y="310" fill="#c77e00" font-weight="700">27.8 V　低電壓 Level 1 → 關閉酬載</text>
+      <line x1="140" y1="390" x2="560" y2="390" stroke="#FF3A41" stroke-width="3"/><text x="580" y="400" fill="#FF3A41" font-weight="700">26.4 V　低電壓 Level 2 → 觸發 ARO 自動恢復</text>
+      <line x1="140" y1="500" x2="560" y2="500" stroke="#7a0010" stroke-width="3"/><text x="580" y="510" fill="#7a0010" font-weight="700">23 V　主匯流排 UVLO 欠壓鎖定（28 V 恢復）</text>
+    </g>
+  </svg>
+  <div class="src">資料來源：EPS 次系統設計與操作</div>
+  <aside class="notes">後面情境演練會用到這張，請學生記住 27.8 V 與 26.4 V。</aside>
+</section>
+
+<!-- 36 TCS -->
+<section class="w">
+  <h2>熱控次系統：太空中的冷與熱</h2>
+  <div class="sub">向陽面很熱、背陽面很冷；每個元件都有自己的舒適溫度</div>
+  <div class="g3" style="margin-top:10px">
+    <div class="c t r"><h3>散熱板 Radiator</h3>把熱排到太空<br><span class="lbl">以 hot case 決定面積</span></div>
+    <div class="c t o"><h3>加熱器 Heater</h3>低於下限加熱、高於上限關閉<br><span class="lbl">以 cold case 決定功率</span></div>
+    <div class="c t"><h3>多層隔熱毯 MLI</h3>阻隔熱量進出</div>
+  </div>
+  <div class="g2" style="margin-top:24px">
+    <div class="c"><div class="kpi">36<small>個溫度點</small></div><div class="lbl">PT1000 感測器；PCU 有 27 條加熱器線路</div></div>
+    <div class="c"><b>操作重點</b><ul style="font-size:23px"><li>控溫點超出 FDIR 上下限 → 觸發 ARO</li><li>觀測點超限 → 只產生錯誤報告</li><li>Blackout 時只剩電池加熱器（&lt;-10℃ 開、&gt;-8℃ 關）</li></ul></div>
+  </div>
+  <div class="src">資料來源：8B Operation_TCS、FSW PRESELECTION</div>
+</section>
+
+<!-- 37 INFO09 -->
+<section class="info"><img class="full" src="infographics/info09.png" alt="資訊圖表：推進與軌道維持">
+  <aside class="notes">重點⑨：Delta-V 預算就是衛星的「油量」；用完就不能再調軌道。</aside>
+</section>
+
+<!-- 38 軌道機動流程 -->
+<section class="w">
+  <h2>一次軌道機動怎麼做？</h2>
+  <div class="sub">點火是高風險操作：每一步都有前置條件</div>
+  <div class="flow" style="margin-top:20px;height:230px">
+    <div class="st"><b>① 預熱</b>催化床加熱器<br>開 40 分鐘</div><div class="ar">→</div>
+    <div class="st"><b>② 轉向</b>MAN 姿態機動<br>對準推力方向</div><div class="ar">→</div>
+    <div class="st" style="background:#fff7e6;border-color:var(--orange)"><b style="color:#c77e00">③ 點火</b>進入 OCM<br>推力器 1.0 N</div><div class="ar">→</div>
+    <div class="st"><b>④ 回正</b>回到 NM<br>軌道判定確認</div>
+  </div>
+  <div class="g2" style="margin-top:30px">
+    <div class="c t r"><h3>避撞機動</h3>遇到太空碎片接近，避撞 SOP <b>只用脈衝模式</b>點火。</div>
+    <div class="c t o"><h3>FS-8A 的教訓</h3>OCM 時太陽照到元件，溫度超過 FDIR 上限——FS-8B 已把上限調高到 60℃。</div>
+  </div>
+  <div class="src">資料來源：FS8 RCS 設計與操作說明、FS-8B AOCS 次系統設計與操作、8B Operation_TCS</div>
+</section>
+
+<!-- ================= Part 5 ================= -->
+<!-- 39 章節 -->
+<section class="b" data-background-color="#002B8A" data-background-image="images/bg_fdir.jpg" data-background-opacity="0.6">
+  <div class="chapter"><div class="no">05</div><h1>異常處理</h1><p>地面看不到的時候，衛星要能自己救自己</p></div>
+</section>
+
+<!-- 40 INFO10 -->
+<section class="info"><img class="full" src="infographics/info10.png" alt="資訊圖表：FDIR 四層架構">
+  <aside class="notes">重點⑩：FDIR 像免疫系統——小問題局部處理，大問題全身進入安全模式。</aside>
+</section>
+
+<!-- 41 冗餘 -->
+<section class="w">
+  <h2>冗餘設計：A 側壞了還有 B 側</h2>
+  <div class="sub">太空修不了，只能「備一份」</div>
+  <div class="g3" style="margin-top:10px">
+    <div class="c t"><h3>冷備援</h3>B 側平常關機，A 側故障才開啟，省電又延長壽命</div>
+    <div class="c t p"><h3>交叉連接</h3>Cross-strap：A 處理器可以接 B 介面，組合更多存活路徑</div>
+    <div class="c t g"><h3>故障切換</h3>Failover：依 PRE-SELECTION 自動切到 B 側</div>
+  </div>
+  <div class="g2" style="margin-top:24px">
+    <div class="c"><b>FS-8B 衛星電腦 OBC</b><br>處理器 PM、資料儲存 DS、TMTC、IOC、DCDC 各有 A/B 冷備援，可交叉連接</div>
+    <div class="c"><b>S 頻段收發機</b><br>兩套收發機 A/B，經 RF Switch 交叉連接天頂、天底兩組天線</div>
+  </div>
+  <div class="src">資料來源：FS8B CDH、FS8B XDS_TTC Operations</div>
+</section>
+
+<!-- 42 自動恢復 -->
+<section class="w">
+  <h2>自動恢復程序：重開也要有分寸</h2>
+  <div class="sub">先局部處理，處理不了才升級</div>
+  <div class="flow" style="margin-top:20px;height:200px">
+    <div class="st"><b>監測觸發</b>數值超出門檻</div><div class="ar">→</div>
+    <div class="st"><b>計數 &lt; 4？</b>先發警告遙測</div><div class="ar">→</div>
+    <div class="st"><b>Power cycle</b>該設備斷電重開<br>計數 +1</div><div class="ar">→</div>
+    <div class="st"><b>12 小時</b>未再觸發<br>計數歸零</div>
+  </div>
+  <table class="tb" style="margin-top:30px">
+    <tr><th>情況</th><th>FDIR 反應</th></tr>
+    <tr><td>反應輪第 1 次故障</td><td>自動改用<b>三輪構型</b>繼續控制</td></tr>
+    <tr><td>反應輪第 2 次故障</td><td>觸發 <em>ARO</em></td></tr>
+    <tr><td>姿態誤差 &gt; 5° 或角速率 &gt; 1.5 deg/s（NM/OCM）</td><td>觸發 <em>ARO</em></td></tr>
+    <tr><td>X 頻段發射機異常</td><td>只關 XTx，<b>不</b>重開整顆衛星</td></tr>
+  </table>
+  <div class="src">資料來源：FS-8B AOCS 失效偵測恢復及重要監控點、FS8B XDS_TTC Operations</div>
+</section>
+
+<!-- 43 VIZ FS-8A → FS-8B -->
+<section class="w" id="slide-viz">
+  <h2>案例：FS-8A 經驗如何改變 FS-8B</h2>
+  <div class="sub">拖動滑桿：左邊是 FS-8A 在軌遇到的問題，右邊是 FS-8B 的改善</div>
+  <div class="viz" style="margin-top:6px">
+    <div class="layer before">
+      <h3 style="color:var(--red);margin:0 0 16px;font-size:34px">FS-8A 在軌遇到的問題</h3>
+      <ul style="font-size:27px"><li>OCM 時太陽照到元件，溫度超過 FDIR 上限</li><li>衛星分離後，電池過壓旗標可能被誤觸</li><li>酬載指令間隔裕度 6 秒，排程很擠</li><li>相機控制器、記錄器開機時間長，耗電</li></ul>
+    </div>
+    <div class="layer after">
+      <h3 style="color:var(--green);margin:0 0 16px;font-size:34px">FS-8B 的改善</h3>
+      <ul style="font-size:27px"><li>FDIR 溫度上限調高到 60℃</li><li>操作程序註明：進入日蝕後過壓旗標會自行恢復</li><li>指令間隔裕度改為 1 秒</li><li>每軌出日蝕後首張取像才開 CC/SSR，進日蝕前才關</li></ul>
+    </div>
+    <div class="divider"></div>
+  </div>
+  <input class="viz-range" type="range" min="0" max="100" value="0">
+  <div class="src">資料來源：8B Operation_TCS、EPS 次系統設計與操作、RSI EU operation introduction</div>
+  <aside class="notes">討論：哪些改善是改「設計參數」、哪些是改「操作程序」？</aside>
+</section>
+
+<!-- ================= Part 6 ================= -->
+<!-- 44 章節 -->
+<section class="b" data-background-color="#002B8A" data-background-image="images/bg_payload.jpg" data-background-opacity="0.6">
+  <div class="chapter"><div class="no">06</div><h1>酬載與資料</h1><p>衛星存在的目的：把有用的資料帶回地面</p></div>
+</section>
+
+<!-- 45 INFO11 -->
+<section class="info"><img class="full" src="infographics/info11.png" alt="資訊圖表：光學酬載資料流">
+  <aside class="notes">重點⑪：取像→壓縮→儲存→格式化→下傳，每一段都受限於容量與下傳率。</aside>
+</section>
+
+<!-- 46 取像與下傳取捨 -->
+<section class="w">
+  <h2>取像與下傳的取捨</h2>
+  <div class="sub">拍得多、傳得完、品質好——三者不可兼得</div>
+  <div class="g3" style="margin-top:10px">
+    <div class="c t"><h3>CR 2.6</h3>名義模式<br>品質最好、資料量最大</div>
+    <div class="c t o"><h3>CR 4</h3>常用模式<br>品質與資料量折衷</div>
+    <div class="c t r"><h3>CR 8</h3>下傳率 &lt; 500 Mbps 時使用<br>資料量最小</div>
+  </div>
+  <div class="g2" style="margin-top:24px">
+    <div class="c"><b>硬限制</b><ul><li>總資料率 &lt; 1.5 Gbps</li><li>下傳 &lt; 500 Mbps</li><li>SSR 最多 512 個檔案、至少 512 Gbits</li></ul></div>
+    <div class="callout blue">操作者的問題：<br>「這一軌要拍 3 個目標，下一次 X 頻段通聯只有一次，要選哪個壓縮比？」</div>
+  </div>
+  <div class="src">資料來源：RSI EU operation introduction、EU_SSR</div>
+</section>
+
+<!-- 47 GTM -->
+<section class="w">
+  <h2>科學酬載的操作限制：GTM 伽瑪射線監測儀</h2>
+  <div class="sub">FS-8B 搭載的清華大學科學酬載，監測 30 keV – 2 MeV 的伽瑪射線暴</div>
+  <div class="g4" style="margin-top:20px">
+    <div class="c t"><h3>只在日蝕</h3>避開日照期操作</div>
+    <div class="c t o"><h3>≤ 36%</h3>duty cycle 上限</div>
+    <div class="c t r"><h3>避開 SAA</h3>與極區（高能粒子多）</div>
+    <div class="c t g"><h3>-10～+40℃</h3>開機前板溫條件</div>
+  </div>
+  <div class="g2" style="margin-top:26px">
+    <div class="c"><b>預期成果</b><br>在 36% duty cycle 下，每年約偵測 <b>50</b> 個伽瑪射線暴</div>
+    <div class="c"><b>資料等級</b><br>Lv.0 原始 → Lv.1 校正 → Lv.2 快速 → Lv.3 精煉</div>
+  </div>
+  <div class="callout" style="margin-top:22px">學到什麼：酬載團隊提出的「約束條件」，最後都要變成操控中心排程規則。</div>
+  <div class="src">資料來源：GTM on board Formosat-8B</div>
+</section>
+
+<!-- 48 INFO12 -->
+<section class="info"><img class="full" src="infographics/info12.png" alt="資訊圖表：遙測監控與趨勢分析">
+  <aside class="notes">重點⑫：即時看 WebITD、長期看 HD-trend；像醫生看病歷。</aside>
+</section>
+
+<!-- 49 資料分送 -->
+<section class="w">
+  <h2>最後一哩：資料分送與應用</h2>
+  <div class="sub">酬載資料送到資料處理中心，變成使用者拿得到的產品</div>
+  <div class="flow" style="margin-top:20px;height:180px">
+    <div class="st"><b>X 頻段站</b>接收原始資料</div><div class="ar">→</div>
+    <div class="st"><b>資料處理中心</b>製作酬載資料產品</div><div class="ar">→</div>
+    <div class="st"><b>使用者</b>政府、學研、防災</div>
+  </div>
+  <div class="g2" style="margin-top:30px">
+    <div class="c t"><h3>福衛五號實績</h3>全球拍攝 54,551 組以上影像；支援國內外防災勘災約 101 次（例：2021 盧碧颱風崩塌地判釋）</div>
+    <div class="c t g"><h3>福衛七號實績</h3>掩星資料納入中央氣象局全球與區域數值天氣預報作業系統</div>
+  </div>
+  <div class="src">資料來源：衛星地面操控系統於衛星任務之應用</div>
+</section>
+
+<!-- ================= 收尾 ================= -->
+<!-- 50 情境演練 -->
+<section class="w">
+  <h2>情境演練：你是今天的值班操作員</h2>
+  <div class="sub">分組討論 3 分鐘</div>
+  <div class="callout red" style="font-size:32px;margin-top:20px;line-height:1.6">
+    晚上 21:40，FS-8B 進入台南站通聯（AOS）。<br>
+    遙測顯示：<b>電池電壓 27.5 V</b>，酬載已自動關閉；<br>
+    衛星剛結束一段日蝕，下一次通聯在約 1.6 小時後。
+  </div>
+  <div class="g3" style="margin-top:30px">
+    <div class="c t"><h3>Q1</h3>這個數值落在哪一條保護門檻之間？</div>
+    <div class="c t o"><h3>Q2</h3>這次通聯只有幾分鐘，你要先看哪些遙測？</div>
+    <div class="c t g"><h3>Q3</h3>下一次取像排程要不要調整？為什麼？</div>
+  </div>
+</section>
+
+<!-- 51 演練揭曉 -->
+<section class="w">
+  <h2>演練揭曉：操作員的判斷流程</h2>
+  <div class="sub">先確認事實，再判斷趨勢，最後調整計畫</div>
+  <div class="flow" style="margin-top:10px;height:240px">
+    <div class="st"><b>① 定位</b>27.5 V 低於 Level 1（27.8 V）<br>高於 Level 2（26.4 V）<br>→ 已自動關酬載，尚未觸發 ARO</div><div class="ar">→</div>
+    <div class="st"><b>② 看趨勢</b>剛出日蝕：充電電流有沒有回來？太陽電池陣列電流正常嗎？用趨勢圖比較前幾圈</div><div class="ar">→</div>
+    <div class="st"><b>③ 調計畫</b>電壓回升前暫緩取像；重排下傳與取像，確保電力預算</div>
+  </div>
+  <div class="callout blue" style="margin-top:30px">關鍵觀念：<b>自動保護先動作，人再判斷原因</b>。操作員的價值，在於看趨勢、找根因、調整後續計畫，而不是只看單一數值。</div>
+  <aside class="notes">此為依門檻推論的教學情境，並非實際 SOP。</aside>
+</section>
+
+<!-- 52 重點回顧 -->
+<section class="w">
+  <h2>12 個重點回顧</h2>
+  <div class="sub">一張表帶走今天的內容</div>
+  <div class="g4" style="margin-top:6px;gap:16px;font-size:23px">
+    <div class="c" style="padding:16px"><b>① 三大部分</b><br>空中・發射・地面</div>
+    <div class="c" style="padding:16px"><b>② 軌道與週期</b><br>561 km ≈ 1.6 小時</div>
+    <div class="c" style="padding:16px"><b>③ 地面系統</b><br>SOCC＋S/X 頻段站＋海外站</div>
+    <div class="c" style="padding:16px"><b>④ 五大工作</b><br>操作・規劃・通訊・動態・資料</div>
+    <div class="c" style="padding:16px"><b>⑤ TT&amp;C</b><br>上行 32 kbps、下行依模式</div>
+    <div class="c" style="padding:16px"><b>⑥ 一次通聯</b><br>AOS → 監控・上傳・下載 → LOS</div>
+    <div class="c" style="padding:16px"><b>⑦ 第一次接觸</b><br>抓不到就重算過站</div>
+    <div class="c" style="padding:16px"><b>⑧ 次系統監控</b><br>AOCS・EPS・TCS・RCS・CDH</div>
+    <div class="c" style="padding:16px"><b>⑨ 軌道維持</b><br>Delta-V 35.19 m/s 預算</div>
+    <div class="c" style="padding:16px"><b>⑩ FDIR</b><br>SM → GRP → FM → FIR</div>
+    <div class="c" style="padding:16px"><b>⑪ 酬載資料流</b><br>取像・壓縮・儲存・下傳</div>
+    <div class="c" style="padding:16px"><b>⑫ 趨勢分析</b><br>WebITD 即時、HD-trend 歷史</div>
+  </div>
+</section>
+
+<!-- 53 概念設計中的操作考量 -->
+<section class="w">
+  <h2>回到課程目標：概念設計時就要想到「操作」</h2>
+  <div class="sub">好設計 ＝ 好操作；可操作性要在設計階段就寫進需求</div>
+  <div class="g3" style="margin-top:10px">
+    <div class="c t"><h3>通聯</h3>軌道與地面站決定一天能聯絡幾次；需要海外站嗎？</div>
+    <div class="c t p"><h3>資料</h3>酬載產生多少資料？記憶體與下傳率夠不夠？</div>
+    <div class="c t o"><h3>電力</h3>日蝕期間的耗電與電池保護門檻怎麼訂？</div>
+    <div class="c t r"><h3>自主性</h3>看不到衛星時，FDIR 與 PRE-SELECTION 要能自救</div>
+    <div class="c t g"><h3>冗餘</h3>哪些單元要 A/B？冷備援還是熱備援？</div>
+    <div class="c t e"><h3>監控</h3>要下傳哪些遙測點？門檻與趨勢怎麼看？</div>
+  </div>
+  <div class="callout" style="margin-top:22px">延伸作業：挑戰版導讀報告（C）——為一顆假想立方衛星設計操作概念（CONOPS）。</div>
+</section>
+
+<!-- 54 測驗 -->
+<section class="w" id="slide-quiz">
+  <h2>課後測驗：10 題選擇題</h2>
+  <div class="sub">掃描 QR Code → 輸入學號 → 作答送出，系統自動計分並記錄</div>
+  <div style="display:grid;grid-template-columns:420px 1fr;gap:50px;margin-top:10px;align-items:center">
+    <img class="qr" src="images/qr_quiz.png" style="width:400px;height:400px" alt="測驗 QR code">
+    <div>
+      <div class="c t"><h3>作答說明</h3><ul><li>每題 10 分，滿分 100 分</li><li>送出後立即看到分數與每題解析</li><li>學號與成績自動寫入課程試算表</li><li>建議作答時間：10 分鐘</li></ul></div>
+      <p style="font-size:26px;margin-top:24px"><span class="live">LIVE</span>　已交卷 <b class="quiz-n">0</b> 人・平均 <b class="quiz-avg">–</b> 分</p>
+    </div>
+  </div>
+</section>
+
+<!-- 55 課後反思 -->
+<section class="w" id="slide-wc-reflect" data-wc="reflect">
+  <h2>課後反思：今天最讓你意外的一件事？</h2>
+  <div class="sub">掃 QR Code，輸入一個詞</div>
+  <div style="display:grid;grid-template-columns:340px 1fr;gap:30px;margin-top:10px">
+    <div style="text-align:center"><img class="qr" src="images/qr_wc_reflect.png" alt="QR code">
+      <p style="font-size:20px;color:var(--muted)"><span class="live">LIVE</span>　已收到 <b class="wc-total">0</b> 個詞</p></div>
+    <div class="wc-box"><canvas width="1100" height="600"></canvas><div class="wc-empty">等待第一個答案…</div></div>
+  </div>
+</section>
+
+<!-- 56 謝謝 -->
+<section class="b" data-background-color="#002B8A" data-background-image="images/bg_cover.jpg" data-background-opacity="0.6">
+  <div class="cover" style="top:300px">
+    <h1>謝謝聆聽</h1>
+    <div class="line"></div>
+    <p>衛星飛行操作｜衛星科技與工程導論</p>
+    <p style="font-size:24px;opacity:.85">延伸閱讀：導讀報告 A 基礎版・B 進階版・C 挑戰版</p>
+  </div>
+</section>
+
+</div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+<script>
+const API = 'https://script.google.com/macros/s/AKfycbzOtWPVsx069Wwi97isUlVw_FH7Qh97ZVMWRvWOCYgosrUxQ4gLJKXClZz3B7HPUbL_/exec';
+
+/* 版頭：白底頁深藍線＋TASA 標誌；藍底頁白線＋白標誌 */
+document.querySelectorAll('.reveal .slides > section.w, .reveal .slides > section.b').forEach(s => {
+  const h = document.createElement('div'); h.className = 'hdr';
+  h.innerHTML = s.classList.contains('b')
+    ? '<img class="pin" src="images/pin_white.png" alt=""><img src="images/tasa_white.png" alt="TASA">'
+    : '<img src="images/tasa_blue.png" alt="TASA">';
+  s.prepend(h);
+});
+
+/* 線條圖示 */
+const ICONS = {
+  book: '<path d="M4 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4z"/><path d="M24 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z" transform="translate(-4 0)"/>',
+  orbit: '<circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(-25 12 12)"/><circle cx="20" cy="8" r="1.6"/>',
+  tool: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>',
+  bulb: '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>'
+};
+document.querySelectorAll('.ico[data-i]').forEach(el => el.innerHTML = '<svg viewBox="0 0 24 24">' + (ICONS[el.dataset.i] || '') + '</svg>');
+
+Reveal.initialize({
+  width: 1600, height: 900, margin: 0.02, minScale: 0.2, maxScale: 2,
+  center: false, hash: true, transition: 'slide', backgroundTransition: 'fade',
+  slideNumber: 'c/t', progress: true, controls: true, plugins: [RevealNotes]
+});
+
+/* ---------- JSONP 讀取 Apps Script 結果 ---------- */
+let jsonpSeq = 0;
+function jsonp(params) {
+  return new Promise((resolve, reject) => {
+    const cb = '__cb' + (++jsonpSeq);
+    const s = document.createElement('script');
+    const t = setTimeout(() => { cleanup(); reject(new Error('timeout')); }, 15000);
+    function cleanup() { clearTimeout(t); delete window[cb]; s.remove(); }
+    window[cb] = d => { cleanup(); resolve(d); };
+    s.onerror = () => { cleanup(); reject(new Error('load error')); };
+    s.src = API + '?' + new URLSearchParams(Object.assign({ callback: cb, _: Date.now() }, params));
+    document.body.appendChild(s);
+  });
+}
+
+/* 文字雲 */
+const PALETTE = ['#002B8A', '#9240F2', '#FF3A41', '#FFA200', '#1C9F47', '#2F8083', '#1f4fb8'];
+const wcLast = {};
+async function refreshWC(sec) {
+  const key = sec.dataset.wc;
+  try {
+    const d = await jsonp({ action: 'wc_list', key });
+    const words = d.words || [];
+    sec.querySelector('.wc-total').textContent = words.reduce((a, w) => a + w[1], 0);
+    const sig = JSON.stringify(words);
+    if (sig === wcLast[key] || !words.length) return;
+    wcLast[key] = sig;
+    sec.querySelector('.wc-empty').style.display = 'none';
+    const max = words[0][1];
+    WordCloud(sec.querySelector('canvas'), {
+      list: words.slice(0, 80).map(([w, n]) => [w, 24 + 70 * n / max]),
+      fontFamily: 'Microsoft JhengHei, Noto Sans TC, sans-serif', fontWeight: 700,
+      color: () => PALETTE[Math.floor(Math.random() * PALETTE.length)],
+      backgroundColor: '#fbfcff', rotateRatio: 0, gridSize: 10, shrinkToFit: true
+    });
+  } catch (e) { console.warn('wc', e); }
+}
+
+/* 投票 */
+const revealed = {};
+async function refreshPoll(sec) {
+  const key = sec.dataset.poll;
+  try {
+    const d = await jsonp({ action: 'poll_list', key });
+    if (!d.options) return;
+    const total = d.counts.reduce((a, b) => a + b, 0);
+    sec.querySelector('.poll-total').textContent = total;
+    const box = sec.querySelector('.poll-bars');
+    if (!box.children.length) box.innerHTML = d.options.map((o, i) =>
+      '<div class="bar"><div class="nm">' + 'ABCD'[i] + '. ' + o + '</div><div class="tr"><div class="fl"></div></div><div class="ct">0</div></div>').join('');
+    box.querySelectorAll('.bar').forEach((b, i) => {
+      b.querySelector('.fl').style.width = (total ? 100 * d.counts[i] / total : 0) + '%';
+      b.querySelector('.ct').textContent = d.counts[i];
+      b.querySelector('.fl').classList.toggle('ok', !!revealed[key] && i === 2);
+    });
+  } catch (e) { console.warn('poll', e); }
+}
+document.querySelectorAll('.poll-reveal').forEach(btn => btn.onclick = () => {
+  const sec = btn.closest('section'); revealed[sec.dataset.poll] = true; refreshPoll(sec);
+  btn.textContent = '答案：C. 約 15 圈（24 ÷ 1.6）';
+});
+
+/* 測驗統計 */
+async function refreshQuiz(sec) {
+  try { const d = await jsonp({ action: 'quiz_stats' });
+    sec.querySelector('.quiz-n').textContent = d.n; sec.querySelector('.quiz-avg').textContent = d.n ? d.avg : '–';
+  } catch (e) { console.warn('quiz', e); }
+}
+
+/* 只在互動頁輪詢 */
+let timer = null;
+function onSlide(sec) {
+  clearInterval(timer); timer = null;
+  let fn = null;
+  if (sec.dataset.wc) fn = () => refreshWC(sec);
+  else if (sec.dataset.poll) fn = () => refreshPoll(sec);
+  else if (sec.id === 'slide-quiz') fn = () => refreshQuiz(sec);
+  if (fn) { fn(); timer = setInterval(fn, 5000); }
+}
+Reveal.on('ready', e => onSlide(e.currentSlide));
+Reveal.on('slidechanged', e => onSlide(e.currentSlide));
+
+/* VIZ 滑桿 */
+document.querySelectorAll('#slide-viz .viz-range').forEach(r => r.addEventListener('input', () => {
+  const v = +r.value, sec = r.closest('section');
+  sec.querySelector('.after').style.clipPath = 'inset(0 ' + (100 - v) + '% 0 0)';
+  sec.querySelector('.divider').style.left = v + '%';
+}));
+</script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><link rel="stylesheet" href="../assets/tasa.css">
+<style>
+body{margin:0}
+.wrap{position:absolute;left:60px;top:150px;width:1480px;height:694px}
+.a{position:absolute;box-sizing:border-box}
+.c-tasa{--c:var(--tasa)}.c-green{--c:var(--green)}.c-red{--c:var(--red)}.c-orange{--c:var(--orange)}.c-purple{--c:var(--purple)}.c-teal{--c:var(--teal)}
+.tint{background:color-mix(in srgb,var(--c) 10%,#fff);border:2px solid var(--c);border-radius:12px}
+.solid{background:var(--c);color:#fff;border-radius:12px}
+.ctr{display:flex;align-items:center;justify-content:center;text-align:center}
+.h{font-size:23px;font-weight:800;color:var(--c)}
+.stat{position:absolute;top:0;width:232px;height:250px;box-sizing:border-box;text-align:center;padding-top:26px;background:#fff;border:1px solid var(--line);border-top:6px solid var(--c);border-radius:14px;box-shadow:0 4px 14px rgba(0,43,138,.08)}
+.stat .v{font-size:46px;font-weight:800;color:var(--c);line-height:1.1}
+.stat .u{font-size:22px;font-weight:700;color:var(--c)}
+.stat .d{font-size:19px;font-weight:700;margin-top:12px;line-height:1.35}
+.mini{position:absolute;top:0;width:205px;height:110px;box-sizing:border-box;text-align:center;padding-top:10px}
+.mini .v{font-size:38px;font-weight:800;color:var(--c);line-height:1.15}
+.mini .d{font-size:17px;font-weight:700;margin-top:2px;line-height:1.3}
+svg{position:absolute;left:0;top:0;overflow:visible}
+</style></head>
+<body><div class="info-page"><h1 class="info-title">推進與軌道維持</h1><img class="info-logo" src="../images/tasa_blue.png"><div class="info-kicker">過氧化氫綠色推進、Delta-V 預算與四步驟軌道機動；另附福衛七號星系部署的時間尺度</div>
+<div class="wrap">
+<!-- row1 left: propulsion system -->
+<div class="a card card-top" style="left:0;top:0;width:700px;height:250px;padding:12px 22px">
+<div style="font-size:23px;font-weight:800;color:var(--green)">過氧化氫（HTP）綠色推進系統</div></div>
+<svg width="1480" height="694" viewBox="0 0 1480 694">
+<defs><marker id="m" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#002B8A"/></marker></defs>
+<g stroke="#1C9F47" stroke-width="3" fill="#e9f6ee">
+<rect x="40" y="75" width="110" height="60" rx="30"/><rect x="40" y="155" width="110" height="60" rx="30"/>
+<rect x="290" y="95" width="130" height="100" rx="10" fill="#fff4de" stroke="#FFA200"/>
+</g>
+<g stroke="#002B8A" stroke-width="3" fill="none">
+<path d="M150 105H220V145H290" marker-end="url(#m)"/><path d="M150 185H220V145" />
+<path d="M420 145H470" marker-end="url(#m)"/>
+</g>
+<g fill="#002B8A"><rect x="478" y="80" width="44" height="26" rx="4"/><rect x="478" y="118" width="44" height="26" rx="4"/><rect x="478" y="156" width="44" height="26" rx="4"/><rect x="478" y="194" width="44" height="26" rx="4"/>
+<path d="M522 93l26 0M522 131l26 0M522 169l26 0M522 207l26 0" stroke="#FF3A41" stroke-width="5"/></g>
+<text x="95" y="112" text-anchor="middle" font-size="20" font-weight="800" fill="#1C9F47">貯槽</text>
+<text x="95" y="192" text-anchor="middle" font-size="20" font-weight="800" fill="#1C9F47">貯槽</text>
+<text x="355" y="138" text-anchor="middle" font-size="21" font-weight="800" fill="#b36f00">催化床</text>
+<text x="355" y="166" text-anchor="middle" font-size="17" fill="#5b6478">預熱 40 分</text>
+<text x="572" y="150" font-size="21" font-weight="800" fill="#002B8A">推力器×4</text>
+<text x="572" y="180" font-size="19" font-weight="700" fill="#002B8A">1.0 N ±10%</text>
+<text x="95" y="236" text-anchor="middle" font-size="18" fill="#5b6478">共 2 個貯槽</text>
+</svg>
+
+<!-- row1 right: budget -->
+<div class="stat c-tasa" style="left:732px"><div class="d" style="margin:0 0 6px;color:var(--muted);font-size:18px">總 Delta-V 預算</div><div class="v">35.19</div><div class="u">m/s</div><div class="d">RCS 推進系統</div></div>
+<div class="stat c-green" style="left:988px"><div class="d" style="margin:0 0 6px;color:var(--muted);font-size:18px">推進劑</div><div class="v">10.73</div><div class="u">kg</div><div class="d">過氧化氫（HTP）</div></div>
+<div class="stat c-purple" style="left:1244px;width:236px"><div class="d" style="margin:0 0 6px;color:var(--muted);font-size:18px">任務軌道</div><div class="v">561</div><div class="u">km</div><div class="d">福衛八號（FS-8）</div></div>
+
+<!-- row2: flow -->
+<div class="a" style="left:0;top:278px;font-size:23px;font-weight:800;color:var(--tasa)">軌道機動流程</div>
+<div class="a tint c-orange ctr" style="left:0;top:318px;width:310px;height:150px;flex-direction:column"><div style="font-size:18px;font-weight:700;color:var(--orange)">STEP 1　OCM 前</div><div style="font-size:23px;font-weight:800;margin-top:6px">催化床預熱</div><div style="font-size:30px;font-weight:800;color:var(--orange)">40 分鐘</div></div>
+<div class="a tint c-tasa ctr" style="left:390px;top:318px;width:310px;height:150px;flex-direction:column"><div style="font-size:18px;font-weight:700;color:var(--tasa)">STEP 2</div><div style="font-size:23px;font-weight:800;margin-top:6px">轉向推力方向</div><div style="font-size:26px;font-weight:800;color:var(--tasa)">MAN</div></div>
+<div class="a tint c-red ctr" style="left:780px;top:318px;width:310px;height:150px;flex-direction:column"><div style="font-size:18px;font-weight:700;color:var(--red)">STEP 3</div><div style="font-size:23px;font-weight:800;margin-top:6px">OCM 點火</div><div style="font-size:19px;font-weight:700;margin-top:4px">軌道控制模式</div></div>
+<div class="a tint c-green ctr" style="left:1170px;top:318px;width:310px;height:150px;flex-direction:column"><div style="font-size:18px;font-weight:700;color:var(--green)">STEP 4</div><div style="font-size:23px;font-weight:800;margin-top:6px">回到 NM</div><div style="font-size:19px;font-weight:700;margin-top:4px">正常模式</div></div>
+<svg width="1480" height="694"><g stroke="#002B8A" stroke-width="4"><path d="M312 393H380"/><path d="M702 393H770"/><path d="M1092 393H1160"/></g>
+<g fill="#002B8A"><path d="M388 393l-12 -9v18z"/><path d="M778 393l-12 -9v18z"/><path d="M1168 393l-12 -9v18z"/></g></svg>
+
+<!-- row3 -->
+<div class="a tint c-red" style="left:0;top:508px;width:700px;height:186px;padding:16px 22px">
+<div class="h">避撞操作 SOP</div>
+<div style="font-size:24px;font-weight:800;margin-top:14px;line-height:1.4">避撞只用<span style="color:var(--red)">脈衝模式</span></div>
+<div style="font-size:18px;color:var(--muted);margin-top:10px;line-height:1.4">避撞 SOP 規定僅使用脈衝模式；一般軌道機動則依左側四步驟流程。</div></div>
+
+<div class="a card card-top" style="left:732px;top:508px;width:748px;height:186px;padding:12px 22px;border-top-color:var(--teal)">
+<div style="font-size:23px;font-weight:800;color:var(--teal)">福衛七號星系部署的時間尺度</div></div>
+<div class="mini c-teal" style="left:760px;top:576px"><div class="v">19<span style="font-size:22px"> 個月</span></div><div class="d">星系部署全程</div></div>
+<div class="mini c-teal" style="left:990px;top:576px"><div class="v">108<span style="font-size:22px"> 天</span></div><div class="d">每隔 108 天部署一顆</div></div>
+<div class="mini c-teal" style="left:1220px;top:576px"><div class="v">3<span style="font-size:22px"> 週</span></div><div class="d">暫駐軌道轉至任務軌道</div></div>
+</div>
+<div class="info-foot"><span>資料來源：RCS；地面操控系統應用；PRESELECTION</span><span>衛星飛行操作｜資訊圖表 09</span></div></div></body></html>

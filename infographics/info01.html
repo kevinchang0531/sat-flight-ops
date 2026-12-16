@@ -1,0 +1,59 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><link rel="stylesheet" href="../assets/tasa.css"><style>
+body{margin:0}
+.col{position:absolute;top:170px;height:655px;border-radius:14px;overflow:hidden}
+.hd{height:96px;color:#fff;padding:14px 24px;box-sizing:border-box}
+.hd b{display:block;font-size:34px;letter-spacing:2px}
+.hd span{font-size:18px;opacity:.92}
+.row{border-radius:10px;font-size:26px;font-weight:700;padding:0 20px;display:flex;align-items:center;box-sizing:border-box}
+.num{display:inline-flex;width:34px;height:34px;border-radius:50%;color:#fff;font-size:20px;align-items:center;justify-content:center;margin-right:16px;flex:none}
+.chip2{display:inline-block;margin:0 8px 10px 0;padding:6px 14px;border-radius:8px;font-size:18px;font-weight:700;border:1.5px solid var(--tasa);color:var(--tasa);background:#fff}
+</style></head>
+<body><div class="info-page">
+<h1 class="info-title">衛星計畫三大部分</h1><img class="info-logo" src="../images/tasa_blue.png">
+<div class="info-kicker">一個衛星計畫由空中、發射、地面三部分組成；「飛行操作」就位在地面部分</div>
+
+<svg style="position:absolute;left:0;top:0" width="1600" height="900">
+ <g fill="var(--muted)"><path d="M466 487 h30 v-18 l30 28 -30 28 v-18 h-30z"/><path d="M926 487 h30 v-18 l30 28 -30 28 v-18 h-30z"/></g>
+</svg>
+
+<!-- 空中 -->
+<div class="col card" style="left:60px;width:400px;border-top:6px solid var(--tasa)">
+ <div class="hd" style="background:var(--tasa)"><b>空中部分</b><span>衛星本身</span></div>
+ <div style="padding:22px 24px;display:flex;flex-direction:column;gap:14px">
+  <div class="row" style="height:84px;background:var(--tasa-light);color:var(--tasa)"><span class="num" style="background:var(--tasa)">1</span>衛星分析</div>
+  <div class="row" style="height:84px;background:var(--tasa-light);color:var(--tasa)"><span class="num" style="background:var(--tasa)">2</span>衛星設計</div>
+  <div class="row" style="height:84px;background:var(--tasa-light);color:var(--tasa)"><span class="num" style="background:var(--tasa)">3</span>衛星製造</div>
+  <div class="row" style="height:84px;background:var(--tasa-light);color:var(--tasa)"><span class="num" style="background:var(--tasa)">4</span>衛星組裝</div>
+  <div class="row" style="height:84px;background:var(--tasa-light);color:var(--tasa)"><span class="num" style="background:var(--tasa)">5</span>衛星測試</div>
+ </div>
+</div>
+
+<!-- 發射 -->
+<div class="col card" style="left:520px;width:400px;border-top:6px solid var(--purple)">
+ <div class="hd" style="background:var(--purple)"><b>發射部分</b><span>火箭與入軌</span></div>
+ <div style="padding:60px 24px 0;display:flex;flex-direction:column;align-items:center;gap:0">
+  <div class="row" style="width:100%;height:130px;font-size:30px;justify-content:center;background:color-mix(in srgb,var(--purple) 12%,#fff);color:var(--purple)">帶衛星上太空</div>
+  <svg width="40" height="80"><path d="M20 4 v52 M6 44 l14 20 14-20" stroke="var(--purple)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div class="row" style="width:100%;height:130px;font-size:30px;justify-content:center;background:color-mix(in srgb,var(--purple) 12%,#fff);color:var(--purple)">入軌</div>
+ </div>
+</div>
+
+<!-- 地面 -->
+<div class="col card" style="left:980px;width:560px;border-top:6px solid var(--green)">
+ <div class="hd" style="background:var(--green)"><b>地面部分</b><span>衛星監控、操作、資料接收與處理</span></div>
+ <div style="padding:18px 24px 0">
+  <div style="position:relative;border:3px solid var(--orange);border-radius:12px;background:color-mix(in srgb,var(--orange) 10%,#fff);padding:34px 14px 14px;display:flex;flex-direction:column;gap:10px">
+   <span class="chip" style="position:absolute;left:14px;top:-16px;background:var(--orange);font-size:20px;padding:4px 16px">★ 飛行操作位於這裡</span>
+   <div class="row" style="height:68px;background:#fff;color:var(--ink);border:1.5px solid var(--orange)"><span class="num" style="background:var(--orange)">1</span>衛星監控</div>
+   <div class="row" style="height:68px;background:#fff;color:var(--ink);border:1.5px solid var(--orange)"><span class="num" style="background:var(--orange)">2</span>衛星操作</div>
+  </div>
+  <div class="row" style="height:68px;margin-top:12px;background:color-mix(in srgb,var(--green) 12%,#fff);color:var(--ink)"><span class="num" style="background:var(--green)">3</span>資料接收與處理</div>
+  <div style="margin-top:22px;font-size:20px;font-weight:700;color:var(--green)">地面部分的主要設施</div>
+  <div style="margin-top:10px;line-height:1.2">
+   <span class="chip2">衛星操控中心 SOCC</span><span class="chip2">中壢站</span><span class="chip2">台南一站／二站</span><span class="chip2">新竹 X 頻段接收站</span><span class="chip2">資料處理中心</span><span class="chip2">海外站</span><span class="chip2">發射場</span>
+  </div>
+ </div>
+</div>
+
+<div class="info-foot"><span>資料來源：地面操控系統應用 2023</span><span>衛星飛行操作｜資訊圖表 01</span></div>
+</div></body></html>

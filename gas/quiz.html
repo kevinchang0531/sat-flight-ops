@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<style>
+  :root{--tasa:#002B8A;--green:#1C9F47;--red:#FF3A41;--line:#d5dcea;--muted:#5b6478}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Microsoft JhengHei","Noto Sans TC","PingFang TC",sans-serif;background:#f3f6fc;color:#1d2433}
+  header{background:var(--tasa);color:#fff;padding:18px 20px}
+  header h1{margin:0;font-size:20px} header p{margin:4px 0 0;font-size:13px;opacity:.85}
+  main{max-width:720px;margin:0 auto;padding:16px}
+  .box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+  .q{font-weight:700;margin-bottom:10px;line-height:1.5}
+  .q .no{display:inline-block;background:var(--tasa);color:#fff;border-radius:6px;padding:0 8px;margin-right:6px;font-size:14px}
+  label.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin:6px 0;cursor:pointer;line-height:1.45}
+  label.opt input{margin-top:4px}
+  label.opt.sel{border-color:var(--tasa);background:#e8eefb}
+  label.opt.right{border-color:var(--green);background:#e6f6ec}
+  label.opt.wrong{border-color:var(--red);background:#ffecec}
+  .exp{display:none;margin-top:8px;font-size:14px;color:var(--muted);border-left:4px solid var(--tasa);padding-left:10px}
+  input[type=text]{width:100%;font-size:18px;padding:10px 12px;border:1px solid var(--line);border-radius:10px}
+  button{width:100%;font-size:18px;font-weight:700;padding:14px;border:0;border-radius:12px;background:var(--tasa);color:#fff;cursor:pointer}
+  button:disabled{opacity:.5}
+  #result{display:none;text-align:center} #result .big{font-size:56px;font-weight:800;color:var(--tasa)}
+  .err{color:var(--red);font-size:14px;margin-top:8px}
+</style>
+</head>
+<body>
+<header><h1>衛星飛行操作｜課後測驗</h1><p>衛星科技與工程導論・10 題選擇題・每題 10 分</p></header>
+<main>
+  <div class="box">
+    <div class="q">請輸入學號</div>
+    <input type="text" id="sid" placeholder="例：B11203045" maxlength="15" autocomplete="off">
+  </div>
+  <div id="qs"></div>
+  <div class="box" id="submitBox">
+    <button id="btn">送出作答</button>
+    <div class="err" id="err"></div>
+  </div>
+  <div class="box" id="result">
+    <div>你的分數</div><div class="big" id="score"></div>
+    <div id="detail"></div>
+    <p style="font-size:14px;color:#5b6478">已記錄學號與成績。往上捲可看每題解析。</p>
+  </div>
+</main>
+<script>
+const QS = [
+  {q:'一顆在 561 km 高度運行的低軌衛星，繞地球一圈大約需要多久？',
+   o:['約 1.6 小時','約 12 小時','約 23.8 小時','約 27 天'],
+   e:'軌道越低、週期越短。561 km 約 1.60 小時，一天約繞 15 圈；地球同步軌道（36,000 km）才是約 23.8 小時一圈。'},
+  {q:'衛星的「軌道計數（Orbit Number）」在什麼時候加 1？',
+   o:['每次通過任一地面站上空時','每次向北通過赤道（升交點）時','每次進入地球陰影（日蝕）時','每天 UTC 0 時'],
+   e:'每次向北通過赤道交叉點（升交點）加 1 軌；發射後到第一次通過升交點之前為第 0 軌。'},
+  {q:'TASA 地面設施中，負責接收光學遙測影像（X 頻段）的是哪一站？',
+   o:['中壢站','台南站','新竹 X 頻段接收站','南極 McMurdo 站'],
+   e:'中壢、台南為 S 頻段遙傳指令追蹤站（指令與健康資料）；新竹 X 頻段站（7.2 m 天線，8025~8400 MHz）接收影像資料。'},
+  {q:'關於福衛八號 B 星的 S 頻段遙控遙測鏈路，下列何者正確？',
+   o:['上行速率比下行快','上行固定 32 kbps，下行依衛星模式從 50 kbps 到 2 Mbps','上下行都固定 2 Mbps','只有下行，沒有上行'],
+   e:'上行（指令）固定 32 kbps；下行（遙測）依模式切換：LEO 50 kbps、ASH 安全模式 250 kbps、Normal 2 Mbps。上下行速率不對稱。'},
+  {q:'衛星剛發射後，地面站在預估時間第一次嘗試通聯卻沒收到訊號，最合理的下一步是？',
+   o:['立即宣告衛星失聯','對衛星連續發送重開機指令','依概估軌道參數重新計算下一次過站時間，再嘗試通聯','改用 X 頻段發送指令'],
+   e:'第一次接觸靠火箭公司提供的概估軌道估算過站；沒抓到訊號就重新計算下一次接觸地面站的時間。'},
+  {q:'為什麼衛星操控需要南極、挪威、阿拉斯加、北極等海外支援站？',
+   o:['因為台灣的天線口徑太小','發射與早期軌道、緊急狀況及軌道轉換時，需要更多、更即時的通聯機會','海外站的電費比較便宜','國際法規定必須使用海外站'],
+   e:'海外支援站提供發射與早期軌道、衛星緊急及軌道轉換等作業所需的操作支援，以委託或國際合作方式取得。'},
+  {q:'通聯時發現電池電壓降到 27.5 V。依福衛八號 B 星的電力保護設計（低電壓 Level 1 門檻 27.8 V），會先發生什麼事？',
+   o:['關閉酬載以節省電力','立刻點燃推進器','進入軌道控制模式 OCM','電壓仍正常，不會有任何動作'],
+   e:'低電壓 Level 1（27.8 V）關閉酬載；若再降到 Level 2（26.4 V）則觸發 ARO 自動恢復程序。'},
+  {q:'衛星 FDIR（失效偵測、隔離與恢復）由低到高的四層監測順序為何？',
+   o:['FIR → FM → GRP → SM','GRP → SM → FIR → FM','FM → FIR → SM → GRP','SM → GRP → FM → FIR'],
+   e:'SM 標準監測 → GRP 群組監測 → FM 功能監測 → FIR 故障隔離與恢復。'},
+  {q:'衛星的 4 顆反應輪中有 1 顆第一次發生故障時，FDIR 的處理方式是？',
+   o:['立刻觸發 ARO，讓整顆衛星重開','自動改用三輪構型繼續控制姿態','關閉整個姿態控制次系統','停止一切動作，等待地面下指令'],
+   e:'反應輪第一次故障時自動改用三輪構型；第二次故障才觸發 ARO。這是冗餘設計的典型應用。'},
+  {q:'光學取像的壓縮比（CR）從名義值 2.6 改成 8，最可能的影響是？',
+   o:['每張影像資料量變小、下傳時間縮短，但影像品質可能下降','每張影像資料量變大、下傳時間變長','影像解析度從 1 公尺提升到 0.5 公尺','完全沒有任何影響'],
+   e:'壓縮比越高，資料量越小、越容易在有限下傳率（< 500 Mbps）內傳完，代價是影像品質。CR 2.6 為名義模式，CR 8 用於下傳率受限時。'}
+];
+const L = ['A','B','C','D'];
+const qs = document.getElementById('qs');
+QS.forEach((it,i)=>{
+  const d = document.createElement('div'); d.className='box';
+  d.innerHTML = '<div class="q"><span class="no">'+(i+1)+'</span>'+it.q+'</div>' +
+    it.o.map((t,j)=>'<label class="opt" data-q="'+i+'" data-v="'+L[j]+'"><input type="radio" name="q'+i+'" value="'+L[j]+'"><span>('+L[j]+') '+t+'</span></label>').join('') +
+    '<div class="exp" id="exp'+i+'">解析：'+it.e+'</div>';
+  qs.appendChild(d);
+});
+qs.addEventListener('change', ev=>{
+  const n = ev.target.name; document.querySelectorAll('input[name="'+n+'"]').forEach(r=>r.parentElement.classList.toggle('sel', r.checked));
+});
+const btn = document.getElementById('btn'), err = document.getElementById('err');
+btn.onclick = ()=>{
+  err.textContent='';
+  const sid = document.getElementById('sid').value.trim();
+  if(!/^[A-Za-z0-9]{4,15}$/.test(sid)){ err.textContent='請輸入正確學號（4–15 碼英數字）'; window.scrollTo(0,0); return; }
+  const ans = QS.map((_,i)=>{ const c=document.querySelector('input[name="q'+i+'"]:checked'); return c?c.value:null; });
+  const miss = ans.map((a,i)=>a?null:i+1).filter(Boolean);
+  if(miss.length){ err.textContent='還有題目沒作答：第 '+miss.join('、')+' 題'; return; }
+  btn.disabled=true; btn.textContent='送出中…';
+  google.script.run.withSuccessHandler(r=>{
+    document.getElementById('submitBox').style.display='none';
+    document.querySelectorAll('input').forEach(x=>x.disabled=true);
+    QS.forEach((_,i)=>{
+      document.querySelectorAll('label[data-q="'+i+'"]').forEach(lb=>{
+        if(lb.dataset.v===r.key[i]) lb.classList.add('right');
+        else if(lb.dataset.v===ans[i]) lb.classList.add('wrong');
+      });
+      document.getElementById('exp'+i).style.display='block';
+    });
+    document.getElementById('score').textContent=r.score;
+    document.getElementById('detail').textContent='答對 '+r.nRight+' / 10 題'+(r.attempt>1?'（第 '+r.attempt+' 次作答）':'');
+    const res=document.getElementById('result'); res.style.display='block'; res.scrollIntoView({behavior:'smooth'});
+  }).withFailureHandler(e=>{
+    btn.disabled=false; btn.textContent='送出作答'; err.textContent='送出失敗：'+e.message;
+  }).submitQuiz(sid, ans);
+};
+</script>
+</body>
+</html>

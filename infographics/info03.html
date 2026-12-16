@@ -1,0 +1,73 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><link rel="stylesheet" href="../assets/tasa.css"><style>
+body{margin:0}
+.st{position:absolute;top:360px;width:350px;height:166px;box-sizing:border-box;padding:12px 16px}
+.st h3{margin:0 0 6px;font-size:24px}
+.st p{margin:0;font-size:18px;line-height:1.5;color:var(--ink)}
+.tag{position:absolute;font-size:16px;font-weight:700;padding:2px 10px;border-radius:999px;background:#fff;border:1.5px solid;white-space:nowrap}
+.c3{display:inline-block;padding:8px 12px;border-radius:8px;font-size:19px;font-weight:700;color:#fff;background:var(--tasa);margin-right:10px}
+</style></head>
+<body><div class="info-page">
+<h1 class="info-title">地面操控系統架構</h1><img class="info-logo" src="../images/tasa_blue.png">
+<div class="info-kicker">衛星經 S／X 頻段與國內外地面站連線，再匯入衛星操控中心 SOCC 與資料處理中心</div>
+
+<svg style="position:absolute;left:0;top:0" width="1600" height="900">
+ <defs>
+  <marker id="aB" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="13" refY="8" orient="auto-start-reverse"><path d="M0 0L16 8L0 16z" fill="var(--tasa)"/></marker>
+  <marker id="aO" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="13" refY="8" orient="auto"><path d="M0 0L16 8L0 16z" fill="var(--orange)"/></marker>
+  <marker id="aT" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="13" refY="8" orient="auto-start-reverse"><path d="M0 0L16 8L0 16z" fill="var(--teal)"/></marker>
+  <marker id="aG" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="13" refY="8" orient="auto"><path d="M0 0L16 8L0 16z" fill="var(--muted)"/></marker>
+ </defs>
+ <!-- 衛星鏈路 -->
+ <path d="M790 240 L235 358" stroke="var(--teal)" stroke-width="3.5" stroke-dasharray="10 7" fill="none" marker-start="url(#aT)" marker-end="url(#aT)"/>
+ <path d="M800 244 L612 358" stroke="var(--tasa)" stroke-width="4" fill="none" marker-start="url(#aB)" marker-end="url(#aB)"/>
+ <path d="M810 244 L988 358" stroke="var(--tasa)" stroke-width="4" fill="none" marker-start="url(#aB)" marker-end="url(#aB)"/>
+ <path d="M820 240 L1365 358" stroke="var(--orange)" stroke-width="4.5" fill="none" marker-end="url(#aO)"/>
+ <!-- 地面連線 -->
+ <g stroke="var(--muted)" stroke-width="3" fill="none" marker-end="url(#aG)">
+  <path d="M235 528 V648"/><path d="M612 528 V648"/><path d="M988 528 V648"/>
+  <path d="M1365 528 V580 H1040 V648"/>
+  <path d="M1080 740 H1198"/>
+ </g>
+ <!-- 衛星圖示 -->
+ <g transform="translate(800,208)">
+  <rect x="-24" y="-24" width="48" height="48" rx="6" fill="var(--tasa)"/>
+  <rect x="-100" y="-14" width="68" height="28" fill="var(--tasa-2)"/><rect x="32" y="-14" width="68" height="28" fill="var(--tasa-2)"/>
+  <g stroke="#fff" stroke-width="1.5"><path d="M-83 -14V14M-66 -14V14M-49 -14V14M49 -14V14M66 -14V14M83 -14V14"/></g>
+ </g>
+</svg>
+<div style="position:absolute;left:930px;top:190px;font-size:26px;font-weight:800;color:var(--tasa)">衛星</div>
+
+<!-- 圖例 -->
+<div style="position:absolute;left:1190px;top:168px;font-size:17px;line-height:1.75;width:350px">
+ <div><svg width="46" height="12"><path d="M2 6H44" stroke="var(--tasa)" stroke-width="4"/></svg> S 頻段（上鏈＋下鏈）</div>
+ <div><svg width="46" height="12"><path d="M2 6H44" stroke="var(--orange)" stroke-width="4"/></svg> X 頻段（資料下載）</div>
+ <div><svg width="46" height="12"><path d="M2 6H44" stroke="var(--teal)" stroke-width="3.5" stroke-dasharray="8 5"/></svg> 海外支援（委託／國際合作）</div>
+ <div><svg width="46" height="12"><path d="M2 6H44" stroke="var(--muted)" stroke-width="3"/></svg> 地面連線</div>
+</div>
+
+<!-- 連線標籤 -->
+<div class="tag" style="left:380px;top:312px;color:var(--teal);border-color:var(--teal)">海外支援</div>
+<div class="tag" style="left:630px;top:317px;color:var(--tasa);border-color:var(--tasa)">S 頻段</div>
+<div class="tag" style="left:890px;top:316px;color:var(--tasa);border-color:var(--tasa)">S 頻段</div>
+<div class="tag" style="left:1105px;top:309px;color:var(--orange);border-color:var(--orange)">X 頻段下載</div>
+
+<!-- 地面站 -->
+<div class="st card card-top" style="left:60px;border-top-color:var(--teal)"><h3 style="color:var(--teal)">海外四站</h3><p>南極 McMurdo、挪威 Tromso<br>阿拉斯加 Fairbanks、北極 Svalbard<br>發射與早期軌道、緊急、軌道轉換支援</p></div>
+<div class="st card card-top" style="left:437px"><h3 style="color:var(--tasa)">中壢站（S 頻段）</h3><p>8 m 碟型天線、3 軸控制<br>上鏈 2025~2120 MHz<br>下鏈 2200~2300 MHz</p></div>
+<div class="st card card-top" style="left:813px"><h3 style="color:var(--tasa)">台南一站／二站（S）</h3><p>8 m 碟型天線、3 軸控制<br>上鏈 2025~2120 MHz<br>下鏈 2200~2300 MHz</p></div>
+<div class="st card card-top" style="left:1190px;border-top-color:var(--orange)"><h3 style="color:var(--orange)">新竹站（X 頻段）</h3><p>7.2 m 碟型天線、3 軸控制<br>8025~8400 MHz<br>最高接收 600 Mbps</p></div>
+
+<!-- SOCC -->
+<div class="card card-top" style="position:absolute;left:60px;top:650px;width:1020px;height:180px;box-sizing:border-box;padding:12px 20px;border-top-color:var(--green)">
+ <div style="font-size:26px;font-weight:800;color:var(--green)">衛星操控中心 SOCC <span style="font-size:18px;font-weight:400;color:var(--muted)">衛星監控、指令上鏈、操控</span></div>
+ <div style="margin-top:14px"><span class="c3" style="background:var(--green)">任務控制中心</span><span class="c3" style="background:var(--green)">飛行動態分析中心</span><span class="c3" style="background:var(--green)">資料控制中心</span></div>
+ <div style="margin-top:14px;font-size:18px;color:var(--ink)">24/7/365 操作、指令編碼與上鏈</div>
+</div>
+<!-- 資料處理中心 -->
+<div class="card card-top" style="position:absolute;left:1200px;top:650px;width:340px;height:180px;box-sizing:border-box;padding:12px 20px;border-top-color:var(--purple)">
+ <div style="font-size:26px;font-weight:800;color:var(--purple)">資料處理中心</div>
+ <div style="margin-top:12px;font-size:19px;line-height:1.5">接收酬載資料，<br>製作資料產品</div>
+</div>
+
+<div class="info-foot"><span>資料來源：地面操控系統應用；TASA 簡介</span><span>衛星飛行操作｜資訊圖表 03</span></div>
+</div></body></html>

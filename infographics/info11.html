@@ -1,0 +1,65 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><link rel="stylesheet" href="../assets/tasa.css">
+<style>
+body{margin:0}
+.wrap{position:absolute;left:60px;top:150px;width:1480px;height:694px}
+.a{position:absolute;box-sizing:border-box}
+.c-tasa{--c:var(--tasa)}.c-green{--c:var(--green)}.c-red{--c:var(--red)}.c-orange{--c:var(--orange)}.c-purple{--c:var(--purple)}.c-teal{--c:var(--teal)}
+.tint{background:color-mix(in srgb,var(--c) 10%,#fff);border:2px solid var(--c);border-radius:12px}
+.st{position:absolute;top:56px;width:182px;height:170px;box-sizing:border-box;padding:10px 6px;text-align:center;display:flex;flex-direction:column;justify-content:center}
+.st .n{font-size:16px;font-weight:800;color:var(--c)}
+.st .t{font-size:22px;font-weight:800;margin:2px 0 6px;line-height:1.2}
+.st .d{font-size:17px;font-weight:700;line-height:1.35;color:var(--ink)}
+.g{position:absolute;box-sizing:border-box;border-radius:8px;text-align:center;font-weight:800;font-size:19px;padding:6px 0;color:#fff}
+.gt{position:absolute;box-sizing:border-box;border:2px solid var(--c);border-radius:12px;background:color-mix(in srgb,var(--c) 10%,#fff);padding:10px 14px;width:222px;height:150px}
+.gt .k{font-size:34px;font-weight:800;color:var(--c);line-height:1.15}
+.gt .d{font-size:18px;font-weight:700;line-height:1.35;margin-top:4px}
+svg{position:absolute;left:0;top:0;overflow:visible}
+</style></head>
+<body><div class="info-page"><h1 class="info-title">光學酬載資料流</h1><img class="info-logo" src="../images/tasa_blue.png"><div class="info-kicker">從取像到資料處理中心的七個環節；壓縮比決定資料量與下傳時間的取捨</div>
+<div class="wrap">
+<!-- band labels -->
+<div class="a" style="left:0;top:4px;width:932px;height:36px;border-radius:8px;background:var(--tasa);color:#fff;font-size:20px;font-weight:800;text-align:center;line-height:36px">衛星端：光學酬載 RSI（電子單元 EU）</div>
+<div class="a" style="left:966px;top:4px;width:514px;height:36px;border-radius:8px;background:var(--teal);color:#fff;font-size:20px;font-weight:800;text-align:center;line-height:36px">地面端</div>
+
+<div class="st tint c-tasa" style="left:0"><div class="n">① 取像</div><div class="t">光學成像</div><div class="d">OSA 光學<br>→ FPA 焦平面</div></div>
+<div class="st tint c-tasa" style="left:216px"><div class="n">② 壓縮</div><div class="t">影像壓縮</div><div class="d">CR 2.6 名義<br>／4／8</div></div>
+<div class="st tint c-tasa" style="left:432px"><div class="n">③ 儲存</div><div class="t">SSR 儲存</div><div class="d">≤512 個檔案<br>≥512 Gbits</div></div>
+<div class="st tint c-tasa" style="left:648px"><div class="n">④ 格式化</div><div class="t">CCSDS</div><div class="d">封裝成<br>CCSDS 格式</div></div>
+<div class="st tint c-orange" style="left:864px;width:182px"><div class="n">⑤ 下傳</div><div class="t">X 頻段下傳</div><div class="d">8.2 GHz<br>&lt; 500 Mbps</div></div>
+<div class="st tint c-teal" style="left:1080px"><div class="n">⑥ 地面接收</div><div class="t">X 頻段站</div><div class="d">新竹 X 頻段<br>接收站</div></div>
+<div class="st tint c-teal" style="left:1298px"><div class="n">⑦ 處理</div><div class="t">資料處理中心</div><div class="d">製作資料產品</div></div>
+<svg width="1480" height="694"><g stroke="#002B8A" stroke-width="4"><path d="M184 141H208"/><path d="M400 141H424"/><path d="M616 141H640"/><path d="M832 141H856"/><path d="M1048 141H1072"/><path d="M1264 141H1290"/></g>
+<g fill="#002B8A"><path d="M214 141l-10 -8v16z"/><path d="M430 141l-10 -8v16z"/><path d="M646 141l-10 -8v16z"/><path d="M862 141l-10 -8v16z"/><path d="M1078 141l-10 -8v16z"/><path d="M1296 141l-10 -8v16z"/></g></svg>
+
+<!-- tradeoff -->
+<div class="a card card-top" style="left:0;top:262px;width:930px;height:432px;padding:12px 22px"><div style="font-size:23px;font-weight:800;color:var(--tasa)">壓縮比 vs 資料量 vs 下傳時間（相對高低示意）</div></div>
+<svg width="1480" height="694" viewBox="0 0 1480 694">
+<g stroke="#d5dcea" stroke-width="2"><path d="M60 640H880"/><path d="M60 360V640"/></g>
+<text x="52" y="372" text-anchor="end" font-size="18" fill="#5b6478">高</text><text x="52" y="638" text-anchor="end" font-size="18" fill="#5b6478">低</text>
+<g font-size="18" font-weight="800" fill="#fff" text-anchor="middle">
+<!-- CR 2.6 -->
+<rect x="90" y="370" width="70" height="270" rx="4" fill="#002B8A"/><rect x="170" y="370" width="70" height="270" rx="4" fill="#FFA200"/><rect x="250" y="400" width="60" height="240" rx="4" fill="#1C9F47"/>
+<!-- CR 4 -->
+<rect x="380" y="470" width="70" height="170" rx="4" fill="#002B8A"/><rect x="460" y="470" width="70" height="170" rx="4" fill="#FFA200"/><rect x="540" y="450" width="60" height="190" rx="4" fill="#1C9F47"/>
+<!-- CR 8 -->
+<rect x="670" y="560" width="70" height="80" rx="4" fill="#002B8A"/><rect x="750" y="560" width="70" height="80" rx="4" fill="#FFA200"/><rect x="830" y="530" width="50" height="110" rx="4" fill="#1C9F47"/>
+</g>
+<g font-size="22" font-weight="800" text-anchor="middle" fill="#1d2433">
+<text x="200" y="672">CR 2.6（名義）</text><text x="490" y="672">CR 4（常用）</text><text x="780" y="672">CR 8</text></g>
+<text x="200" y="362" text-anchor="middle" font-size="19" font-weight="800" fill="#002B8A">資料量大・下傳久</text>
+<text x="490" y="440" text-anchor="middle" font-size="19" font-weight="800" fill="#5b6478">折衷</text>
+<text x="780" y="510" text-anchor="middle" font-size="19" font-weight="800" fill="#1C9F47">資料量小・下傳快</text>
+<g font-size="17" font-weight="700"><rect x="560" y="318" width="16" height="16" fill="#002B8A"/><text x="582" y="332" fill="#1d2433">資料量</text><rect x="660" y="318" width="16" height="16" fill="#FFA200"/><text x="682" y="332" fill="#1d2433">下傳時間</text><rect x="780" y="318" width="16" height="16" fill="#1C9F47"/><text x="802" y="332" fill="#1d2433">影像細節保留</text></g>
+</svg>
+<div class="a" style="left:22px;top:310px;font-size:17px;color:var(--muted);width:520px;line-height:1.35">CR=8 用於下傳率 &lt; 500 Mbps；常用 2.6 與 4</div>
+
+<!-- GTM -->
+<div class="a card card-top" style="left:966px;top:262px;width:514px;height:432px;padding:12px 22px;border-top-color:var(--purple)">
+<div style="font-size:23px;font-weight:800;color:var(--purple)">GTM 科學酬載操作約束</div>
+<div style="font-size:17px;color:var(--muted);margin-top:4px;line-height:1.35">伽瑪射線暫態監測儀（清華大學），監測 30 keV–2 MeV 伽瑪射線暴</div></div>
+<div class="gt c-purple" style="left:990px;top:370px;width:216px"><div class="d" style="margin:0">操作時段</div><div class="k" style="font-size:28px;margin-top:8px">只在日蝕期</div></div>
+<div class="gt c-purple" style="left:1230px;top:370px;width:226px"><div class="d" style="margin:0">工作週期</div><div class="k">duty cycle<br>≤ 36%</div></div>
+<div class="gt c-red" style="left:990px;top:538px;width:216px"><div class="d" style="margin:0">避開區域</div><div class="k" style="font-size:28px;margin-top:8px">極區與 SAA</div></div>
+<div class="gt c-orange" style="left:1230px;top:538px;width:226px"><div class="d" style="margin:0">開機前板溫</div><div class="k" style="font-size:30px;margin-top:8px">-10 ~ +40℃</div></div>
+</div>
+<div class="info-foot"><span>資料來源：RSI EU；EU_SSR；GTM</span><span>衛星飛行操作｜資訊圖表 11</span></div></div></body></html>

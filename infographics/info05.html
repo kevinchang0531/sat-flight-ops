@@ -1,0 +1,70 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><link rel="stylesheet" href="../assets/tasa.css"><style>
+body{margin:0}
+.end{position:absolute;top:164px;width:270px;height:578px;box-sizing:border-box;padding:18px;text-align:center}
+.end h2{margin:10px 0 8px;font-size:30px}
+.end p{margin:0;font-size:18px;line-height:1.55;color:var(--ink);text-align:left}
+.lane{position:absolute;left:380px;width:840px;box-sizing:border-box}
+.ln{position:absolute;left:20px;top:0;height:100%;display:flex;flex-direction:column;justify-content:center}
+.ln b{font-size:28px}.ln span{font-size:19px;color:var(--ink);line-height:1.5}
+.mode{position:absolute;top:56px;width:178px;height:196px;box-sizing:border-box;border-radius:12px;text-align:center;padding-top:12px}
+.mode em{font-style:normal;display:block;font-size:26px;font-weight:800}
+.mode b{display:block;font-size:34px;margin-top:4px;line-height:1.1}
+.mode small{display:block;font-size:17px;margin-top:4px;line-height:1.35}
+</style></head>
+<body><div class="info-page">
+<h1 class="info-title">TT&amp;C 通訊鏈路</h1><img class="info-logo" src="../images/tasa_blue.png">
+<div class="info-kicker">衛星與地面站之間的上行、下行鏈路：上行速率固定且低，下行速率依模式切換</div>
+
+<svg style="position:absolute;left:0;top:0" width="1600" height="900">
+ <defs>
+  <marker id="u" markerUnits="userSpaceOnUse" markerWidth="22" markerHeight="22" refX="16" refY="11" orient="auto"><path d="M0 0L22 11L0 22z" fill="var(--tasa)"/></marker>
+  <marker id="d" markerUnits="userSpaceOnUse" markerWidth="22" markerHeight="22" refX="16" refY="11" orient="auto"><path d="M0 0L22 11L0 22z" fill="var(--green)"/></marker>
+  <marker id="x" markerUnits="userSpaceOnUse" markerWidth="22" markerHeight="22" refX="16" refY="11" orient="auto"><path d="M0 0L22 11L0 22z" fill="var(--orange)"/></marker>
+ </defs>
+ <path d="M1270 225 H334" stroke="var(--tasa)" stroke-width="8" fill="none" marker-end="url(#u)"/>
+ <path d="M334 445 H1266" stroke="var(--green)" stroke-width="8" fill="none" marker-end="url(#d)"/>
+ <path d="M334 665 H1266" stroke="var(--orange)" stroke-width="8" fill="none" marker-end="url(#x)"/>
+</svg>
+
+<div class="end card card-top"><h2 style="color:var(--tasa);margin-top:130px">衛星</h2><p style="margin-top:132px">兩套收發機 A／B，經 RF&nbsp;Switch 交叉連接 Helix／Patch 天線（天頂／天底）</p></div>
+<div class="end card card-top" style="left:1270px;border-top-color:var(--green)"><h2 style="color:var(--green);margin-top:130px">地面站</h2><p style="margin-top:132px">S 頻段站：8 m 碟型天線<br>X 頻段站：7.2 m 碟型天線</p></div>
+
+<svg style="position:absolute;left:0;top:0" width="1600" height="900">
+ <!-- 衛星圖示 -->
+ <g transform="translate(195,250)"><rect x="-28" y="-28" width="56" height="56" rx="6" fill="var(--tasa)"/><rect x="-100" y="-14" width="66" height="28" fill="var(--tasa-2)"/><rect x="34" y="-14" width="66" height="28" fill="var(--tasa-2)"/><g stroke="#fff" stroke-width="1.5"><path d="M-83 -14V14M-66 -14V14M-50 -14V14M50 -14V14M66 -14V14M83 -14V14"/></g></g>
+ <!-- 地面站圖示 -->
+ <g transform="translate(1405,250)" fill="none" stroke="var(--tasa)" stroke-width="5" stroke-linecap="round"><path d="M-40 10 A44 44 0 0 0 40 10 Z" fill="var(--tasa-light)"/><path d="M0 8 V50 M-26 54 H26"/><path d="M-6 -4 L30 -36" /></g>
+</svg>
+
+<!-- 上行 -->
+<div class="lane card card-top" style="top:164px;height:122px">
+ <div class="ln"><b style="color:var(--tasa)">上行　S 頻段</b><span>指令上傳｜上鏈頻段 2025～2120 MHz</span></div>
+ <div style="position:absolute;left:480px;top:20px;display:flex;gap:14px;align-items:center;height:82px">
+  <span class="chip" style="font-size:22px;padding:8px 18px">BPSK</span>
+  <span style="font-size:44px;font-weight:800;color:var(--tasa)">32 kbps</span><span style="font-size:18px;color:var(--muted)">固定</span></div>
+</div>
+
+<!-- 下行 S -->
+<div class="lane card card-top" style="top:306px;height:278px;border-top-color:var(--green)">
+ <div class="ln"><b style="color:var(--green)">下行　S 頻段</b><span>健康資料｜中心 2215 MHz</span><span><span class="chip" style="background:var(--green);font-size:18px;padding:2px 12px">BPSK</span>　速率依模式切換</span></div>
+ <div class="mode" style="left:300px;background:color-mix(in srgb,var(--green) 10%,#fff);color:var(--green)"><em>LEO</em><small style="color:var(--ink)">發射與早期軌道</small><b>50 kbps</b><small style="color:var(--ink)">29 dBm</small></div>
+ <div class="mode" style="left:490px;background:color-mix(in srgb,var(--green) 10%,#fff);color:var(--green)"><em>ASH</em><small style="color:var(--ink)">安全模式</small><b>250 kbps</b><small style="color:var(--ink)">31.7 dBm</small></div>
+ <div class="mode" style="left:680px;width:140px;background:var(--green);color:#fff"><em>Normal</em><small style="color:#fff">　</small><b>2 Mbps</b><small style="color:#fff">34.4 dBm</small></div>
+</div>
+
+<!-- 下行 X -->
+<div class="lane card card-top" style="top:604px;height:138px;border-top-color:var(--orange)">
+ <div class="ln"><b style="color:var(--orange)">下行　X 頻段</b><span>酬載資料下傳｜中心 8.2 GHz</span></div>
+ <div style="position:absolute;left:480px;top:28px;display:flex;gap:14px;align-items:center;height:82px">
+  <span class="chip" style="font-size:22px;padding:8px 18px;background:var(--orange)">8PSK</span>
+  <span style="font-size:22px;font-weight:700;color:var(--ink);line-height:1.4">XTx-A／B 兩套發射機<br>XTx FDIR 觸發只關 XTx</span></div>
+</div>
+
+<!-- 不對稱 -->
+<div class="card" style="position:absolute;left:60px;top:760px;width:1480px;height:72px;box-sizing:border-box;border:2px solid var(--red);display:flex;align-items:center;padding:0 24px;gap:20px">
+ <span class="chip" style="background:var(--red);font-size:22px;padding:6px 16px">速率不對稱</span>
+ <span style="font-size:23px;font-weight:700;color:var(--ink)">上行固定 32 kbps，下行 S 頻段 50 kbps~2 Mbps（依模式），X 頻段另供酬載資料下傳</span>
+</div>
+
+<div class="info-foot"><span>資料來源：XDS_TTC；CDH</span><span>衛星飛行操作｜資訊圖表 05</span></div>
+</div></body></html>

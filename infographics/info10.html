@@ -1,0 +1,61 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><link rel="stylesheet" href="../assets/tasa.css">
+<style>
+body{margin:0}
+.wrap{position:absolute;left:60px;top:150px;width:1480px;height:694px}
+.a{position:absolute;box-sizing:border-box}
+.c-tasa{--c:var(--tasa)}.c-green{--c:var(--green)}.c-red{--c:var(--red)}.c-orange{--c:var(--orange)}.c-purple{--c:var(--purple)}.c-teal{--c:var(--teal)}
+.tint{background:color-mix(in srgb,var(--c) 10%,#fff);border:2px solid var(--c);border-radius:12px}
+.solid{background:var(--c);color:#fff;border-radius:12px}
+.ctr{display:flex;align-items:center;justify-content:center;text-align:center}
+.cond{box-sizing:border-box;position:absolute;left:0;width:340px;height:96px;padding:8px 16px;font-size:19px;font-weight:700;line-height:1.4;display:flex;align-items:center}
+.act{box-sizing:border-box;position:absolute;left:400px;width:340px;height:96px;padding:8px 16px;font-size:19px;font-weight:700;line-height:1.4;display:flex;align-items:center}
+.cond b,.act b{color:var(--c)}
+svg{position:absolute;left:0;top:0;overflow:visible}
+</style></head>
+<body><div class="info-page"><h1 class="info-title">FDIR 四層架構</h1><img class="info-logo" src="../images/tasa_blue.png"><div class="info-kicker">失效偵測、隔離與恢復：由標準監測逐層往上，最嚴重時觸發 ARO（自動恢復程序）</div>
+<div class="wrap">
+<svg width="1480" height="694" viewBox="0 0 1480 694">
+<defs><marker id="m" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#002B8A"/></marker></defs>
+<!-- stepped pyramid: centre x=350 -->
+<rect x="20" y="492" width="660" height="150" rx="10" fill="#e8eefb" stroke="#002B8A" stroke-width="2"/>
+<rect x="95" y="334" width="510" height="150" rx="10" fill="#9ab0e0" stroke="#002B8A" stroke-width="2"/>
+<rect x="170" y="176" width="360" height="150" rx="10" fill="#1f4fb8" stroke="#002B8A" stroke-width="2"/>
+<rect x="235" y="18" width="230" height="150" rx="10" fill="#002B8A"/>
+<g text-anchor="middle" font-weight="800">
+<text x="350" y="86" font-size="40" fill="#fff">FIR</text><text x="350" y="124" font-size="22" fill="#fff">故障隔離與恢復</text>
+<text x="350" y="244" font-size="40" fill="#fff">FM</text><text x="350" y="282" font-size="22" fill="#fff">功能監測</text>
+<text x="350" y="402" font-size="40" fill="#002B8A">GRP</text><text x="350" y="440" font-size="22" fill="#002B8A">群組監測</text>
+<text x="350" y="560" font-size="40" fill="#002B8A">SM</text><text x="350" y="598" font-size="22" fill="#002B8A">標準監測</text>
+</g>
+<g font-size="18" font-weight="800" fill="#fff"><text x="250" y="42" font-size="18" fill="#9fd0ff">4</text><text x="186" y="200" fill="#c7d6ff">3</text><text x="111" y="358" fill="#002B8A">2</text><text x="36" y="516" fill="#002B8A">1</text></g>
+<path d="M705 640 V20" stroke="#002B8A" stroke-width="5" marker-end="url(#m)" fill="none"/>
+<text x="20" y="676" font-size="20" font-weight="700" fill="#5b6478">由下往上逐層；最嚴重時 → ARO（自動恢復程序）</text>
+</svg>
+
+<!-- right triggers -->
+<div class="a" style="left:740px;top:0;font-size:24px;font-weight:800;color:var(--tasa)">觸發例</div>
+<div class="a" style="left:740px;top:38px;width:740px;height:460px">
+<div class="cond tint c-orange" style="top:0"><div>姿態角誤差 <b>&gt; 5°</b><br>或角速率 <b>&gt; 1.5 deg/s</b>（NM／OCM）</div></div>
+<div class="act solid c-red" style="top:0;left:400px;background:var(--red)"><div>觸發 ARO（自動恢復程序）</div></div>
+<div class="cond tint c-orange" style="top:112px"><div>反應輪 RW 第 <b>1</b> 次故障<br>反應輪 RW 第 <b>2</b> 次故障</div></div>
+<div class="act tint c-tasa" style="top:112px;left:400px"><div>第 1 次：改用<b>三輪構型</b><br>第 2 次：觸發 <b style="color:var(--red)">ARO</b></div></div>
+<div class="cond tint c-orange" style="top:224px"><div>監測觸發，且斷電重開計數 <b>&lt; 4</b></div></div>
+<div class="act tint c-tasa" style="top:224px;left:400px;font-size:18px"><div>先發警告，再對設備斷電重開（計數 +1）；<b>12 小時</b>未再觸發則歸零</div></div>
+<div class="cond tint c-orange" style="top:336px"><div>X 頻段發射機 <b>XTx</b> 異常</div></div>
+<div class="act tint c-tasa" style="top:336px;left:400px"><div>只關 XTx，<b>不重開</b>整顆衛星</div></div>
+<svg width="740" height="460"><g stroke="#002B8A" stroke-width="4" fill="none"><path d="M344 48H390" marker-end="url(#m)"/><path d="M344 160H390" marker-end="url(#m)"/><path d="M344 272H390" marker-end="url(#m)"/><path d="M344 384H390" marker-end="url(#m)"/></g></svg>
+</div>
+
+<!-- redundancy -->
+<div class="a card card-top" style="left:740px;top:512px;width:740px;height:182px;padding:10px 20px;border-top-color:var(--teal)">
+<div style="font-size:22px;font-weight:800;color:var(--teal)">冗餘設計：A/B 冷備援與交叉連接</div></div>
+<svg width="1480" height="694" viewBox="0 0 1480 694">
+<g font-weight="800" font-size="22" text-anchor="middle">
+<rect x="780" y="578" width="170" height="92" rx="10" fill="#e8eefb" stroke="#002B8A" stroke-width="2.5"/><text x="865" y="618" fill="#002B8A">A 側</text><text x="865" y="648" font-size="18" font-weight="700" fill="#5b6478">主用</text>
+<rect x="1270" y="578" width="170" height="92" rx="10" fill="#fff4de" stroke="#FFA200" stroke-width="2.5"/><text x="1355" y="618" fill="#b36f00">B 側</text><text x="1355" y="648" font-size="18" font-weight="700" fill="#5b6478">冷備援</text>
+<path d="M952 608 L1268 640 M952 640 L1268 608" stroke="#2F8083" stroke-width="3.5" fill="none"/>
+<text x="1110" y="596" font-size="20" fill="#2F8083">交叉連接 cross-strap</text>
+<text x="1110" y="672" font-size="20" fill="#2F8083">故障切換 failover</text>
+</g></svg>
+</div>
+<div class="info-foot"><span>資料來源：AOCS 失效偵測；EPS；XDS_TTC</span><span>衛星飛行操作｜資訊圖表 10</span></div></div></body></html>
