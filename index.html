@@ -125,17 +125,22 @@
 <!-- 9 為什麼不會掉下來 -->
 <section class="w">
   <h2>衛星為什麼不會掉下來？</h2>
-  <div class="sub">它一直在「掉」，只是同時往前飛得夠快</div>
+  <div class="sub">它一直在「掉」，只是同時往前飛得夠快（561 km 的衛星約 1.6 小時繞一圈，動畫加速播放）</div>
   <div class="g2" style="margin-top:10px;align-items:center">
-    <svg viewBox="0 0 600 520" style="width:100%;height:520px">
+    <svg viewBox="-20 -20 640 640" style="width:100%;height:600px">
       <circle cx="300" cy="300" r="150" fill="#e8eefb" stroke="#002B8A" stroke-width="3"/>
       <text x="300" y="308" text-anchor="middle" font-size="28" fill="#002B8A" font-weight="700">地球</text>
       <circle cx="300" cy="300" r="250" fill="none" stroke="#9240F2" stroke-width="3" stroke-dasharray="10 8"/>
-      <circle cx="300" cy="50" r="18" fill="#FFA200"/>
-      <line x1="300" y1="50" x2="470" y2="50" stroke="#1C9F47" stroke-width="5" marker-end="url(#a1)"/>
-      <line x1="300" y1="50" x2="300" y2="150" stroke="#FF3A41" stroke-width="5" marker-end="url(#a2)"/>
-      <text x="480" y="44" font-size="24" fill="#1C9F47" font-weight="700">速度</text>
-      <text x="312" y="140" font-size="24" fill="#FF3A41" font-weight="700">引力</text>
+      <g>
+        <animateTransform attributeName="transform" type="rotate" from="0 300 300" to="360 300 300" dur="12s" repeatCount="indefinite"/>
+        <line x1="300" y1="50" x2="420" y2="50" stroke="#1C9F47" stroke-width="5" marker-end="url(#a1)"/>
+        <line x1="300" y1="50" x2="300" y2="130" stroke="#FF3A41" stroke-width="5" marker-end="url(#a2)"/>
+        <g><animateTransform attributeName="transform" type="rotate" from="0 300 50" to="-360 300 50" dur="12s" repeatCount="indefinite"/>
+          <rect x="262" y="43" width="24" height="14" fill="#002B8A"/><rect x="314" y="43" width="24" height="14" fill="#002B8A"/>
+          <rect x="288" y="38" width="24" height="24" rx="3" fill="#FFA200" stroke="#002B8A" stroke-width="2"/></g>
+        <text x="436" y="40" font-size="24" fill="#1C9F47" font-weight="700"><animateTransform attributeName="transform" type="rotate" from="0 460 32" to="-360 460 32" dur="12s" repeatCount="indefinite"/>速度</text>
+        <text x="312" y="122" font-size="24" fill="#FF3A41" font-weight="700"><animateTransform attributeName="transform" type="rotate" from="0 336 114" to="-360 336 114" dur="12s" repeatCount="indefinite"/>引力</text>
+      </g>
       <defs><marker id="a1" markerWidth="10" markerHeight="10" refX="6" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1C9F47"/></marker>
       <marker id="a2" markerWidth="10" markerHeight="10" refX="6" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#FF3A41"/></marker></defs>
     </svg>
