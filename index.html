@@ -216,18 +216,26 @@
         <tr><td>UTC（1972）</td><td>銫原子鐘時間</td></tr>
         <tr><td>GPS 時間</td><td>自 1980-01-06 起算，以週數＋週內秒表示</td></tr>
         <tr><td>閏秒</td><td>由 IERS 發布，修正 UTC 與 UT1 的差</td></tr>
+        <tr><td>IERS</td><td>國際地球自轉與參考系統服務：監測地球自轉快慢，決定何時加閏秒</td></tr>
       </table>
       <div class="callout red" style="margin-top:20px;font-size:22px">GPS 週數若只用 10 bits，每 1024 週歸零（1999、2019、2038…）；改 13 bits 可用到 2137 年。<br>FS-8B 的 GPS leap second 設為 18 秒。</div>
     </div>
     <div class="c t p"><h3>TLE 兩行軌道要素</h3>
-      <p style="margin:0 0 12px">一種軌道編碼方式，描述「某一曆元時刻」衛星的軌道根數，是全世界交換軌道資訊的通用格式。</p>
+      <p style="margin:0 0 10px;font-size:21px">描述「某一曆元時刻」衛星軌道根數的通用格式，全世界用它交換軌道資訊。</p>
       <pre style="font-size:21px;background:#f5f8fe;padding:14px;border-radius:10px;box-shadow:none;width:100%;margin:0">1 NNNNNU NNNNNAAA NNNNN.NNNNNNNN ...
 2 NNNNN NNN.NNNN NNN.NNNN NNNNNNN ...</pre>
-      <p style="font-size:22px;color:var(--muted);margin-top:12px">傾角、升交點赤經、離心率、近地點幅角、平近點角、平均運動……</p>
+      <div class="oe">
+        <div><b>傾角 i</b>軌道面和赤道面的夾角（0° 沿赤道、90° 過兩極）</div>
+        <div><b>升交點赤經 Ω</b>衛星由南往北穿越赤道的位置，決定軌道面朝向</div>
+        <div><b>離心率 e</b>軌道有多扁：0 是正圓，越接近 1 越扁</div>
+        <div><b>近地點幅角 ω</b>最靠近地球的點，在軌道面上的角度位置</div>
+        <div><b>平近點角 M</b>曆元時刻衛星在軌道上的位置（以平均速度換算）</div>
+        <div><b>平均運動 n</b>一天繞地球幾圈（如 561 km 約 15 圈）</div>
+      </div>
     </div>
   </div>
   <div class="src">資料來源：衛星地面操控系統於衛星任務之應用、FS-8B AOCS 次系統設計與操作</div>
-  <aside class="notes">「差一秒差 7 公里」由軌道速度約 7.5 km/s 推得，可當課堂推算題。</aside>
+  <aside class="notes">「差一秒差 7 公里」由軌道速度約 7.5 km/s 推得，可當課堂推算題。軌道根數口訣：i、Ω 決定軌道面「在哪、朝哪」；e、ω 決定軌道「多扁、扁向哪」；M 決定衛星「此刻在哪」；n 決定「繞多快」。IERS 監測地球自轉，地球轉慢了累積接近 0.9 秒就宣告加閏秒。</aside>
 </section>
 
 <!-- 14 投票 -->

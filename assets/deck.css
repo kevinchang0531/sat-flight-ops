@@ -121,3 +121,9 @@ table.tb tr:nth-child(even) td { background: #f5f8fe; }
 .reveal section.info .fx-ex b { color: #c77e00; }
 .reveal section.info .fx-gm { margin-top: 8px; padding: 8px 14px; background: #eef2fb; border-left: 6px solid var(--tasa); border-radius: 8px; font-size: 17px; line-height: 1.45; }
 .reveal section.info .fx-gm b { color: var(--tasa); font-size: 19px; }
+
+/* 第 13 頁：軌道根數簡要說明 */
+.reveal .oe { margin-top: 12px; font-size: 21px; line-height: 1.4; }
+.reveal .oe div { display: grid; grid-template-columns: 170px 1fr; padding: 7px 0; border-bottom: 1px dashed #d5dcef; }
+.reveal .oe div:last-child { border-bottom: 0; }
+.reveal .oe b {  color: #6b2bd1; font-size: 22px; }
