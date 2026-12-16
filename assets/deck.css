@@ -108,3 +108,14 @@ table.tb tr:nth-child(even) td { background: #f5f8fe; }
 .c.pl p { margin: 0 0 8px; line-height: 1.35; }
 .c.pl p b { color: var(--ink); font-size: 23px; }
 .c.pl p span { color: var(--muted); font-size: 19px; }
+
+/* 第 11 頁：週期公式推導框（點擊出現，蓋在左側軌道示意圖上） */
+.reveal section.info .fx { box-sizing: border-box; position: absolute; left: 62px; top: 150px; width: 700px; padding: 22px 28px; background: rgba(255,255,255,.97); border: 3px solid var(--tasa); border-radius: 18px; box-shadow: 0 10px 30px rgba(0,43,138,.18); text-align: left; font-size: 22px; line-height: 1.45; color: var(--ink); }
+.reveal section.info .fx h3 { margin: 0 0 12px; font-size: 30px; font-weight: 800; color: var(--tasa); }
+.reveal section.info .fx-step { margin: 4px 0; }
+.reveal section.info .fx-step span { color: var(--tasa); font-weight: 800; margin-right: 8px; }
+.reveal section.info .fx i { font-style: normal; font-family: "Cambria Math", "Times New Roman", serif; color: #6b2bd1; }
+.reveal section.info .fx-main { margin: 14px 0 8px; padding: 10px 0; text-align: center; font-size: 40px; font-weight: 800; color: #fff; background: var(--tasa); border-radius: 12px; font-family: "Cambria Math", "Times New Roman", serif; }
+.reveal section.info .fx-note { font-size: 18px; color: var(--muted); }
+.reveal section.info .fx-ex { margin-top: 12px; padding: 12px 16px; background: #fff6e5; border-left: 6px solid var(--orange); border-radius: 8px; font-size: 20px; }
+.reveal section.info .fx-ex b { color: #c77e00; }
