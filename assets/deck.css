@@ -152,4 +152,9 @@ table.tb.sm td:first-child { white-space: nowrap; width: 1%; }
 .reveal section.info .fx.up h3 { margin: 0 0 4px; font-size: 28px; }
 .reveal section.info .up-main { margin: 6px 0 8px; padding: 8px 0; text-align: center; font-size: 26px; font-weight: 800; color: #fff; background: var(--tasa); border-radius: 12px; }
 .reveal section.info .up-main b { color: #FFD27A; }
+.reveal section.info .fx.dv { left: 846px; top: 396px; width: 612px; padding: 12px 22px; background: #fff; font-size: 19px; line-height: 1.4; }
+.reveal section.info .fx.dv .up-main { font-size: 23px; }
+.reveal section.info .fx.dv h3 { margin: 0 0 6px; font-size: 28px; }
+.reveal section.info .fx.dv .up-main { margin: 4px 0 8px; }
+.reveal section.info .fx.dv .fx-ex { margin-top: 8px; padding: 8px 14px; font-size: 19px; }
 .reveal section.info .fx.up .fx-ex { margin-top: 8px; padding: 8px 14px; font-size: 19px; }
