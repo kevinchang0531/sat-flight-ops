@@ -133,3 +133,9 @@ table.tb.sm { font-size: 21px; }
 table.tb.sm th { padding: 9px 14px; }
 table.tb.sm td { padding: 7px 14px; line-height: 1.35; }
 table.tb.sm td:first-child { white-space: nowrap; width: 1%; }
+
+/* 第 19 頁：天線組件說明浮出框（三欄對齊下排三卡） */
+.reveal section.w .ant { box-sizing: border-box; position: absolute; left: 80px; top: 164px; width: 1440px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding: 14px 24px; background: #fff; border: 3px solid var(--tasa); border-radius: 18px; box-shadow: 0 10px 30px rgba(0,43,138,.18); text-align: left; font-size: 19px; line-height: 1.42; color: var(--ink); }
+.reveal section.w .ant h4 { margin: 0 0 8px; font-size: 23px; font-weight: 800; color: var(--tasa); text-transform: none; }
+.reveal section.w .ant p { margin: 0 0 4px; }
+.reveal section.w .ant b { display: block; color: #6b2bd1; font-size: 20px; }
