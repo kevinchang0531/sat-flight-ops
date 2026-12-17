@@ -139,3 +139,10 @@ table.tb.sm td:first-child { white-space: nowrap; width: 1%; }
 .reveal section.w .ant h4 { margin: 0 0 8px; font-size: 23px; font-weight: 800; color: var(--tasa); text-transform: none; }
 .reveal section.w .ant p { margin: 0 0 4px; }
 .reveal section.w .ant b { display: block; color: #6b2bd1; font-size: 20px; }
+
+/* 第 32 頁：四種座標系圖解浮出框 */
+.reveal section.w .frm { box-sizing: border-box; position: absolute; left: 80px; top: 164px; width: 1440px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; padding: 18px 22px; background: #fff; border: 3px solid var(--tasa); border-radius: 18px; box-shadow: 0 10px 30px rgba(0,43,138,.18); text-align: left; font-size: 19px; line-height: 1.45; color: var(--ink); }
+.reveal section.w .frm h4 { margin: 0 0 4px; font-size: 24px; font-weight: 800; color: var(--tasa); text-transform: none; text-align: center; }
+.reveal section.w .frm svg { display: block; width: 100%; height: auto; margin: 0; }
+.reveal section.w .frm p { margin: 6px 0 0; }
+.reveal section.w .frm p b { color: #6b2bd1; }

@@ -460,9 +460,75 @@
       <table class="tb" style="font-size:22px"><tr><td>反應輪 RW ×4</td><td>0.25 Nm、4 Nms、±6000 rpm</td></tr>
       <tr><td>磁力矩器 MTQ</td><td>與地磁作用，卸載反應輪動量</td></tr>
       <tr><td>推力器</td><td>軌道控制（見推進次系統）</td></tr></table>
-      <div class="callout blue" style="margin-top:16px;font-size:21px">座標系：Body、ECI、ECEF、LVLH——同一個姿態，在不同座標系有不同描述。</div></div>
+      <div class="callout blue" style="margin-top:16px;font-size:21px">座標系：Body、ECI、ECEF、LVLH——同一個姿態，在不同座標系有不同描述。（按一下看圖）</div></div>
   </div>
-  <div class="src">資料來源：FS-8B AOCS 次系統設計與操作</div>
+  <div class="frm fragment fade-up">
+    <svg width="0" height="0" style="position:absolute"><defs>
+      <marker id="ar-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#FF3A41"/></marker>
+      <marker id="ar-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1C9F47"/></marker>
+      <marker id="ar-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#002B8A"/></marker>
+      <marker id="ar-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#FFA200"/></marker>
+    </defs></svg>
+    <div><h4>Body 本體座標</h4>
+      <svg viewBox="0 0 300 240">
+        <line x1="112" y1="120" x2="188" y2="120" stroke="#8892a6" stroke-width="3"/>
+        <rect x="40" y="106" width="72" height="28" fill="#3b5fb0" stroke="#1d3577" stroke-width="2"/>
+        <rect x="188" y="106" width="72" height="28" fill="#3b5fb0" stroke="#1d3577" stroke-width="2"/>
+        <path d="M58 106v28M76 106v28M94 106v28M206 106v28M224 106v28M242 106v28" stroke="#9fb4e6" stroke-width="1"/>
+        <rect x="124" y="96" width="52" height="48" rx="4" fill="#e8edf7" stroke="#002B8A" stroke-width="2.5"/>
+        <line x1="150" y1="120" x2="150" y2="22" stroke="#002B8A" stroke-width="4" marker-end="url(#ar-b)"/>
+        <line x1="150" y1="120" x2="290" y2="120" stroke="#1C9F47" stroke-width="4" marker-end="url(#ar-g)"/>
+        <line x1="150" y1="120" x2="82" y2="200" stroke="#FF3A41" stroke-width="4" marker-end="url(#ar-r)"/>
+        <text x="160" y="34" fill="#002B8A" font-size="20" font-weight="700">Z<tspan font-size="14">b</tspan></text>
+        <text x="266" y="152" fill="#1C9F47" font-size="20" font-weight="700">Y<tspan font-size="14">b</tspan></text>
+        <text x="58" y="222" fill="#FF3A41" font-size="20" font-weight="700">X<tspan font-size="14">b</tspan></text>
+      </svg>
+      <p>原點在衛星，三軸<b>釘在衛星身上</b>，衛星轉、座標跟著轉。<br>用途：描述儀器、推力器裝在哪個方向。</p></div>
+    <div><h4>ECI 地心慣性座標</h4>
+      <svg viewBox="0 0 300 240">
+        <text x="20" y="30" fill="#c9a400" font-size="16">✦</text><text x="262" y="44" fill="#c9a400" font-size="14">✦</text><text x="250" y="226" fill="#c9a400" font-size="16">✦</text><text x="30" y="150" fill="#c9a400" font-size="12">✦</text>
+        <circle cx="150" cy="130" r="72" fill="#cfe3ff" stroke="#5a7fc8" stroke-width="2"/>
+        <ellipse cx="150" cy="130" rx="72" ry="18" fill="none" stroke="#5a7fc8" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <line x1="150" y1="130" x2="150" y2="18" stroke="#002B8A" stroke-width="4" marker-end="url(#ar-b)"/>
+        <line x1="150" y1="130" x2="290" y2="138" stroke="#1C9F47" stroke-width="4" marker-end="url(#ar-g)"/>
+        <line x1="150" y1="130" x2="70" y2="215" stroke="#FF3A41" stroke-width="4" marker-end="url(#ar-r)"/>
+        <text x="160" y="30" fill="#002B8A" font-size="18" font-weight="700">Z 北極</text>
+        <text x="270" y="166" fill="#1C9F47" font-size="18" font-weight="700">Y</text>
+        <text x="84" y="226" fill="#FF3A41" font-size="18" font-weight="700">X 指向春分點</text>
+      </svg>
+      <p>原點在地心，軸指向<b>遠方固定恆星</b>，地球自轉它不轉。<br>用途：計算衛星軌道。</p></div>
+    <div><h4>ECEF 地心地固座標</h4>
+      <svg viewBox="0 0 300 240">
+        <circle cx="150" cy="130" r="72" fill="#d6efd9" stroke="#4f9a62" stroke-width="2"/>
+        <ellipse cx="150" cy="130" rx="72" ry="18" fill="none" stroke="#4f9a62" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <path d="M150 58 C 100 80, 100 180, 150 202" fill="none" stroke="#FFA200" stroke-width="3"/>
+        <text x="22" y="96" fill="#c77e00" font-size="15" font-weight="700">格林威治</text>
+        <path d="M118 40 A 34 10 0 1 0 182 40" fill="none" stroke="#FFA200" stroke-width="3" marker-end="url(#ar-o)"/>
+        <line x1="150" y1="130" x2="150" y2="14" stroke="#002B8A" stroke-width="4" marker-end="url(#ar-b)"/>
+        <line x1="150" y1="130" x2="290" y2="138" stroke="#1C9F47" stroke-width="4" marker-end="url(#ar-g)"/>
+        <line x1="150" y1="130" x2="70" y2="215" stroke="#FF3A41" stroke-width="4" marker-end="url(#ar-r)"/>
+        <text x="190" y="30" fill="#c77e00" font-size="16" font-weight="700">跟地球一起轉</text>
+        <text x="270" y="166" fill="#1C9F47" font-size="18" font-weight="700">Y</text>
+        <text x="84" y="226" fill="#FF3A41" font-size="18" font-weight="700">X 經度 0°</text>
+      </svg>
+      <p>原點在地心，軸<b>固定在地球上</b>，跟著地球自轉。<br>用途：地面站、GPS 位置、星下點。</p></div>
+    <div><h4>LVLH 軌道座標</h4>
+      <svg viewBox="0 0 300 240">
+        <path d="M-10 240 A 260 260 0 0 1 310 240" fill="#cfe3ff" stroke="#5a7fc8" stroke-width="2"/>
+        <text x="150" y="232" fill="#5a7fc8" font-size="16" text-anchor="middle">地球</text>
+        <path d="M-10 160 A 330 330 0 0 1 310 160" fill="none" stroke="#8892a6" stroke-width="1.5" stroke-dasharray="6 5"/>
+        <rect x="138" y="72" width="24" height="20" fill="#e8edf7" stroke="#002B8A" stroke-width="2"/>
+        <line x1="150" y1="82" x2="268" y2="82" stroke="#FF3A41" stroke-width="4" marker-end="url(#ar-r)"/>
+        <line x1="150" y1="82" x2="150" y2="186" stroke="#002B8A" stroke-width="4" marker-end="url(#ar-b)"/>
+        <line x1="150" y1="82" x2="92" y2="30" stroke="#1C9F47" stroke-width="4" marker-end="url(#ar-g)"/>
+        <text x="200" y="70" fill="#FF3A41" font-size="18" font-weight="700">X 飛行方向</text>
+        <text x="160" y="176" fill="#002B8A" font-size="18" font-weight="700">Z 朝地心</text>
+        <text x="8" y="24" fill="#1C9F47" font-size="18" font-weight="700">Y 垂直軌道面</text>
+      </svg>
+      <p>原點在衛星，<b>Z 永遠朝地心</b>、X 沿飛行方向，隨軌道移動。<br>用途：對地拍照時的指向基準。</p></div>
+  </div>
+  <div class="src">資料來源：FS-8B AOCS 次系統設計與操作（座標系圖解為教學通則）</div>
+  <aside class="notes">按一下展開四種座標系。口訣：Body 跟著「衛星」轉、ECI「誰都不跟」（看星星）、ECEF 跟著「地球」轉、LVLH 跟著「軌道」走。例：星象儀量到的是 ECI 姿態；地面站位置用 ECEF；拍照要對準地面，用 LVLH 最直覺；推力器方向寫在 Body。三軸顏色統一：X 紅、Y 綠、Z 藍。</aside>
 </section>
 
 <!-- 33 AOCS 三層模式 -->
