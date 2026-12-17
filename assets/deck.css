@@ -154,6 +154,8 @@ table.tb.sm td:first-child { white-space: nowrap; width: 1%; }
 .reveal section.info .up-main b { color: #FFD27A; }
 .reveal section.info .fx.dv { left: 846px; top: 396px; width: 612px; padding: 12px 22px; background: #fff; font-size: 19px; line-height: 1.4; }
 .reveal section.info .fx.dv .up-main { font-size: 23px; }
+.reveal section.info .fx.htp { left: 46px; top: 124px; width: 780px; padding: 8px 20px; background: #fff; border-color: var(--green, #1C9F47); font-size: 19px; line-height: 1.45; }
+.reveal section.info .fx.htp > b:first-child { display: block; font-size: 24px; color: #1C9F47; margin-bottom: 2px; }
 .reveal section.info .fx.dv h3 { margin: 0 0 6px; font-size: 28px; }
 .reveal section.info .fx.dv .up-main { margin: 4px 0 8px; }
 .reveal section.info .fx.dv .fx-ex { margin-top: 8px; padding: 8px 14px; font-size: 19px; }
