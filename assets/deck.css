@@ -127,3 +127,9 @@ table.tb tr:nth-child(even) td { background: #f5f8fe; }
 .reveal .oe div { display: grid; grid-template-columns: 170px 1fr; padding: 7px 0; border-bottom: 1px dashed #d5dcef; }
 .reveal .oe div:last-child { border-bottom: 0; }
 .reveal .oe b {  color: #6b2bd1; font-size: 22px; }
+
+/* 第 13 頁時間系統表：列數多，縮字縮距 */
+table.tb.sm { font-size: 21px; }
+table.tb.sm th { padding: 9px 14px; }
+table.tb.sm td { padding: 7px 14px; line-height: 1.35; }
+table.tb.sm td:first-child { white-space: nowrap; width: 1%; }
