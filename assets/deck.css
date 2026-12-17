@@ -146,3 +146,10 @@ table.tb.sm td:first-child { white-space: nowrap; width: 1%; }
 .reveal section.w .frm svg { display: block; width: 100%; height: auto; margin: 0; }
 .reveal section.w .frm p { margin: 6px 0 0; }
 .reveal section.w .frm p b { color: #6b2bd1; }
+
+/* 第 37 頁：升軌噴口方向浮出框（蓋在下半部流程與避撞區） */
+.reveal section.info .fx.up { left: 46px; top: 286px; width: 780px; padding: 14px 24px; background: #fff; font-size: 20px; line-height: 1.4; }
+.reveal section.info .fx.up h3 { margin: 0 0 4px; font-size: 28px; }
+.reveal section.info .up-main { margin: 6px 0 8px; padding: 8px 0; text-align: center; font-size: 26px; font-weight: 800; color: #fff; background: var(--tasa); border-radius: 12px; }
+.reveal section.info .up-main b { color: #FFD27A; }
+.reveal section.info .fx.up .fx-ex { margin-top: 8px; padding: 8px 14px; font-size: 19px; }

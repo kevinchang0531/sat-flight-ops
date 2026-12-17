@@ -600,7 +600,38 @@
 
 <!-- 37 INFO09 -->
 <section class="info"><img class="full" src="infographics/info09.png" alt="資訊圖表：推進與軌道維持">
-  <aside class="notes">重點⑨：Delta-V 預算就是衛星的「油量」；用完就不能再調軌道。</aside>
+  <div class="fx up fragment fade-up">
+    <h3>軌道要往上，噴口朝哪？</h3>
+    <svg viewBox="0 0 660 220" style="display:block;width:100%;height:auto;margin:0">
+      <defs><marker id="up-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1C9F47"/></marker></defs>
+      <ellipse cx="235" cy="110" rx="115" ry="106" fill="none" stroke="#9240F2" stroke-width="2.5" stroke-dasharray="7 5"/>
+      <circle cx="200" cy="110" r="80" fill="none" stroke="#8892a6" stroke-width="2.5" stroke-dasharray="7 5"/>
+      <circle cx="200" cy="110" r="44" fill="#cfe3ff" stroke="#5a7fc8" stroke-width="2"/>
+      <text x="200" y="116" fill="#5a7fc8" font-size="17" text-anchor="middle">地球</text>
+      <path d="M120 100 L110 62 L130 62 Z" fill="#FFA200"/><path d="M120 96 L114 48 L126 48 Z" fill="#FF3A41" opacity=".6"/>
+      <rect x="111" y="101" width="18" height="16" rx="3" fill="#e8edf7" stroke="#002B8A" stroke-width="2"/>
+      <line x1="120" y1="120" x2="120" y2="182" stroke="#1C9F47" stroke-width="5" marker-end="url(#up-g)"/>
+      <circle cx="350" cy="110" r="6" fill="#9240F2"/>
+      <text x="16" y="44" fill="#c77e00" font-size="17" font-weight="700">噴口朝後</text>
+      <text x="16" y="66" fill="#c77e00" font-size="15">氣體往後噴</text>
+      <text x="18" y="198" fill="#1C9F47" font-size="17" font-weight="700">飛行方向</text>
+      <text x="18" y="216" fill="#1C9F47" font-size="15">＝推力方向</text>
+      <text x="300" y="214" fill="#8892a6" font-size="16">原軌道</text>
+      <text x="306" y="24" fill="#9240F2" font-size="16" font-weight="700">新軌道</text>
+      <text x="362" y="116" fill="#9240F2" font-size="17" font-weight="700">❷</text>
+      <text x="96" y="140" fill="#002B8A" font-size="17" font-weight="700" text-anchor="end">❶</text>
+      <text x="470" y="60" fill="#002B8A" font-size="17" font-weight="700">❶ 在點火點加速</text>
+      <text x="470" y="84" fill="#5b6478" font-size="15">點火處高度不變</text>
+      <text x="470" y="130" fill="#9240F2" font-size="17" font-weight="700">❷ 對面一側升高</text>
+      <text x="470" y="154" fill="#5b6478" font-size="15">要變圓，到這裡</text>
+      <text x="470" y="174" fill="#5b6478" font-size="15">再點一次火</text>
+    </svg>
+    <div class="up-main">噴口朝<b>飛行反方向</b> → 推力向前 → 加速 → 升軌</div>
+    <div class="fx-step"><span>①</span>牛頓第三定律：氣體往後噴，衛星就被往前推。</div>
+    <div class="fx-step"><span>②</span>速度變快，離心效果變大，<b>半圈後的另一側</b>軌道就升高。</div>
+    <div class="fx-ex"><b>反過來：</b>噴口朝<b>飛行方向</b> → 減速 → 降軌（例如任務末期離軌）。這就是 STEP 2「轉向推力方向」要做的事。</div>
+  </div>
+  <aside class="notes">重點⑨：Delta-V 預算就是衛星的「油量」；用完就不能再調軌道。按一下展開「升軌噴口朝哪」：噴口朝後（與飛行方向相反），推力才朝前、使衛星加速；加速點本身高度不變，升高的是軌道對面那一側。若要再把軌道變圓，要在新軌道的最高點再點一次火（兩次點火的升軌法）。降軌則相反，噴口朝前減速。可先讓學生猜：直覺常以為「往上飛要朝下噴」，但在軌道上要往前推。</aside>
 </section>
 
 <!-- 38 軌道機動流程 -->
