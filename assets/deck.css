@@ -172,3 +172,14 @@ table.tb.sm td:first-child { white-space: nowrap; width: 1%; }
 .reveal section.w .dir p { margin: 3px 0; }
 .reveal section.w .dir i { display: inline-block; width: 15px; height: 15px; margin-right: 10px; border-radius: 50%; font-style: normal; vertical-align: 1px; }
 .reveal section.w .dir i.x { width: auto; height: auto; background: none; color: #FF3A41; font-weight: 800; }
+/* p9 速度不同的軌跡面板 */
+.reveal section.w .orb { position: absolute; left: 800px; top: 150px; width: 720px; box-sizing: border-box; padding: 14px 22px; background: #fff; border: 3px solid var(--tasa); border-radius: 16px; box-shadow: 0 10px 30px rgba(0,43,138,.18); font-size: 19px; line-height: 1.4; }
+.reveal section.w .orb h4 { margin: 0 0 2px; font-size: 26px; color: var(--tasa); }
+.reveal section.w .orb-sub { font-size: 17px; color: var(--muted); }
+.reveal section.w .orb svg { display: block; width: 100%; height: auto; margin: 2px 0; }
+.reveal section.w .orb table { width: 100%; border-collapse: collapse; font-size: 17px; }
+.reveal section.w .orb td { padding: 4px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.reveal section.w .orb td:first-child { white-space: nowrap; font-weight: 800; }
+.reveal section.w .orb tr.r td:first-child { color: #FF3A41; } .reveal section.w .orb tr.p td:first-child { color: #9240F2; }
+.reveal section.w .orb tr.g td:first-child { color: #1C9F47; } .reveal section.w .orb tr.o td:first-child { color: #c77e00; }
+.reveal section.w .orb-ex { margin-top: 8px; padding: 8px 12px; background: #fff6e5; border-left: 6px solid var(--orange); border-radius: 8px; font-size: 17px; }
