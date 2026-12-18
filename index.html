@@ -123,7 +123,46 @@
     <div class="c t"><h3>任務</h3><ul><li>全色＋多光譜（R、G、B、NIR、RE-1、RE-2）推掃式取像</li><li>國土安全、環境監控、防災勘災</li><li>驗證國產關鍵元件、建立通用衛星平台</li></ul></div>
     <div class="c t o"><h3>操作現況</h3><ul><li>FS-8A：2025/11/29 由 Falcon 9 發射</li><li>FS-8A 的在軌經驗，已回饋到 FS-8B 的設計與操作程序</li><li>本課的操作實例多取自 FS-8B 訓練教材</li></ul></div>
   </div>
-  <div class="src">資料來源：TASA 簡介、FS8B MDI</div>
+  <div class="band fragment fade-up">
+    <h4>R、G、B、NIR、RE-1、RE-2 是什麼？</h4>
+    <div class="orb-sub">多光譜相機把光「切成幾段顏色」分別拍；不同地物在各段的反光程度不同，就能分辨它是什麼</div>
+    <div class="band-body">
+      <svg viewBox="0 0 660 250" aria-label="植物反射率曲線與各波段位置示意">
+        <rect x="90" y="20" width="70" height="180" fill="#3b6cff" opacity=".16"/>
+        <rect x="160" y="20" width="80" height="180" fill="#1C9F47" opacity=".16"/>
+        <rect x="270" y="20" width="60" height="180" fill="#FF3A41" opacity=".16"/>
+        <rect x="340" y="20" width="16" height="180" fill="#9240F2" opacity=".22"/>
+        <rect x="370" y="20" width="20" height="180" fill="#9240F2" opacity=".22"/>
+        <rect x="410" y="20" width="120" height="180" fill="#8a5a2b" opacity=".14"/>
+        <g font-size="17" font-weight="800" text-anchor="middle">
+          <text x="125" y="16" fill="#2a4fd6">B</text><text x="200" y="16" fill="#1C9F47">G</text><text x="300" y="16" fill="#FF3A41">R</text>
+          <text x="348" y="16" fill="#9240F2" font-size="14">RE-1</text><text x="388" y="16" fill="#9240F2" font-size="14" text-anchor="start">RE-2</text>
+          <text x="470" y="16" fill="#8a5a2b">NIR</text>
+        </g>
+        <line x1="40" y1="200" x2="640" y2="200" stroke="#555" stroke-width="2"/>
+        <line x1="40" y1="200" x2="40" y2="24" stroke="#555" stroke-width="2"/>
+        <path d="M60 182 L140 175 C170 165 180 156 190 157 C210 160 225 170 240 172 L310 186 C325 186 332 178 340 165 C352 140 360 115 370 95 C380 75 390 60 400 53 L490 40 L620 42" fill="none" stroke="#1C9F47" stroke-width="5"/>
+        <text x="560" y="64" font-size="16" fill="#1C9F47" font-weight="700" text-anchor="middle">健康植物</text>
+        <text x="334" y="128" font-size="15" fill="#9240F2" text-anchor="end" stroke="#fff" stroke-width="5" paint-order="stroke">紅邊：急升處</text>
+        <g font-size="14" fill="#555" text-anchor="middle">
+          <text x="40" y="220">0.4</text><text x="140" y="220">0.5</text><text x="240" y="220">0.6</text><text x="340" y="220">0.7</text><text x="440" y="220">0.8</text><text x="540" y="220">0.9</text><text x="640" y="220">1.0</text>
+          <text x="340" y="244">波長（µm）｜← 人眼看得見 ｜ 看不見 →</text>
+        </g>
+        <text x="22" y="112" font-size="14" fill="#555" text-anchor="middle" transform="rotate(-90 22 112)">反射率</text>
+        <line x1="352" y1="24" x2="352" y2="200" stroke="#9240F2" stroke-dasharray="4 4" stroke-width="1.5" opacity=".6"/>
+      </svg>
+      <div>
+        <table>
+          <tr class="b"><td>R・G・B</td><td>紅、綠、藍<b>可見光</b>，合起來就是人眼看到的「真彩色」影像</td></tr>
+          <tr class="n"><td>NIR</td><td><b>近紅外光</b>（人眼看不見）：健康葉片強烈反射，水幾乎全吸收 → 看植被茂密度、水陸界線</td></tr>
+          <tr class="p"><td>RE-1、RE-2</td><td><b>紅邊</b>（Red Edge）：紅光到近紅外之間，植物反射率急升的那段「邊」。取兩個窄波段，邊的位置一移動就看得出來 → 早期發現作物缺水、病害</td></tr>
+        </table>
+        <div class="orb-ex"><b>常見用法：</b>植生指標 NDVI ＝（NIR − R）÷（NIR + R），越接近 1 代表植物越茂盛。另有一個<b>全色</b>波段（寬波段黑白）解析度 1 m，多光譜彩色為 2 m。</div>
+      </div>
+    </div>
+  </div>
+  <div class="src">資料來源：TASA 簡介、FS8B MDI（波段原理與反射率曲線為教學通則示意，非福衛八號實際波段範圍）</div>
+  <aside class="notes">按一下出現波段說明。R/G/B 是可見光；NIR 近紅外，植物葉肉結構強烈反射、水吸收；RE（紅邊）在約 0.7 µm 附近，植物反射率從紅光的低谷急升到近紅外高原，這段斜坡的位置對葉綠素含量很敏感，所以放兩個窄波段 RE-1、RE-2 來偵測作物逆境。圖中波段位置是示意，福衛八號實際波段範圍不在本課素材內，不要引用數字。</aside>
 </section>
 
 <!-- 9 為什麼不會掉下來 -->
