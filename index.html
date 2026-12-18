@@ -739,7 +739,31 @@
 
 <!-- 45 INFO11 -->
 <section class="info"><img class="full" src="infographics/info11.png" alt="資訊圖表：光學酬載資料流">
-  <aside class="notes">重點⑪：取像→壓縮→儲存→格式化→下傳，每一段都受限於容量與下傳率。</aside>
+  <div class="fx saa fragment fade-up">
+    <h3>SAA 是什麼？</h3>
+    <div class="saa-body">
+      <svg viewBox="0 -32 400 292" role="img" aria-label="SAA 示意：內輻射帶在南大西洋上空下垂到低軌高度">
+        <circle cx="225" cy="115" r="128" fill="none" stroke="#FF3A41" stroke-opacity=".28" stroke-width="24"/>
+        <circle cx="200" cy="130" r="104" fill="none" stroke="#002B8A" stroke-width="2.5" stroke-dasharray="7 5"/>
+        <circle cx="200" cy="130" r="86" fill="#cfe3ff" stroke="#5a7fc8" stroke-width="2"/>
+        <text x="200" y="128" fill="#5a7fc8" font-size="17" text-anchor="middle">地球</text>
+        <text x="200" y="150" fill="#5a7fc8" font-size="13" text-anchor="middle">（剖面示意）</text>
+        <ellipse cx="128" cy="205" rx="30" ry="22" fill="none" stroke="#FF3A41" stroke-width="3"/>
+        <text x="20" y="250" fill="#FF3A41" font-size="18" font-weight="800">SAA：輻射帶下垂</text>
+        <text x="300" y="22" fill="#c0262c" font-size="15" font-weight="700">內輻射帶</text>
+        <text x="300" y="40" fill="#5b6478" font-size="13">（高能質子）</text>
+        <text x="312" y="200" fill="#002B8A" font-size="14" font-weight="700">衛星軌道</text>
+        <text x="312" y="217" fill="#5b6478" font-size="13">561 km</text>
+      </svg>
+      <div>
+        <p><b>South Atlantic Anomaly</b>，<b>南大西洋異常區</b>，位在南美洲到南大西洋上空。</p>
+        <p><b>為什麼？</b>地球磁場的中心偏離地心，南大西洋上空磁場最弱，困住高能粒子的內輻射帶在這裡「下垂」到低軌衛星的高度。</p>
+        <p><b>影響：</b>高能粒子打到電子元件，可能讓記憶體位元翻轉、電腦重置，偵測器也會被誤觸發。</p>
+        <p class="saa-op">操作上：GTM 經過 SAA 會被粒子誤觸發，所以排程要避開；衛星異常也常集中發生在 SAA 上空。</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">重點⑪：取像→壓縮→儲存→格式化→下傳，每一段都受限於容量與下傳率。按一下展開「SAA 是什麼」：South Atlantic Anomaly，南大西洋異常區。地磁場可近似成一根偏離地心、又傾斜的磁棒，使南大西洋上空的磁場最弱，內范艾倫輻射帶在那裡下垂到幾百公里高，低軌衛星每天會穿過好幾次。高能質子可能造成單事件翻轉（SEU，記憶體位元被打翻）、電腦重置或感測器雜訊；GTM 這類偵測伽瑪射線的儀器會把粒子誤判為訊號，所以要避開 SAA 與極區。圖為剖面示意，比例不準。</aside>
 </section>
 
 <!-- 46 取像與下傳取捨 -->

@@ -156,6 +156,13 @@ table.tb.sm td:first-child { white-space: nowrap; width: 1%; }
 .reveal section.info .fx.dv .up-main { font-size: 23px; }
 .reveal section.info .fx.htp { left: 46px; top: 124px; width: 780px; padding: 8px 20px; background: #fff; border-color: var(--green, #1C9F47); font-size: 19px; line-height: 1.45; }
 .reveal section.info .fx.htp > b:first-child { display: block; font-size: 24px; color: #1C9F47; margin-bottom: 2px; }
+.reveal section.info .fx.saa { left: 46px; top: 388px; width: 906px; min-height: 414px; padding: 12px 22px; background: #fff; border-color: #FF3A41; font-size: 19px; line-height: 1.45; }
+.reveal section.info .fx.saa h3 { margin: 0 0 4px; font-size: 28px; color: #FF3A41; }
+.reveal section.info .saa-body { display: grid; grid-template-columns: 370px 1fr; gap: 20px; align-items: center; }
+.reveal section.info .saa-body svg { width: 100%; height: auto; display: block; }
+.reveal section.info .saa-body p { margin: 0 0 6px; }
+.reveal section.info .saa-body b { color: #c0262c; }
+.reveal section.info .saa-op { padding: 6px 12px; background: #fff6e5; border-left: 6px solid var(--orange); border-radius: 8px; }
 .reveal section.info .fx.dv h3 { margin: 0 0 6px; font-size: 28px; }
 .reveal section.info .fx.dv .up-main { margin: 4px 0 8px; }
 .reveal section.info .fx.dv .fx-ex { margin-top: 8px; padding: 8px 14px; font-size: 19px; }
