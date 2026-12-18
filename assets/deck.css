@@ -167,3 +167,8 @@ table.tb.sm td:first-child { white-space: nowrap; width: 1%; }
 .reveal section.info .fx.dv .up-main { margin: 4px 0 8px; }
 .reveal section.info .fx.dv .fx-ex { margin-top: 8px; padding: 8px 14px; font-size: 19px; }
 .reveal section.info .fx.up .fx-ex { margin-top: 8px; padding: 8px 14px; font-size: 19px; }
+/* p9 力的方向說明 */
+.reveal section.w .dir { margin-top: 16px; padding: 12px 18px; background: #fff; border: 2px solid var(--line); border-radius: 12px; font-size: 21px; line-height: 1.45; }
+.reveal section.w .dir p { margin: 3px 0; }
+.reveal section.w .dir i { display: inline-block; width: 15px; height: 15px; margin-right: 10px; border-radius: 50%; font-style: normal; vertical-align: 1px; }
+.reveal section.w .dir i.x { width: auto; height: auto; background: none; color: #FF3A41; font-weight: 800; }

@@ -143,14 +143,19 @@
           <rect x="262" y="43" width="24" height="14" fill="#002B8A"/><rect x="314" y="43" width="24" height="14" fill="#002B8A"/>
           <rect x="288" y="38" width="24" height="24" rx="3" fill="#FFA200" stroke="#002B8A" stroke-width="2"/></g>
         <text x="436" y="40" font-size="24" fill="#1C9F47" font-weight="700"><animateTransform attributeName="transform" type="rotate" from="0 460 32" to="-360 460 32" dur="12s" repeatCount="indefinite"/>速度</text>
-        <text x="312" y="122" font-size="24" fill="#FF3A41" font-weight="700"><animateTransform attributeName="transform" type="rotate" from="0 336 114" to="-360 336 114" dur="12s" repeatCount="indefinite"/>引力</text>
+        <text x="328" y="122" font-size="24" fill="#FF3A41" font-weight="700" stroke="#fff" stroke-width="6" paint-order="stroke"><animateTransform attributeName="transform" type="rotate" from="0 400 114" to="-360 400 114" dur="12s" repeatCount="indefinite"/>引力＝向心力</text>
       </g>
       <defs><marker id="a1" markerWidth="10" markerHeight="10" refX="6" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1C9F47"/></marker>
       <marker id="a2" markerWidth="10" markerHeight="10" refX="6" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#FF3A41"/></marker></defs>
     </svg>
     <div>
       <div class="callout blue" style="font-size:30px"><b>萬有引力 ＝ 向心力</b><br>引力提供轉彎所需的力，衛星就沿軌道持續繞行</div>
-      <table class="tb" style="margin-top:24px">
+      <div class="dir">
+        <p><i style="background:#FF3A41"></i><b>萬有引力＝向心力</b>：是<b>同一個力</b>，方向<b>指向地心</b></p>
+        <p><i style="background:#1C9F47"></i><b>速度</b>：沿軌道<b>切線</b>，與引力垂直 → 只改方向、不改快慢</p>
+        <p><i class="x">✕</i>沒有「往外推」的力；離心力只在跟著衛星一起轉時才「感覺」得到</p>
+      </div>
+      <table class="tb" style="margin-top:16px">
         <tr><th>宇宙速度</th><th>數值</th><th>意義</th></tr>
         <tr><td>第一</td><td>約 8 km/s</td><td>繞地球飛行</td></tr>
         <tr><td>第二</td><td>11.2 km/s</td><td>脫離地球</td></tr>
@@ -159,7 +164,8 @@
       <p style="font-size:22px;color:var(--muted)">人類第一顆人造衛星：蘇聯 Sputnik 1（1957.10.04）</p>
     </div>
   </div>
-  <div class="src">資料來源：衛星地面操控系統於衛星任務之應用</div>
+  <div class="src">資料來源：衛星地面操控系統於衛星任務之應用（力的方向為物理通則）</div>
+  <aside class="notes">「萬有引力＝向心力」不是兩個力互相抵消，而是同一個力：向心力是「讓物體轉彎所需的力」這個角色，在衛星繞地球時由萬有引力扮演，方向都指向地心。速度沿切線、與引力垂直，所以引力只改變速度方向、不改變快慢；衛星一直往地心掉，但地面同時彎下去，所以永遠掉不到地上。常見誤解：「引力往內、向心力往外，兩力平衡」——錯。往外的離心力只在跟著衛星一起轉的座標系才出現；從地面看，衛星只受一個指向地心的力，且一直在加速（方向在變）。</aside>
 </section>
 
 <!-- 10 軌道分類 -->
