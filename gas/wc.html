@@ -20,7 +20,7 @@
   <div id="msg"></div>
 </div>
 <script>
-const KEY = <?= JSON.stringify(key) ?>;
+const KEY = <?!= JSON.stringify(key) ?>;
 const b=document.getElementById('b'), w=document.getElementById('w'), m=document.getElementById('msg');
 function send(){
   const v=w.value.trim(); if(!v) return;

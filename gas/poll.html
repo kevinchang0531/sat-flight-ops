@@ -21,7 +21,7 @@
   <div id="msg"></div>
 </div>
 <script>
-const KEY = <?= JSON.stringify(key) ?>;
+const KEY = <?!= JSON.stringify(key) ?>;
 const m=document.getElementById('msg');
 document.querySelectorAll('button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('button').forEach(x=>x.disabled=true); m.textContent='送出中…';
