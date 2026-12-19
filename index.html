@@ -996,7 +996,39 @@
     <div class="c"><b>硬限制</b><ul><li>總資料率 &lt; 1.5 Gbps</li><li>下傳 &lt; 500 Mbps</li><li>SSR 最多 512 個檔案、至少 512 Gbits</li></ul></div>
     <div class="callout blue">操作者的問題：<br>「這一軌要拍 3 個目標，下一次 X 頻段通聯只有一次，要選哪個壓縮比？」</div>
   </div>
+  <div class="band dr fragment fade-up">
+    <h4>為什麼總資料率要 &lt; 1.5 Gbps？</h4>
+    <div class="orb-sub">推掃式相機一拍就是源源不絕的資料流：電子單元（EU）壓縮後寫進記錄器（SSR）這條路，最多只吞得下 1.5 Gbps，一秒都不能塞車</div>
+    <div class="dr-pipe">
+      <div>焦平面 FPA<small>2 條全色 ×12288 像素<br>＋6 個多光譜波段 ×6144 像素<br>每像素 12 bits</small></div><i>→</i>
+      <div class="hi">壓縮 IPU<small>依壓縮比 CR<br>縮小資料量</small></div>
+      <i class="lim r">→<b>取像儲存<br>&lt; 1.5 Gbps</b></i>
+      <div>固態記錄器 SSR<small>至少 512 Gbits</small></div>
+      <i class="lim o">→<b>SSR 可送 800 Mbps<br>但 XTx 最多 500 Mbps</b></i>
+      <div>X 頻段發射 XTx<small>下傳 &lt; 500 Mbps</small></div><i>→</i>
+      <div>地面站<small>最高收 600 Mbps</small></div>
+    </div>
+    <div class="dr-2">
+      <svg viewBox="0 0 720 290" aria-label="各壓縮比寫入 SSR 的資料率">
+        <text x="10" y="18" font-size="15" fill="#555">寫入 SSR 的資料率（Gbps，含 RS 編碼）</text>
+        <rect x="70" y="50.3" width="48" height="199.7" fill="#c9d2e6" rx="4"/><text x="94" y="42.3" font-size="16" font-weight="700" fill="#333" text-anchor="middle" stroke="#fff" stroke-width="5" paint-order="stroke">3.84</text><text x="94" y="274" font-size="17" fill="#333" text-anchor="middle">1</text><rect x="148" y="116.4" width="48" height="133.6" fill="#c9d2e6" rx="4"/><text x="172" y="108.4" font-size="16" font-weight="700" fill="#333" text-anchor="middle" stroke="#fff" stroke-width="5" paint-order="stroke">2.57</text><text x="172" y="274" font-size="17" fill="#333" text-anchor="middle">1.5</text><rect x="226" y="149.6" width="48" height="100.4" fill="#c9d2e6" rx="4"/><text x="250" y="141.6" font-size="16" font-weight="700" fill="#333" text-anchor="middle" stroke="#fff" stroke-width="5" paint-order="stroke">1.93</text><text x="250" y="274" font-size="17" fill="#333" text-anchor="middle">2</text><rect x="304" y="173.0" width="48" height="77.0" fill="#9240F2" rx="4"/><text x="328" y="165.0" font-size="16" font-weight="700" fill="#333" text-anchor="middle" stroke="#fff" stroke-width="5" paint-order="stroke">1.48</text><text x="328" y="274" font-size="17" fill="#333" text-anchor="middle">2.6</text><rect x="382" y="199.6" width="48" height="50.4" fill="#9fb3e0" rx="4"/><text x="406" y="191.6" font-size="16" font-weight="700" fill="#333" text-anchor="middle" stroke="#fff" stroke-width="5" paint-order="stroke">0.97</text><text x="406" y="274" font-size="17" fill="#333" text-anchor="middle">4</text><rect x="460" y="224.5" width="48" height="25.5" fill="#1C9F47" rx="4"/><text x="484" y="216.5" font-size="16" font-weight="700" fill="#333" text-anchor="middle" stroke="#fff" stroke-width="5" paint-order="stroke">0.49</text><text x="484" y="274" font-size="17" fill="#333" text-anchor="middle">8</text><rect x="538" y="237.0" width="48" height="13.0" fill="#9fb3e0" rx="4"/><text x="562" y="229.0" font-size="16" font-weight="700" fill="#333" text-anchor="middle" stroke="#fff" stroke-width="5" paint-order="stroke">0.25</text><text x="562" y="274" font-size="17" fill="#333" text-anchor="middle">16</text>
+        <line x1="56" y1="172.0" x2="712" y2="172.0" stroke="#FF3A41" stroke-width="3" stroke-dasharray="8 5"/>
+        <text x="712" y="164.0" font-size="16" font-weight="700" fill="#FF3A41" text-anchor="end">上限 1.5</text>
+        <line x1="56" y1="224.0" x2="712" y2="224.0" stroke="#c77e00" stroke-width="3" stroke-dasharray="8 5"/>
+        <text x="712" y="216.0" font-size="16" font-weight="700" fill="#c77e00" text-anchor="end">下傳 0.5</text>
+        <line x1="56" y1="250" x2="712" y2="250" stroke="#555" stroke-width="2"/>
+        <text x="20" y="274" font-size="16" fill="#555">CR</text>
+      </svg>
+      <div class="dr-why">
+        <p><b>不壓縮（CR 1）要 3.84 Gbps</b>，是上限的 2.5 倍 → 一定得先壓縮才放得進去</p>
+        <p><b class="p">CR 2.6 → 1.48 Gbps</b>：剛好低於 1.5，是「放得進去、又壓得最少」的那一格，所以畫質最好，定為<b>名義模式</b></p>
+        <p><b class="g">CR 8 → 0.49 Gbps</b>：低於 XTx 的 500 Mbps，下傳率受限時用它</p>
+        <p class="note">1.5 Gbps 是 EU 硬體的設計規格；壓縮比越大，資料越少，但畫質也越差。</p>
+      </div>
+    </div>
+  </div>
   <div class="src">資料來源：RSI EU operation introduction、EU_SSR</div>
+  <aside class="notes">按一下出現「為什麼 &lt; 1.5 Gbps」。資料來源 RSI EU operation introduction 第 4 頁（Imaging &amp; storage：Total data rate &lt; 1.5 Gbps；Downlink &lt; 500 Mbps）與第 8 頁（Required storage and downlink rate 表）。推掃式相機邊飛邊拍，資料以固定速度湧入，EU 壓縮後必須即時寫進 SSR，路徑頻寬就是上限。CR 1 需 3.84 Gbps；CR 1.5 為 2.57、CR 2 為 1.93，都超過；CR 2.6 為 1.48，是第一個低於 1.5 的，因此名義模式選 2.6。CR 8 為 0.49 Gbps，低於 XTx 500 Mbps。SSR 送往 XTx 可達 800 Mbps，但 XTx 最多 500 Mbps。1.5 Gbps 的硬體細節素材未說明，不要自行補充。</aside>
 </section>
 
 <!-- 47 GTM -->
