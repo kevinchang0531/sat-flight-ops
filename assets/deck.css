@@ -215,3 +215,6 @@ table.tb.sm td:first-child { white-space: nowrap; width: 1%; }
 .reveal section.w .tle-leg > div > b { display: block; color: var(--tasa); margin: 4px 0 2px; }
 .reveal section.w .tle-leg p { margin: 3px 0; }
 .reveal section.w .tle-leg i { font-style: normal; display: inline-block; min-width: 26px; padding: 0 3px; margin-right: 6px; border-radius: 4px; text-align: center; font-weight: 700; }
+/* p36 太空溫度尺（沿用 .band） */
+.reveal section.w .band.temp { top: 330px; min-height: 0; padding: 14px 24px 16px; }
+.reveal section.w .band.temp svg { display: block; width: 100%; height: auto; margin: 6px 0 4px; }

@@ -771,8 +771,36 @@
     <div class="c"><b>操作重點</b><ul style="font-size:23px"><li>控溫點超出 FDIR 上下限 → 觸發 ARO</li><li>觀測點超限 → 只產生錯誤報告</li><li>Blackout 時只剩電池加熱器（&lt;-10℃ 開、&gt;-8℃ 關）</li></ul></div>
   </div>
   <div class="callout" style="margin-top:20px;font-size:21px"><b>MLI 由什麼組成？</b>像一塊「千層派」：<b>外層保護膜</b>（耐紫外線與原子氧，常用 Beta 布或較厚的 Kapton）＋<b>十幾層鍍鋁薄膜</b>（Kapton／Mylar 鍍鋁，每層把輻射熱反射回去）＋<b>層間隔網</b>（聚酯網，讓薄膜不互相貼緊、減少傳導）＋<b>內層膜</b>。真空中沒有對流，熱主要靠輻射，一層層反射就把熱擋住。</div>
-  <div class="src">資料來源：8B Operation_TCS、FSW PRESELECTION（MLI 組成為教學通則）</div>
-  <aside class="notes">MLI 可比喻成千層派或保溫瓶：外層保護、中間十幾層鍍鋁薄膜反射輻射熱、薄膜之間用聚酯網隔開避免傳導。衛星上看到的金色或銀色「錫箔」外觀，就是 MLI 的外層。重點是「多層」：單層反射擋不住，層數越多、層與層接觸越少，隔熱越好。</aside>
+  <div class="band temp fragment fade-up">
+    <h4>太空有多冷、多熱？</h4>
+    <div class="orb-sub">真空沒有空氣幫忙傳熱：照到太陽就一直吸熱，進入地影就一直把熱輻射掉</div>
+    <svg viewBox="0 0 1400 250" aria-label="太空溫度範圍與元件可接受溫度">
+      <defs><linearGradient id="tg" x1="0" x2="1"><stop offset="0" stop-color="#1b3fa0"/><stop offset=".55" stop-color="#9fc1ff"/><stop offset=".72" stop-color="#ffe9a8"/><stop offset="1" stop-color="#FF3A41"/></linearGradient></defs>
+      <rect x="60" y="92" width="1280" height="26" rx="13" fill="url(#tg)"/>
+      <line x1="151.4" y1="118" x2="151.4" y2="126" stroke="#555"/><text x="151.4" y="142" font-size="15" fill="#555" text-anchor="middle">-250</text><line x1="303.8" y1="118" x2="303.8" y2="126" stroke="#555"/><text x="303.8" y="142" font-size="15" fill="#555" text-anchor="middle">-200</text><line x1="456.2" y1="118" x2="456.2" y2="126" stroke="#555"/><text x="456.2" y="142" font-size="15" fill="#555" text-anchor="middle">-150</text><line x1="608.6" y1="118" x2="608.6" y2="126" stroke="#555"/><text x="608.6" y="142" font-size="15" fill="#555" text-anchor="middle">-100</text><line x1="761.0" y1="118" x2="761.0" y2="126" stroke="#555"/><text x="761.0" y="142" font-size="15" fill="#555" text-anchor="middle">-50</text><line x1="913.4" y1="118" x2="913.4" y2="126" stroke="#555"/><text x="913.4" y="142" font-size="15" fill="#555" text-anchor="middle">0</text><line x1="1065.8" y1="118" x2="1065.8" y2="126" stroke="#555"/><text x="1065.8" y="142" font-size="15" fill="#555" text-anchor="middle">50</text><line x1="1218.2" y1="118" x2="1218.2" y2="126" stroke="#555"/><text x="1218.2" y="142" font-size="15" fill="#555" text-anchor="middle">100</text>
+      <text x="1352" y="142" font-size="15" fill="#555">℃</text>
+      <rect x="883.0" y="84" width="152.4" height="42" fill="none" stroke="#1C9F47" stroke-width="4" rx="6"/>
+      <g font-weight="700" text-anchor="middle">
+        <circle cx="90.5" cy="105" r="9" fill="#fff" stroke="#002B8A" stroke-width="3"/>
+        <text x="94.5" y="58" font-size="19" fill="#002B8A" text-anchor="start">−270℃ 深太空背景（2.7 K）</text>
+        <circle cx="434.9" cy="105" r="9" fill="#fff" stroke="#2a4fd6" stroke-width="3"/>
+        <text x="434.9" y="34" font-size="19" fill="#2a4fd6">約 −157℃ 背陽面</text><text x="434.9" y="58" font-size="15" fill="#666" font-weight="400">（太空站外表面）</text>
+        <circle cx="1282.2" cy="105" r="9" fill="#fff" stroke="#FF3A41" stroke-width="3"/>
+        <text x="1274.2" y="34" font-size="19" fill="#FF3A41">約 +121℃ 向陽面</text><text x="1274.2" y="58" font-size="15" fill="#666" font-weight="400">（太空站外表面）</text>
+        <text x="959.2" y="72" font-size="18" fill="#1C9F47">元件舒適區</text>
+      </g>
+      <g font-size="16">
+        <line x1="883.0" y1="126" x2="883.0" y2="176" stroke="#1C9F47" stroke-width="2"/>
+        <text x="877.0" y="198" fill="#333" text-anchor="end">電池加熱器 &lt;−10℃ 開、&gt;−8℃ 關</text>
+        <text x="877.0" y="220" fill="#333" text-anchor="end">GTM 開機前板溫須在 −10～+40℃</text>
+        <line x1="1096.3" y1="126" x2="1096.3" y2="176" stroke="#c77e00" stroke-width="2" stroke-dasharray="5 4"/>
+        <text x="1102.3" y="198" fill="#c77e00">FS-8B 把 FDIR 溫度上限</text><text x="1102.3" y="220" fill="#c77e00">調高到 60℃（FS-8A 經驗）</text>
+      </g>
+    </svg>
+    <div class="orb-ex">外面差了快 <b>300℃</b>，元件只能接受幾十度的範圍，而且低軌衛星每 96 分鐘就進出地影一次、一天冷熱交替約 15 次——熱控就是靠散熱板、加熱器、MLI 把它「關在舒適區」。</div>
+  </div>
+  <div class="src">資料來源：8B Operation_TCS、FSW PRESELECTION（MLI 組成為教學通則；太空溫度為 NASA 太空站公開數據）</div>
+  <aside class="notes">MLI 可比喻成千層派或保溫瓶：外層保護、中間十幾層鍍鋁薄膜反射輻射熱、薄膜之間用聚酯網隔開避免傳導。衛星上看到的金色或銀色「錫箔」外觀，就是 MLI 的外層。重點是「多層」：單層反射擋不住，層數越多、層與層接觸越少，隔熱越好。按一下出現「太空有多冷、多熱」溫度尺：深太空背景 2.7 K（約 −270℃）；NASA 常引用太空站外表面向陽約 +121℃（250°F）、背陽約 −157℃（−250°F），實際依材料塗層與方向而異。對照素材中的元件限制：電池加熱器 −10℃ 開、−8℃ 關；GTM 開機板溫 −10～+40℃；FS-8B FDIR 上限調到 60℃。補充：熱層的氣體「溫度」可上千度，但極稀薄、幾乎不傳熱，所以衛星溫度取決於輻射收支，不是周圍氣溫。</aside>
 </section>
 
 <!-- 37 INFO09 -->
