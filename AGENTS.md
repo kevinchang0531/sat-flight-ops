@@ -16,17 +16,19 @@
 - [x] 測驗、文字雲、投票後端（`gas/`，Apps Script 綁定試算表），已實測
 - [x] 部署 GitHub Pages（公開版已移除敏感操作細節）
 - [x] 上課前清空試算表測試資料
+- [x] 依 Kevin 逐頁回饋補說明面板與 QR（2026-12-17～19）
 - [ ] 課後依學生回饋修訂
 
 ## 資料夾結構
 ```
 index.html            授課簡報（56 頁）
 assets/               tasa.css（TASA 配色與資訊圖表版型）、deck.css（投影片版面）
-images/               TASA 標誌、章節底圖（gpt-image-2）、QR Code
+images/               TASA 標誌、章節底圖（gpt-image-2）、QR Code（測驗、文字雲、投票、qr_reports.png 導讀報告下載）
 infographics/         info01–12：HTML 原稿＋PNG
-reports/              導讀報告 A 基礎／B 進階／C 挑戰（.md＋.docx）
+reports/              導讀報告 A 基礎／B 進階／C 挑戰（.md＋.docx）；index.html 手機下載頁
 gas/                  Apps Script：Code.js、quiz/wc/poll.html、appsscript.json（.clasp.json 不進 git）
 docs/素材摘要.md       教材唯一事實來源
+notes/歷史交接檔.md    handoff.md 歸檔
 tools/                shoot.py（圖表截圖）、shoot_deck.py（逐頁截圖檢查）、md2docx.py、info-template.html
 ```
 
