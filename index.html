@@ -392,29 +392,29 @@
     </div>
   </div>
   <div class="band tle fragment fade-up">
-    <h4>TLE 怎麼讀？以國際太空站為例</h4>
-    <div class="orb-sub">每一行 69 個字元，每個欄位固定在第幾格；數字之間用空白隔開，有些小數點會省略</div>
-    <div class="tle-lines"><div>1 <span class="tf c1"><sup>①</sup>25544U</span> <span class="tf c2"><sup>②</sup>98067A</span>   <span class="tf c3"><sup>③</sup>08264.51782528</span> <span class="tf c4"><sup>④</sup>-.00002182  00000-0 -11606-4</span> 0  292<span class="tf c5"><sup>⑤</sup>7</span></div><div>2 25544  <span class="tf c1"><sup>⑥</sup>51.6416</span> <span class="tf c2"><sup>⑦</sup>247.4627</span> <span class="tf c3"><sup>⑧</sup>0006703</span> <span class="tf c4"><sup>⑨</sup>130.5360</span> <span class="tf c5"><sup>⑩</sup>325.0288</span> <span class="tf c6"><sup>⑪</sup>15.72125391</span><span class="tf c2"><sup>⑫</sup>56353</span>7</div></div>
+    <h4>TLE 怎麼讀？以福衛八號 A 為例</h4>
+    <div class="orb-sub">每一行 69 個字元，每個欄位固定在第幾格；數字之間用空白隔開，有些小數點會省略（公開版已遮蔽衛星編號）</div>
+    <div class="tle-lines"><div>1 <span class="tf c1"><sup>①</sup>NNNNNU</span> <span class="tf c2"><sup>②</sup>25NNNA</span>   <span class="tf c3"><sup>③</sup>26352.67858863</span> <span class="tf c4"><sup>④</sup> .00000861  00000+0  72103-4</span> 0  999<span class="tf c5"><sup>⑤</sup>2</span></div><div>2 NNNNN  <span class="tf c1"><sup>⑥</sup>97.6529</span>  <span class="tf c2"><sup>⑦</sup>64.1319</span> <span class="tf c3"><sup>⑧</sup>0008634</span>   <span class="tf c4"><sup>⑨</sup>2.7385</span> <span class="tf c5"><sup>⑩</sup>357.3884</span> <span class="tf c6"><sup>⑪</sup>15.00981538</span><span class="tf c2"><sup>⑫</sup> 5773</span>0</div></div>
     <div class="tle-leg">
       <div><b>第 1 行：這是誰、什麼時候</b>
-        <p><i class="c1">①</i>衛星編號 25544（U＝公開資料）</p>
-        <p><i class="c2">②</i>國際編號 98067A：1998 年第 67 次發射的 A 件</p>
-        <p><i class="c3">③</i><b>曆元</b>：08 年第 264.518 天（UTC）→ 根數在這一刻最準</p>
+        <p><i class="c1">①</i>衛星編號（公開版以 N 遮蔽；U＝公開資料）</p>
+        <p><i class="c2">②</i>國際編號：2025 年發射、序號遮蔽，A 件</p>
+        <p><i class="c3">③</i><b>曆元</b>：26 年第 352.679 天＝2026/12/18 約 16:17 UTC → 根數在這一刻最準</p>
         <p><i class="c4">④</i>阻力項：平均運動的變化率、B*，描述大氣阻力讓軌道衰減</p>
         <p><i class="c5">⑤</i>每行最後一位是檢查碼，防止傳輸抄錯</p>
       </div>
       <div><b>第 2 行：軌道長什麼樣（六個根數）</b>
-        <p><i class="c1">⑥</i>傾角 i ＝ 51.6416°</p>
-        <p><i class="c2">⑦</i>升交點赤經 Ω ＝ 247.4627°</p>
-        <p><i class="c3">⑧</i>離心率 e ＝ 0.0006703（省略開頭的「0.」，幾乎正圓）</p>
-        <p><i class="c4">⑨</i>近地點幅角 ω ＝ 130.5360°　<i class="c5">⑩</i>平近點角 M ＝ 325.0288°</p>
-        <p><i class="c6">⑪</i>平均運動 n ＝ 15.72 圈／天　<i class="c2">⑫</i>累計已繞 56,353 圈</p>
+        <p><i class="c1">⑥</i>傾角 i ＝ 97.65°：大於 90°，略為逆行，正是<b>太陽同步軌道</b>的特徵</p>
+        <p><i class="c2">⑦</i>升交點赤經 Ω ＝ 64.13°</p>
+        <p><i class="c3">⑧</i>離心率 e ＝ 0.0008634（省略開頭的「0.」，幾乎正圓）</p>
+        <p><i class="c4">⑨</i>近地點幅角 ω ＝ 2.74°　<i class="c5">⑩</i>平近點角 M ＝ 357.39°</p>
+        <p><i class="c6">⑪</i>n ＝ 15.01 圈／天 → 一圈約 95.9 分　<i class="c2">⑫</i>已繞 5,773 圈</p>
       </div>
     </div>
-    <div class="orb-ex">TLE 要搭配 <b>SGP4</b> 軌道模型，才能推算任意時刻的位置；離曆元越久誤差越大，所以軌道資料要經常更新。範例是國際太空站的公開 TLE，不是福衛八號。</div>
+    <div class="orb-ex">TLE 要搭配 <b>SGP4</b> 軌道模型，才能推算任意時刻的位置；離曆元越久誤差越大，所以軌道資料要經常更新。資料取自 CelesTrak 公開 TLE（曆元 2026/12/18），衛星編號已遮蔽。</div>
   </div>
-  <div class="src">資料來源：衛星地面操控系統於衛星任務之應用、FS-8B AOCS 次系統設計與操作；TLE 欄位格式為 NORAD 公開標準（範例取自 ISS 公開資料）</div>
-  <aside class="notes">「差一秒差 7 公里」由軌道速度約 7.5 km/s 推得，可當課堂推算題。軌道根數口訣：i、Ω 決定軌道面「在哪、朝哪」；e、ω 決定軌道「多扁、扁向哪」；M 決定衛星「此刻在哪」；n 決定「繞多快」。GMT 與 UT1 都是「看地球轉」的時間：GMT 是舊名，UT1 是精確版，直接反映地球自轉角度，衛星指向地面、座標轉換都要用它。UTC 則是「看原子鐘」的時間，走得極穩；兩者差距由 IERS 監測，UT1 與 UTC 的差（DUT1）維持在 ±0.9 秒內，快超過就加閏秒。按一下出現 TLE 解讀面板：範例為國際太空站 2008 年的公開 TLE（廣泛用於教學）。第 1 行看身分與曆元，第 2 行就是右邊六個根數；曆元 08264.51782528 表示 2008 年第 264 天加 0.5178 天。e 欄位省略小數點；n 每天 15.72 圈對應約 340 km 高。TLE 是平均根數，必須用 SGP4 推算，不能直接當瞬時根數用。福衛八號的 TLE 屬敏感識別資訊，公開版不放。</aside>
+  <div class="src">資料來源：衛星地面操控系統於衛星任務之應用、FS-8B AOCS 次系統設計與操作；TLE 範例：CelesTrak FS-8A 公開資料（編號遮蔽）</div>
+  <aside class="notes">「差一秒差 7 公里」由軌道速度約 7.5 km/s 推得，可當課堂推算題。軌道根數口訣：i、Ω 決定軌道面「在哪、朝哪」；e、ω 決定軌道「多扁、扁向哪」；M 決定衛星「此刻在哪」；n 決定「繞多快」。GMT 與 UT1 都是「看地球轉」的時間：GMT 是舊名，UT1 是精確版，直接反映地球自轉角度，衛星指向地面、座標轉換都要用它。UTC 則是「看原子鐘」的時間，走得極穩；兩者差距由 IERS 監測，UT1 與 UTC 的差（DUT1）維持在 ±0.9 秒內，快超過就加閏秒。按一下出現 TLE 解讀面板：範例為福衛八號 A 在 CelesTrak 的公開 TLE（曆元 2026/12/18），依 2026-12-16 決定遮蔽衛星編號與國際編號序號，只留軌道根數。第 1 行看身分與曆元，第 2 行就是右邊六個根數。可帶學生驗算：1440 ÷ 15.0098 ≈ 95.9 分，和第 11 頁用 561 km 算出的週期一致；傾角 97.65° 大於 90°，是太陽同步軌道為了讓軌道面每天跟著太陽轉約 1° 而選的角度。TLE 是平均根數，必須用 SGP4 推算，不能直接當瞬時根數用。上課前可到 CelesTrak 抓最新一組現場對照。</aside>
 </section>
 
 <!-- 14 投票 -->
@@ -507,7 +507,7 @@
     <div class="c t"><h3>北極</h3>Svalbard</div>
   </div>
   <div class="g2" style="margin-top:26px">
-    <div class="c t g"><h3>什麼時候用？</h3><ul><li>發射與早期軌道（LEOP）</li><li>衛星緊急狀況</li><li>軌道轉換作業</li></ul></div>
+    <div class="c t g"><h3>什麼時候用？</h3><ul><li><b>日常操作</b>：排進每天的操作時程，增加通聯與資料下傳機會</li><li>發射與早期軌道（LEOP）</li><li>衛星緊急狀況</li><li>軌道轉換作業</li></ul></div>
     <div class="c t p"><h3>怎麼取得？</h3><ul><li>委託服務</li><li>國際合作</li></ul><p style="font-size:22px;color:var(--muted);margin:8px 0 0">想一想：太陽同步軌道經過兩極附近，極區站為什麼特別有用？</p></div>
   </div>
   <div class="src">資料來源：衛星地面操控系統於衛星任務之應用</div>

@@ -47,6 +47,6 @@ tools/                shoot.py（圖表截圖）、shoot_deck.py（逐頁截圖�
 - 改 `gas/` 後：`npx @google/clasp push`，再更新**同一個** deployment（QR Code 才不用換）
 
 ## 安全與隱私（不可違反）
-- **本 repo 是公開的**：不放 FS-8 衛星識別碼、精確上行頻率等敏感操作細節（Kevin 2026-12-16 決定）
+- **本 repo 是公開的**：不放 FS-8 衛星識別碼、精確上行頻率等敏感操作細節（Kevin 2026-12-16 決定）；引用 FS-8 公開 TLE 時遮蔽衛星編號與國際編號序號，只留軌道根數（Kevin 2026-12-19 決定）
 - **不把 API key、密碼、憑證寫進 repo**；`gas/.clasp.json` 已列入 `.gitignore`
 - 學生資料只存學號與成績於 Google 試算表，不進 repo
