@@ -862,7 +862,23 @@
     <div class="c t r"><h3>避撞機動</h3>遇到太空碎片接近，避撞 SOP <b>只用脈衝模式</b>點火。</div>
     <div class="c t o"><h3>FS-8A 的教訓</h3>OCM 時太陽照到元件，溫度超過 FDIR 上限——FS-8B 已把上限調高到 60℃。</div>
   </div>
-  <div class="src">資料來源：FS8 RCS 設計與操作說明、FS-8B AOCS 次系統設計與操作、8B Operation_TCS</div>
+  <div class="band cam fragment fade-up">
+    <h4>Starlink 怎麼躲碰撞？成千上萬顆衛星交給「自動駕駛」</h4>
+    <div class="orb-sub">衛星太多，人排不過來：從收到警報到點火，都由衛星自己判斷、自己執行</div>
+    <div class="cam-flow">
+      <div><b>① 追蹤編目</b>美國太空軍追蹤太空中所有物體；Starlink 也把自己的預測軌道上傳到 Space-Track 共享</div><i>→</i>
+      <div><b>② 接近警報</b>發出 <b>CDM</b>（接近資料訊息）：跟誰、何時、最近多近、碰撞機率</div><i>→</i>
+      <div class="hi"><b>③ 星上自主判斷</b>衛星收到 CDM 自己算風險；超過門檻就自己規劃閃避</div><i>→</i>
+      <div class="hi"><b>④ 自動機動</b>用電推進器小幅改變軌道，<b>不需地面人員介入</b></div><i>→</i>
+      <div><b>⑤ 回報共享</b>把機動後的新軌道再上傳；遇到對方也能動，雙方業者協調誰讓</div>
+    </div>
+    <div class="cam-2">
+      <div><b>門檻有多嚴？</b>業界常用碰撞機率 <b>1／10,000</b> 就要閃；SpaceX 更保守：2023 年用 1／100,000，2024 年報告再降到約 <b>1／1,000,000</b>。<br><b>有多頻繁？</b>SpaceX 向 FCC 報告：2025/12～2026/5 半年內共機動 <b>207,152 次</b>。</div>
+      <div class="cmp"><b>對照福衛八號</b>單顆衛星，由<b>地面人員</b>分析接近警報、決定要不要躲，再上傳指令；避撞 SOP <b>只用脈衝模式</b>點火。數量少可以人工把關，數量多就必須自主化。</div>
+    </div>
+  </div>
+  <div class="src">資料來源：FS8 RCS 設計與操作說明、FS-8B AOCS 次系統設計與操作、8B Operation_TCS；Starlink：SpaceX 向 FCC 半年報（2026/7/1）、TechCrunch、Space.com</div>
+  <aside class="notes">按一下出現 Starlink 碰撞迴避流程。重點對比「自主」與「人工」：Starlink 衛星數以千計，每顆平均幾乎每週都要閃一次，只能交給星上自主系統。CDM 由美國太空軍經 Space-Track 發布；Starlink 收到後由衛星自主評估並用電推進器機動，再把新星曆分享出去。門檻數字會隨年份調整：業界 1e-4，SpaceX 2023 年 1e-5，2024 年報告約 1e-6。207,152 次為 SpaceX 自行申報（2025/12–2026/5），第一代 65,137 次、第二代 142,015 次。曾因 Space-Track 暫時中斷，CDM 沒及時送達而來不及機動——說明自主系統仍依賴地面資料。福衛八號為單顆衛星，由地面飛行動態人員評估後上傳指令，避撞只用脈衝模式。</aside>
 </section>
 
 <!-- ================= Part 5 ================= -->
