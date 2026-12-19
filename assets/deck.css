@@ -198,3 +198,7 @@ table.tb.sm td:first-child { white-space: nowrap; width: 1%; }
 .reveal section.w .orb.far table { font-size: 19px; } .reveal section.w .orb.far td { padding: 8px 8px; } .reveal section.w .orb.far .orb-sub { font-size: 18px; } .reveal section.w .orb.far .orb-ex { font-size: 18px; margin-top: 12px; }
 .reveal section.w .orb.far h4 { color: #FF3A41; }
 .reveal section.w .orb.far svg { margin: 6px 0 4px; }
+/* p10 拉格朗日點面板 */
+.reveal section.w .orb.lag svg { width: auto; margin: 4px auto; }
+.reveal section.w .orb.lag table { font-size: 18px; }
+.reveal section.w .orb.lag td { padding: 7px 8px; }

@@ -271,6 +271,31 @@
       <div class="c t o"><h3>太陽同步軌道</h3>多在 600～800 km，每次經過同一地點的當地時間相同，光照條件一致，適合光學遙測（福衛五號、八號）</div>
     </div>
   </div>
+  <div class="orb lag fragment fade-in-then-out">
+    <h4>拉格朗日點是什麼？</h4>
+    <div class="orb-sub">太陽和地球一起轉的時候，有 5 個位置放一個小東西，它會跟著兩者「保持隊形」一起轉</div>
+    <svg viewBox="100 4 440 300" style="height:300px" aria-label="日地系統五個拉格朗日點示意（不按比例）">
+      <circle cx="300" cy="150" r="130" fill="none" stroke="#c9d2e6" stroke-width="2" stroke-dasharray="5 5"/>
+      <polygon points="300,150 430,150 365,37.4" fill="none" stroke="#1C9F47" stroke-width="1.5" stroke-dasharray="4 4" opacity=".7"/>
+      <polygon points="300,150 430,150 365,262.6" fill="none" stroke="#1C9F47" stroke-width="1.5" stroke-dasharray="4 4" opacity=".7"/>
+      <circle cx="300" cy="150" r="24" fill="#FFA200"/><text x="300" y="156" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">太陽</text>
+      <circle cx="430" cy="150" r="11" fill="#cfe3ff" stroke="#5a7fc8" stroke-width="2"/><text x="430" y="186" font-size="18" font-weight="700" fill="#5a7fc8" text-anchor="middle">地球</text>
+      <g font-size="20" font-weight="800" text-anchor="middle">
+        <circle cx="398" cy="150" r="6" fill="#FF3A41"/><text x="392" y="134" fill="#FF3A41">L1</text>
+        <circle cx="468" cy="150" r="6" fill="#FF3A41"/><text x="488" y="134" fill="#FF3A41">L2</text>
+        <circle cx="170" cy="150" r="6" fill="#FF3A41"/><text x="146" y="157" fill="#FF3A41">L3</text>
+        <circle cx="365" cy="37.4" r="6" fill="#1C9F47"/><text x="390" y="32" fill="#1C9F47">L4</text>
+        <circle cx="365" cy="262.6" r="6" fill="#1C9F47"/><text x="392" y="280" fill="#1C9F47">L5</text>
+      </g>
+      <text x="536" y="298" font-size="13" fill="#999" text-anchor="end">示意圖：L1、L2 實際只在日地距離的 1% 處</text>
+    </svg>
+    <table>
+      <tr class="r"><td>L1、L2、L3</td><td>跟太陽、地球排成一直線。<b>不穩定</b>，像站在山脊上，一偏就滑走，要定期點火修正</td></tr>
+      <tr class="g"><td>L4、L5</td><td>跟太陽、地球排成<b>正三角形</b>。<b>穩定</b>，像碗底，自然會聚集小行星</td></tr>
+      <tr class="p"><td>L2 的道理</td><td>在 L2，太陽和地球的引力<b>朝同一方向相加</b>，剛好等於「一年繞太陽一圈」所需的向心力（第 9 頁：引力＝向心力），所以能跟地球同步</td></tr>
+      <tr class="o"><td>誰在用？</td><td>L1 一直看得到太陽 → 太陽觀測（SOHO）；L2 背對太陽 → 太空望遠鏡（韋伯、羅曼）</td></tr>
+    </table>
+  </div>
   <div class="orb l2 fragment fade-up">
     <h4>不繞地球的軌道：羅曼太空望遠鏡在 L2</h4>
     <div class="orb-sub">NASA 的 Nancy Grace Roman 紅外線廣視野望遠鏡，2026/8/30 由 Falcon Heavy 發射，12 月公布第一批影像</div>
@@ -300,8 +325,8 @@
     </table>
     <div class="orb-ex">對照：上表 LEO～HEO 都是<b>繞地球</b>的軌道；韋伯太空望遠鏡（JWST）也在同一個 L2 附近。</div>
   </div>
-  <div class="src">資料來源：衛星地面操控系統於衛星任務之應用；羅曼望遠鏡：NASA Roman Launch 頁面、ESA Roman factsheet</div>
-  <aside class="notes">按一下出現 L2 面板。學生口誤常說「羅蘭」，正式名稱是 Nancy Grace Roman Space Telescope（羅曼太空望遠鏡），以 NASA 第一任首席天文學家命名。2026/8/30 由 Falcon Heavy 從甘迺迪中心 39A 發射，12 月公布第一批影像。軌道在日地 L2 附近的暈輪軌道，離地球約 150 萬 km。L2 的好處：太陽、地球、月球同側，遮陽一次搞定、熱環境穩定；缺點是不穩定點，需要 stationkeeping。可連到第 37 頁的推進與 Δv。</aside>
+  <div class="src">資料來源：衛星地面操控系統於衛星任務之應用；羅曼望遠鏡：NASA Roman Launch 頁面、ESA Roman factsheet；拉格朗日點為物理通則</div>
+  <aside class="notes">按第一下出現拉格朗日點面板：兩體一起旋轉時，小物體在 5 個點受到的兩股引力合力，剛好提供跟著一起轉所需的向心力。L1–L3 在連線上（歐拉 1767 先算出），不穩定；L4、L5 和兩大天體成正三角形（拉格朗日 1772），在質量比夠懸殊時穩定，木星的特洛伊小行星就在那裡。L2 的關鍵：只靠太陽引力，在比地球遠的地方繞一圈要超過一年；加上地球同方向的引力，剛好變成一年一圈。日地 L1、L2 離地球約 150 萬 km。按第二下換成羅曼 L2 面板。學生口誤常說「羅蘭」，正式名稱是 Nancy Grace Roman Space Telescope（羅曼太空望遠鏡），以 NASA 第一任首席天文學家命名。2026/8/30 由 Falcon Heavy 從甘迺迪中心 39A 發射，12 月公布第一批影像。軌道在日地 L2 附近的暈輪軌道，離地球約 150 萬 km。L2 的好處：太陽、地球、月球同側，遮陽一次搞定、熱環境穩定；缺點是不穩定點，需要 stationkeeping。可連到第 37 頁的推進與 Δv。</aside>
 </section>
 
 <!-- 11 INFO02 -->
