@@ -193,3 +193,8 @@ table.tb.sm td:first-child { white-space: nowrap; width: 1%; }
 .reveal section.w .band td:first-child { white-space: nowrap; font-weight: 800; }
 .reveal section.w .band tr.b td:first-child { color: #2a4fd6; } .reveal section.w .band tr.n td:first-child { color: #8a5a2b; } .reveal section.w .band tr.p td:first-child { color: #9240F2; }
 .reveal section.w .band .orb-ex { margin-top: 10px; padding: 8px 12px; background: #fff6e5; border-left: 6px solid var(--orange); border-radius: 8px; font-size: 18px; }
+/* p9 航海家 1 號面板 */
+.reveal section.w .orb.far { border-color: #FF3A41; min-height: 645px; }
+.reveal section.w .orb.far table { font-size: 19px; } .reveal section.w .orb.far td { padding: 8px 8px; } .reveal section.w .orb.far .orb-sub { font-size: 18px; } .reveal section.w .orb.far .orb-ex { font-size: 18px; margin-top: 12px; }
+.reveal section.w .orb.far h4 { color: #FF3A41; }
+.reveal section.w .orb.far svg { margin: 6px 0 4px; }
