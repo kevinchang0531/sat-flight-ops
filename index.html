@@ -1046,7 +1046,30 @@
     <div class="c"><b>資料等級</b><br>Lv.0 原始 → Lv.1 校正 → Lv.2 快速 → Lv.3 精煉</div>
   </div>
   <div class="callout" style="margin-top:22px">學到什麼：酬載團隊提出的「約束條件」，最後都要變成操控中心排程規則。</div>
-  <div class="src">資料來源：GTM on board Formosat-8B</div>
+  <div class="band grb fragment fade-up">
+    <h4>「監測 30 keV – 2 MeV 的伽瑪射線暴」是什麼意思？</h4>
+    <div class="orb-sub">eV（電子伏特）＝光子的能量；k＝千、M＝百萬。GTM 看的光子，每顆能量是可見光的 1 萬～100 萬倍</div>
+    <svg viewBox="0 0 1400 190" aria-label="光子能量尺">
+      <rect x="242.9" y="16" width="1097.1" height="28" rx="6" fill="#e4e7ee"/>
+      <text x="252.9" y="37" font-size="19" fill="#555">紫外線以上：被大氣擋住，地面看不到 → 必須上太空</text>
+      <defs><linearGradient id="eg" x1="0" x2="1"><stop offset="0" stop-color="#FF3A41"/><stop offset=".08" stop-color="#FFA200"/><stop offset=".14" stop-color="#1C9F47"/><stop offset=".2" stop-color="#3b6cff"/><stop offset=".26" stop-color="#9240F2"/><stop offset="1" stop-color="#2a1a5e"/></linearGradient></defs>
+      <rect x="60" y="98" width="1280" height="14" rx="7" fill="url(#eg)"/>
+      <rect x="878.9" y="56" width="333.6" height="60" rx="8" fill="#FF3A41" fill-opacity=".12" stroke="#FF3A41" stroke-width="3"/>
+      <text x="1045.7" y="82" font-size="22" font-weight="800" fill="#FF3A41" text-anchor="middle">GTM：30 keV – 2 MeV</text>
+      <line x1="60.0" y1="112" x2="60.0" y2="122" stroke="#555"/><text x="60.0" y="140" font-size="19" fill="#555" text-anchor="middle">1 eV</text><line x1="242.9" y1="112" x2="242.9" y2="122" stroke="#555"/><text x="242.9" y="140" font-size="19" fill="#555" text-anchor="middle">10 eV</text><line x1="425.8" y1="112" x2="425.8" y2="122" stroke="#555"/><text x="425.8" y="140" font-size="19" fill="#555" text-anchor="middle">100 eV</text><line x1="608.7" y1="112" x2="608.7" y2="122" stroke="#555"/><text x="608.7" y="140" font-size="19" fill="#555" text-anchor="middle">1 keV</text><line x1="791.6" y1="112" x2="791.6" y2="122" stroke="#555"/><text x="791.6" y="140" font-size="19" fill="#555" text-anchor="middle">10 keV</text><line x1="974.5" y1="112" x2="974.5" y2="122" stroke="#555"/><text x="974.5" y="140" font-size="19" fill="#555" text-anchor="middle">100 keV</text><line x1="1157.4" y1="112" x2="1157.4" y2="122" stroke="#555"/><text x="1157.4" y="140" font-size="19" fill="#555" text-anchor="middle">1 MeV</text><line x1="1340.3" y1="112" x2="1340.3" y2="122" stroke="#555"/><text x="1340.3" y="140" font-size="19" fill="#555" text-anchor="middle">10 MeV</text>
+      <g font-size="20" font-weight="700" text-anchor="middle">
+        <line x1="122.6" y1="122" x2="122.6" y2="158" stroke="#1C9F47" stroke-width="2"/><text x="122.6" y="178" fill="#1C9F47">可見光 約 2 eV</text>
+        <line x1="919.4" y1="122" x2="919.4" y2="158" stroke="#555" stroke-width="2"/><text x="919.4" y="178" fill="#555">醫療 X 光 約數十 keV</text>
+      </g>
+    </svg>
+    <div class="grb-3">
+      <div><b>伽瑪射線暴（GRB）</b>宇宙中最劇烈的爆發：在<b>毫秒到數百秒</b>內放出巨大能量；何時、何處出現都<b>無法預測</b>，天空各方向都有。<span>短暴：兩顆中子星合併（可伴隨重力波）<br>長暴：大質量恆星塌縮</span></div>
+      <div><b>GTM 怎麼「看」？</b>伽瑪光子打進 <b>GAGG 閃爍晶體</b> → 晶體發出微弱閃光 → <b>SiPM</b> 光感測器轉成電訊號。一組 4 個感測模組、64 個讀出通道，兩組裝在衛星不同面，比較各面計數就能推算爆發方向。</div>
+      <div class="ops"><b>跟操作限制的關係</b>SAA 與極區的高能粒子也會打亮晶體，造成假訊號，所以要避開；只在日蝕期、duty cycle ≤ 36%，每年預估約抓到 <b>50 個</b> GRB。也順便監測太陽閃焰、磁星爆發等。</div>
+    </div>
+  </div>
+  <div class="src">資料來源：GTM on board Formosat-8B（能量尺為物理通則）</div>
+  <aside class="notes">按一下出現伽瑪射線暴解說。eV 是光子能量單位：一個電子通過 1 伏特電壓得到的能量；可見光約 2–3 eV，醫療 X 光約數十 keV，GTM 的 30 keV–2 MeV 橫跨硬 X 光到伽瑪射線。這些光子穿不過大氣，所以只能在太空觀測。GRB 持續毫秒到數百秒，時間與方向不可預測，在天空均勻分布（GTM 教材 p.5–7）；短暴與中子星合併、重力波、千新星有關，長暴與大質量恆星塌縮、極超新星有關。偵測器為 GAGG 閃爍晶體＋Hamamatsu SiPM，一個 GTM 單元 4 模組 64 通道，Master/Slave 兩單元裝在不同面以定位（p.4、p.14）。其他目標：磁星爆發、太陽閃焰、蟹狀星雲與天鵝座 X-1 長期監測（p.11）。</aside>
 </section>
 
 <!-- 48 INFO12 -->
