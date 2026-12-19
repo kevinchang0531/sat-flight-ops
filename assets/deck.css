@@ -202,3 +202,16 @@ table.tb.sm td:first-child { white-space: nowrap; width: 1%; }
 .reveal section.w .orb.lag svg { width: auto; margin: 4px auto; }
 .reveal section.w .orb.lag table { font-size: 18px; }
 .reveal section.w .orb.lag td { padding: 7px 8px; }
+/* p13 TLE 解讀面板（沿用 .band） */
+.reveal section.w .band.tle { justify-content: space-between; min-height: 575px; }
+.reveal section.w .tle-leg p { margin: 6px 0 !important; }
+.reveal section.w .tle-lines { margin: 18px 0 6px; padding: 26px 22px 12px; background: #f5f8fe; border-radius: 10px; font-family: Consolas, "Courier New", monospace; font-size: 29px; line-height: 2; white-space: pre; color: #333; }
+.reveal section.w .tle-lines .tf { position: relative; border-radius: 4px; font-weight: 700; }
+.reveal section.w .tle-lines .tf sup { position: absolute; left: 0; top: -1.05em; font-size: 15px; line-height: 1; font-family: "Noto Sans TC", sans-serif; }
+.reveal section.w .tle .c1 { color: #002B8A; background: #e3eaff; } .reveal section.w .tle .c2 { color: #9240F2; background: #f1e7ff; }
+.reveal section.w .tle .c3 { color: #d8222a; background: #ffe5e6; } .reveal section.w .tle .c4 { color: #b06f00; background: #fff0d6; }
+.reveal section.w .tle .c5 { color: #157a37; background: #e1f5e8; } .reveal section.w .tle .c6 { color: #2F8083; background: #ddf1f1; }
+.reveal section.w .tle-leg { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; font-size: 19px; }
+.reveal section.w .tle-leg > div > b { display: block; color: var(--tasa); margin: 4px 0 2px; }
+.reveal section.w .tle-leg p { margin: 3px 0; }
+.reveal section.w .tle-leg i { font-style: normal; display: inline-block; min-width: 26px; padding: 0 3px; margin-right: 6px; border-radius: 4px; text-align: center; font-weight: 700; }
