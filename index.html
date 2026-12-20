@@ -983,7 +983,7 @@
     <div class="c t r"><h3>避撞機動</h3>遇到太空碎片接近，避撞 SOP <b>只用脈衝模式</b>點火。</div>
     <div class="c t o"><h3>FS-8A 的教訓</h3>OCM 時太陽照到元件，溫度超過 FDIR 上限——FS-8B 已把上限調高到 60℃。</div>
   </div>
-  <div class="band cam fragment fade-up">
+  <div class="band cam fragment fade-in-then-out">
     <h4>Starlink 怎麼躲碰撞？成千上萬顆衛星交給「自動駕駛」</h4>
     <div class="orb-sub">衛星太多，人排不過來：從收到警報到點火，都由衛星自己判斷、自己執行</div>
     <div class="cam-flow">
@@ -998,8 +998,44 @@
       <div class="cmp"><b>對照福衛八號</b>單顆衛星，由<b>地面人員</b>分析接近警報、決定要不要躲，再上傳指令；避撞 SOP <b>只用脈衝模式</b>點火。數量少可以人工把關，數量多就必須自主化。</div>
     </div>
   </div>
-  <div class="src">資料來源：FS8 RCS 設計與操作說明、FS-8B AOCS 次系統設計與操作、8B Operation_TCS；Starlink：SpaceX 向 FCC 半年報（2026/7/1）、TechCrunch、Space.com</div>
-  <aside class="notes">按一下出現 Starlink 碰撞迴避流程。重點對比「自主」與「人工」：Starlink 衛星數以千計，每顆平均幾乎每週都要閃一次，只能交給星上自主系統。CDM 由美國太空軍經 Space-Track 發布；Starlink 收到後由衛星自主評估並用電推進器機動，再把新星曆分享出去。門檻數字會隨年份調整：業界 1e-4，SpaceX 2023 年 1e-5，2024 年報告約 1e-6。207,152 次為 SpaceX 自行申報（2025/12–2026/5），第一代 65,137 次、第二代 142,015 次。曾因 Space-Track 暫時中斷，CDM 沒及時送達而來不及機動——說明自主系統仍依賴地面資料。福衛八號為單顆衛星，由地面飛行動態人員評估後上傳指令，避撞只用脈衝模式。</aside>
+  <div class="band cdm fragment fade-up">
+    <h4>CDM 是什麼？太空版的「碰撞預警單」</h4>
+    <div class="orb-sub">CDM＝Conjunction Data Message（接近資料訊息）：太空監視單位算出兩個物體可能靠太近時，用國際標準格式發給衛星營運者</div>
+    <div class="cdm-body">
+      <svg viewBox="0 0 540 360" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+  <path d="M10 320 L530 60" stroke="#002B8A" stroke-width="5" fill="none"/>
+  <path d="M10 40 L530 320" stroke="#FF3A41" stroke-width="5" fill="none" stroke-dasharray="12 8"/>
+  <ellipse cx="250" cy="180" rx="88" ry="34" transform="rotate(-26.6 250 180)" fill="#002B8A" fill-opacity="0.12" stroke="#002B8A" stroke-width="2" stroke-dasharray="5 4"/>
+  <ellipse cx="262" cy="205" rx="92" ry="32" transform="rotate(28.3 262 205)" fill="#FF3A41" fill-opacity="0.12" stroke="#FF3A41" stroke-width="2" stroke-dasharray="5 4"/>
+  <circle cx="250" cy="180" r="11" fill="#002B8A"/><circle cx="262" cy="205" r="11" fill="#FF3A41"/>
+  <line x1="250" y1="180" x2="262" y2="205" stroke="#FFA200" stroke-width="5"/>
+  <line x1="262" y1="194" x2="395" y2="210" stroke="#c77e00" stroke-width="1.5"/>
+  <text x="400" y="208" font-size="22" fill="#c77e00" font-weight="700">最近距離</text>
+  <text x="400" y="232" font-size="16" fill="#c77e00">Miss distance</text>
+  <text x="14" y="345" font-size="22" fill="#002B8A" font-weight="700">我方衛星</text>
+  <text x="40" y="28" font-size="22" fill="#FF3A41" font-weight="700">對方：碎片／他星</text>
+  <line x1="175" y1="182" x2="200" y2="182" stroke="#666" stroke-width="1.5"/>
+  <text x="14" y="188" font-size="18" fill="#555">虛線橢圓＝位置誤差</text>
+  <text x="270" y="352" font-size="21" fill="#333" text-anchor="middle" font-weight="700">TCA：兩者最靠近的那一刻</text>
+</svg>
+      <table class="cdm-t">
+        <tr><th>欄位</th><th>白話</th></tr>
+        <tr><td>兩個物體</td><td>我方衛星＋對方（另一顆衛星、火箭殘骸或碎片）</td></tr>
+        <tr><td>TCA</td><td>什麼時候最靠近（Time of Closest Approach）</td></tr>
+        <tr><td>最近距離</td><td>最近時相距多遠，再拆成徑向／沿軌／垂直三方向</td></tr>
+        <tr><td>相對速度</td><td>撞上有多猛：低軌可達每秒 10 公里以上</td></tr>
+        <tr><td>位置誤差</td><td>雙方位置各有多不確定（共變異數）</td></tr>
+        <tr><td>Pc 碰撞機率</td><td>由距離＋誤差算出，決定「閃不閃」的主要依據</td></tr>
+      </table>
+    </div>
+    <div class="cdm-3">
+      <div><b>誰發？</b>美國太空軍追蹤在軌物體、持續篩檢，經 <b>Space-Track</b> 送給營運者</div>
+      <div><b>為什麼用標準格式？</b>CCSDS 國際標準：各國營運者、各家軟體都讀得懂（表中欄位為標準通則）</div>
+      <div class="cmp"><b>收到之後</b>Starlink：衛星自己算、自己閃；福衛八號：地面人員評估後上傳指令</div>
+    </div>
+  </div>
+    <div class="src">資料來源：FS8 RCS 設計與操作說明、FS-8B AOCS 次系統設計與操作、8B Operation_TCS；Starlink：SpaceX 向 FCC 半年報（2026/7/1）、TechCrunch、Space.com</div>
+  <aside class="notes">按一下出現 Starlink 碰撞迴避流程。重點對比「自主」與「人工」：Starlink 衛星數以千計，每顆平均幾乎每週都要閃一次，只能交給星上自主系統。CDM 由美國太空軍經 Space-Track 發布；Starlink 收到後由衛星自主評估並用電推進器機動，再把新星曆分享出去。門檻數字會隨年份調整：業界 1e-4，SpaceX 2023 年 1e-5，2024 年報告約 1e-6。207,152 次為 SpaceX 自行申報（2025/12–2026/5），第一代 65,137 次、第二代 142,015 次。曾因 Space-Track 暫時中斷，CDM 沒及時送達而來不及機動——說明自主系統仍依賴地面資料。福衛八號為單顆衛星，由地面飛行動態人員評估後上傳指令，避撞只用脈衝模式。按第二下出現 CDM 白話面板：CDM＝Conjunction Data Message，像「碰撞預警單」。圖示兩條軌道交會，TCA 是最近時刻，橘線是最近距離，虛線橢圓是位置誤差；誤差越大，即使距離相同，碰撞機率也可能不同。表格六個欄位為 CCSDS CDM 標準的通則內容，數值門檻見上一個面板。</aside>
 </section>
 
 <!-- ================= Part 5 ================= -->

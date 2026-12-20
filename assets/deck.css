@@ -336,3 +336,17 @@ table.tb.sm td:first-child { white-space: nowrap; width: 1%; }
 .reveal section.w .md-3 p.hw { font-size: 20px; color: #555; border-top: 1px dashed #c9d2e3; padding-top: 6px; }
 .reveal section.w .md-bar { margin-top: 16px; padding: 12px 18px; background: #fff0f0; border-left: 8px solid var(--red); border-radius: 10px; font-size: 22px; }
 .reveal section.w .md-bar b { color: var(--red); margin-right: 10px; }
+
+/* p40 CDM 白話面板 */
+.reveal section.w .band.cdm { min-height: 600px; justify-content: space-around; }
+.reveal section.w .cdm-body { display: grid; grid-template-columns: 560px 1fr; gap: 24px; align-items: center; margin-top: 8px; }
+.reveal section.w .cdm-body svg { width: 100%; max-height: 360px; }
+.reveal section.w table.cdm-t { width: 100%; border-collapse: collapse; font-size: 20px; }
+.reveal section.w table.cdm-t th { background: var(--tasa); color: #fff; padding: 6px 12px; text-align: left; }
+.reveal section.w table.cdm-t td { padding: 5px 12px; border-bottom: 1px solid #dfe5f1; }
+.reveal section.w table.cdm-t td:first-child { font-weight: 800; color: var(--tasa); white-space: nowrap; }
+.reveal section.w .cdm-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 10px; font-size: 19px; line-height: 1.45; }
+.reveal section.w .cdm-3 > div { padding: 10px 14px; background: #fff6e5; border-left: 6px solid var(--orange); border-radius: 8px; }
+.reveal section.w .cdm-3 > div.cmp { background: #e9f6ee; border-left-color: #1C9F47; }
+.reveal section.w .cdm-3 b:first-child { display: block; color: #c77e00; }
+.reveal section.w .cdm-3 > div.cmp b:first-child { color: #1C9F47; }
