@@ -391,6 +391,45 @@
       </div>
     </div>
   </div>
+  <div class="band tle0 fragment fade-in-then-out">
+    <h4>白話說：TLE 是衛星的「軌道快照」</h4>
+    <div class="orb-sub">兩行文字，記下「某一刻」衛星在哪條跑道、跑多快、跑到哪；地面站拿到它，就能推算衛星接下來會出現在哪裡</div>
+    <div class="band-body">
+      <svg viewBox="0 -20 560 380" role="img" aria-label="把軌道想成套在地球上的呼拉圈">
+        <defs><radialGradient id="tle0e" cx="40%" cy="38%"><stop offset="0" stop-color="#7fb2ff"/><stop offset="1" stop-color="#1d4fb8"/></radialGradient></defs>
+        <ellipse cx="280" cy="185" rx="250" ry="34" fill="none" stroke="#9aa7c0" stroke-width="2" stroke-dasharray="7 6"/>
+        <text x="500" y="238" font-size="17" fill="#6b7a99" text-anchor="end">赤道面</text>
+        <g transform="rotate(-28 280 185)"><path d="M 50 185 A 230 70 0 0 1 510 185" fill="none" stroke="#FFA200" stroke-width="7" opacity=".55"/></g>
+        <circle cx="280" cy="185" r="86" fill="url(#tle0e)"/>
+        <g transform="rotate(-28 280 185)">
+          <path d="M 510 185 A 230 70 0 0 1 50 185" fill="none" stroke="#FFA200" stroke-width="7"/>
+          <circle cx="510" cy="185" r="8" fill="#d8222a"/>
+          <circle cx="160" cy="245" r="13" fill="#002B8A" stroke="#fff" stroke-width="3"/>
+        </g>
+        <path d="M 400 185 A 120 120 0 0 0 386 129" fill="none" stroke="#9240F2" stroke-width="3"/>
+        <text x="418" y="192" font-size="20" font-weight="800" fill="#9240F2">i 斜幾度</text>
+        <text x="552" y="6" font-size="18" fill="#d8222a" font-weight="700" text-anchor="end">最靠近地球的點</text>
+        <text x="552" y="28" font-size="17" fill="#d8222a" text-anchor="end">（ω 決定在哪）</text>
+        <text x="118" y="335" font-size="18" fill="#002B8A" font-weight="700">衛星此刻在這（M）</text>
+        <text x="20" y="6" font-size="20" fill="#b06f00" font-weight="800">軌道＝套在地球上的呼拉圈</text>
+        <text x="280" y="192" font-size="22" fill="#fff" font-weight="800" text-anchor="middle">地球</text>
+      </svg>
+      <table>
+        <tr><td>想知道…</td><td style="font-weight:800;color:var(--tasa)">就看這個根數</td></tr>
+        <tr><td>呼拉圈斜幾度？</td><td><b>傾角 i</b>：0° 貼著赤道，90° 繞過兩極</td></tr>
+        <tr><td>往哪個方向斜？</td><td><b>升交點赤經 Ω</b>：圈子穿過赤道的位置</td></tr>
+        <tr><td>圈圓不圓？</td><td><b>離心率 e</b>：0 是正圓，越大越扁</td></tr>
+        <tr><td>最低點朝哪？</td><td><b>近地點幅角 ω</b></td></tr>
+        <tr><td>衛星跑到哪？</td><td><b>平近點角 M</b>：拍快照那一刻的位置</td></tr>
+        <tr><td>跑多快？</td><td><b>平均運動 n</b>：一天繞幾圈</td></tr>
+      </table>
+    </div>
+    <div class="tle0-3">
+      <div><b>第 1 行＝身分證</b>這是哪顆衛星、快照拍在什麼時候（曆元）、空氣阻力多大</div>
+      <div><b>第 2 行＝軌道六個數字</b>右表六個問題的答案，就決定了呼拉圈和衛星的位置</div>
+      <div class="ops"><b>像天氣預報，要常更新</b>離快照時間越久越不準，所以要定期抓新的 TLE，再用 SGP4 推算過站時間與天線指向</div>
+    </div>
+  </div>
   <div class="band tle fragment fade-up">
     <h4>TLE 怎麼讀？以福衛八號 A 為例</h4>
     <div class="orb-sub">每一行 69 個字元，每個欄位固定在第幾格；數字之間用空白隔開，有些小數點會省略（公開版已遮蔽衛星編號）</div>
@@ -414,7 +453,7 @@
     <div class="orb-ex">TLE 要搭配 <b>SGP4</b> 軌道模型，才能推算任意時刻的位置；離曆元越久誤差越大，所以軌道資料要經常更新。資料取自 CelesTrak 公開 TLE（曆元 2026/12/18），衛星編號已遮蔽。</div>
   </div>
   <div class="src">資料來源：衛星地面操控系統於衛星任務之應用、FS-8B AOCS 次系統設計與操作；TLE 範例：CelesTrak FS-8A 公開資料（編號遮蔽）</div>
-  <aside class="notes">「差一秒差 7 公里」由軌道速度約 7.5 km/s 推得，可當課堂推算題。軌道根數口訣：i、Ω 決定軌道面「在哪、朝哪」；e、ω 決定軌道「多扁、扁向哪」；M 決定衛星「此刻在哪」；n 決定「繞多快」。GMT 與 UT1 都是「看地球轉」的時間：GMT 是舊名，UT1 是精確版，直接反映地球自轉角度，衛星指向地面、座標轉換都要用它。UTC 則是「看原子鐘」的時間，走得極穩；兩者差距由 IERS 監測，UT1 與 UTC 的差（DUT1）維持在 ±0.9 秒內，快超過就加閏秒。按一下出現 TLE 解讀面板：範例為福衛八號 A 在 CelesTrak 的公開 TLE（曆元 2026/12/18），依 2026-12-16 決定遮蔽衛星編號與國際編號序號，只留軌道根數。第 1 行看身分與曆元，第 2 行就是右邊六個根數。可帶學生驗算：1440 ÷ 15.0098 ≈ 95.9 分，和第 11 頁用 561 km 算出的週期一致；傾角 97.65° 大於 90°，是太陽同步軌道為了讓軌道面每天跟著太陽轉約 1° 而選的角度。TLE 是平均根數，必須用 SGP4 推算，不能直接當瞬時根數用。上課前可到 CelesTrak 抓最新一組現場對照。</aside>
+  <aside class="notes">「差一秒差 7 公里」由軌道速度約 7.5 km/s 推得，可當課堂推算題。軌道根數口訣：i、Ω 決定軌道面「在哪、朝哪」；e、ω 決定軌道「多扁、扁向哪」；M 決定衛星「此刻在哪」；n 決定「繞多快」。GMT 與 UT1 都是「看地球轉」的時間：GMT 是舊名，UT1 是精確版，直接反映地球自轉角度，衛星指向地面、座標轉換都要用它。UTC 則是「看原子鐘」的時間，走得極穩；兩者差距由 IERS 監測，UT1 與 UTC 的差（DUT1）維持在 ±0.9 秒內，快超過就加閏秒。第一下出現白話面板：把軌道想成套在地球上的呼拉圈——i 斜幾度、Ω 往哪斜、e 圓不圓、ω 最低點朝哪、M 衛星此刻在圈上哪裡、n 一天繞幾圈；第 1 行像身分證，第 2 行是六個數字；TLE 像天氣預報，離發布時間越久越不準。第二下出現 TLE 解讀面板：範例為福衛八號 A 在 CelesTrak 的公開 TLE（曆元 2026/12/18），依 2026-12-16 決定遮蔽衛星編號與國際編號序號，只留軌道根數。第 1 行看身分與曆元，第 2 行就是右邊六個根數。可帶學生驗算：1440 ÷ 15.0098 ≈ 95.9 分，和第 11 頁用 561 km 算出的週期一致；傾角 97.65° 大於 90°，是太陽同步軌道為了讓軌道面每天跟著太陽轉約 1° 而選的角度。TLE 是平均根數，必須用 SGP4 推算，不能直接當瞬時根數用。上課前可到 CelesTrak 抓最新一組現場對照。</aside>
 </section>
 
 <!-- 14 投票 -->
