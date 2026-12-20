@@ -308,3 +308,14 @@ table.tb.sm td:first-child { white-space: nowrap; width: 1%; }
 .reveal section.info .bpsk-pop .bp-3 > div.p8 { border-top-color: #c77e00; }
 .reveal section.info .bpsk-pop .bp-3 > div.p8 > b:first-child, .reveal section.info .bpsk-pop .bp-3 > div.p8 span { color: #c77e00; }
 .reveal section.info .bpsk-pop .bp-src { margin-top: 8px; font-size: 15px; color: #888; }
+
+/* p30 福衛七號部署面板 */
+.reveal section.w .band.fs7 { min-height: 640px; }
+.reveal section.w .fs7-body { display: grid; grid-template-columns: 980px 1fr; gap: 20px; align-items: center; margin-top: 4px; }
+.reveal section.w .fs7-4 { display: grid; grid-template-columns: 1fr 1.2fr 1fr 1.3fr; gap: 14px; margin-top: 8px; font-size: 19px; }
+.reveal section.w .fs7-4 > div { padding: 10px 14px; background: #f5f8fe; border-top: 5px solid var(--tasa); border-radius: 10px; }
+.reveal section.w .fs7-4 > div > b:first-child { display: block; font-size: 21px; color: var(--tasa); margin-bottom: 2px; }
+.reveal section.w .fs7-4 > div.ops { background: #fff6e5; border-top-color: var(--orange); }
+.reveal section.w .fs7-4 > div.ops > b:first-child { color: #c77e00; }
+.reveal section.w .fs7-body svg { max-height: 340px; }
+.reveal section.w .fs7-body > div:last-child svg { height: 340px; width: auto; margin: 0 auto; }
