@@ -816,7 +816,27 @@
   </div>
   <div class="c t g" style="margin-top:30px"><h3>ASH → NM 的條件（操作者要逐項確認）</h3>
     <ul><li>GPS 導航可用（NAV 為 GPS_NAV）</li><li>姿態估測器可用（IAE_AVAILABLE）</li><li>太陽鎖定時間超過 300 秒</li></ul></div>
-  <div class="src">資料來源：FS-8B AOCS 次系統設計與操作、AOCS FSW 功能說明</div>
+  <div class="band modes fragment fade-up">
+    <h4>ASH、NM、OCM 白話說：先保命、再上班、偶爾踩油門</h4>
+    <div class="orb-sub">AOCS（姿態與軌道控制）用「模式」決定衛星現在要做什麼、開哪些元件；越往右要求越高，出事就退回最左邊</div>
+    <div class="md-3">
+      <div class="ash"><div class="tg">ASH・先保命</div><b>Attitude acquisition &amp; Safe-Hold</b><i>姿態獲取與安全保持</i>
+        <p>剛和火箭分離、或出事的時候：先停止翻滾、找到太陽，讓太陽能板對日充電</p>
+        <p class="sm"><em>STAB 穩定</em>用磁力計＋磁力矩器把翻滾停下 → <em>STRA</em>追太陽 → <em>SLO</em>鎖定太陽</p>
+        <p class="hw">用最少、最可靠的元件；星象儀關閉</p></div>
+      <div class="nm"><div class="tg">NM・上班</div><b>Normal Mode</b><i>正常模式</i>
+        <p>日常任務：日照區對太陽充電，日蝕區轉向地球，接到指令就轉身拍照</p>
+        <p class="sm"><em>SUP</em>對日 ⇄ <em>GAP</em>對地（依日照自動切）；<em>MAN</em>姿態機動 → <em>FIP</em>精準指向；<em>GAT</em>追蹤地面目標</p>
+        <p class="hw">加開 2 顆星象儀與 GPS，姿態與位置才夠準</p></div>
+      <div class="ocm"><div class="tg">OCM・踩油門</div><b>Orbit Control Mode</b><i>軌道控制模式</i>
+        <p>推力器點火、改變軌道：維持高度、調整軌道、避開碰撞</p>
+        <p class="sm">只能下指令進入：先在 NM 用 <em>MAN</em> 轉到點火方向 → <em>FIP</em> 穩住 → 點火；燒完自動回 NM</p>
+        <p class="hw">點火前催化床要先預熱 40 分鐘</p></div>
+    </div>
+    <div class="md-bar"><b>出事就退回 ASH</b>在 NM 或 OCM 時，只要姿態誤差 &gt; 5° 或轉速 &gt; 1.5°/s，FDIR 就觸發 ARO，衛星自動退回安全構型——先活下來，再由地面查原因、一步步回到 NM</div>
+  </div>
+  <div class="src">資料來源：FS-8B AOCS 次系統設計與操作、AOCS FSW 功能說明、AOCS 失效偵測恢復及重要監控點</div>
+  <aside class="notes">按一下出現三模式白話面板。ASH 先保命：STAB 停止翻滾、STRA 追太陽、SLO 鎖太陽，用最少元件、星象儀關。NM 上班：SUP/GAP 依日照自動切換，MAN→FIP 精準指向，GAT 追地面目標，多開星象儀與 GPS。OCM 踩油門：只能由指令從 FIP 進入，點火前催化床預熱 40 分鐘，完成後回 NM。NM/OCM 姿態誤差 &gt; 5° 或角速率 &gt; 1.5°/s 觸發 ARO 退回安全構型。</aside>
 </section>
 
 <!-- 34 EPS -->
