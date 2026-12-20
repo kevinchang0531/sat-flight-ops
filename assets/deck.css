@@ -285,3 +285,9 @@ table.tb.sm td:first-child { white-space: nowrap; width: 1%; }
 .reveal section.w .tle0-3 > div > b { display: block; font-size: 21px; color: var(--tasa); margin-bottom: 2px; }
 .reveal section.w .tle0-3 > div.ops { background: #fff6e5; border-top-color: var(--orange); }
 .reveal section.w .tle0-3 > div.ops > b { color: #c77e00; }
+
+/* p18 操控中心照片 */
+.reveal section.w .socc-photo { display: flex; gap: 26px; align-items: stretch; margin-top: 22px; }
+.reveal section.w .socc-photo img { height: 320px; width: auto; margin: 0; border-radius: 12px; box-shadow: 0 6px 18px rgba(0,43,138,.18); }
+.reveal section.w .socc-photo .cap { flex: 1; font-size: 21px; line-height: 1.5; color: #333; border-left: 6px solid var(--orange); padding: 6px 0 6px 18px; display: flex; flex-direction: column; justify-content: center; }
+.reveal section.w .socc-photo .cap b { display: block; font-size: 25px; color: var(--tasa); margin-bottom: 8px; }
