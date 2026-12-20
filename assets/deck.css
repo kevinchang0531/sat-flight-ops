@@ -257,3 +257,19 @@ table.tb.sm td:first-child { white-space: nowrap; width: 1%; }
 .reveal section.w .grb-3 span { display: block; margin-top: 6px; font-size: 17px; color: #555; }
 .reveal section.w .grb-3 > div.ops { background: #fff6e5; border-top-color: var(--orange); }
 .reveal section.w .grb-3 > div.ops > b:first-child { color: #c77e00; }
+
+/* 每節結束：休息與討論頁 */
+.reveal section.b.brk .brk-l { position: absolute; left: 100px; top: 190px; width: 620px; }
+.reveal section.b.brk .tag { font-size: 24px; letter-spacing: 2px; opacity: .85; }
+.reveal section.b.brk h1 { font-size: 84px; font-weight: 800; margin: 14px 0 0; color: #fff; line-height: 1.15; }
+.reveal section.b.brk .line { width: 120px; height: 6px; background: var(--orange); margin: 26px 0; }
+.reveal section.b.brk p { font-size: 28px; margin: 0; opacity: .95; }
+.reveal section.b.brk .brk-timer { margin-top: 40px; display: flex; align-items: center; gap: 28px; }
+.reveal section.b.brk .brk-t { font-size: 96px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--orange); line-height: 1; }
+.reveal section.b.brk .brk-timer.done .brk-t { font-size: 56px; color: #fff; }
+.reveal section.b.brk .brk-go { font-size: 22px; padding: 10px 24px; border-radius: 10px; border: 2px solid #fff; background: transparent; color: #fff; cursor: pointer; font-family: inherit; }
+.reveal section.b.brk .brk-r { position: absolute; left: 790px; top: 170px; width: 720px; background: rgba(255,255,255,.96); color: #222; border-radius: 18px; border-top: 8px solid var(--orange); padding: 30px 36px; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+.reveal section.b.brk .brk-r h3 { margin: 0 0 14px; font-size: 34px; font-weight: 800; color: var(--tasa); }
+.reveal section.b.brk .brk-r ol { list-style: none; margin: 0; padding: 0; }
+.reveal section.b.brk .brk-r li { font-size: 27px; line-height: 1.5; padding: 14px 0; border-top: 1px solid #e3e8f3; }
+.reveal section.b.brk .brk-r li b { display: inline-block; min-width: 56px; color: var(--orange); font-weight: 800; }

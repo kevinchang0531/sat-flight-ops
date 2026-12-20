@@ -430,6 +430,22 @@
   <aside class="notes">答案：約 15 圈（週期 1.60 小時，24 ÷ 1.6 = 15）。</aside>
 </section>
 
+<!-- 第一節 休息與討論 -->
+<section class="b brk" data-background-color="#002B8A" data-background-image="images/bg_cover.jpg" data-background-opacity="0.35">
+  <div class="brk-l">
+    <div class="tag">第一節結束｜任務、軌道與通聯</div>
+    <h1>休息 10 分鐘</h1>
+    <div class="line"></div>
+    <p>起來走走，順便和旁邊同學聊聊這三題</p>
+    <div class="brk-timer" data-min="10"><span class="brk-t">10:00</span><button class="brk-go">開始計時</button></div>
+  </div>
+  <div class="brk-r">
+    <h3>想一想・聊一聊</h3>
+    <ol><li><b>Q1</b>福衛八號飛在 561 km，為什麼不飛更低（更清楚）或更高（看更廣）？</li><li><b>Q2</b>同一個地面站，一天能和低軌衛星聯絡幾次？每次為什麼只有幾分鐘？</li><li><b>Q3</b>衛星計畫三大部分（空中・發射・地面）中，哪一部分最常被一般人忽略？</li></ol>
+  </div>
+  <aside class="notes">第一節結束。按「開始計時」倒數 10 分鐘；休息回來可請 1–2 位同學分享討論結果。</aside>
+</section>
+
 <!-- ================= Part 2 ================= -->
 <!-- 15 章節 -->
 <section class="b" data-background-color="#002B8A" data-background-image="images/bg_ground.jpg" data-background-opacity="0.6">
@@ -604,7 +620,22 @@
   </div>
   <div class="callout blue" style="margin-top:30px">部署完成：高度 550 km、傾角 24°、繞地一圈約 97 分鐘。資料已納入中央氣象局數值天氣預報，120 小時颱風路徑預報誤差改善 7%。</div>
   <div class="src">資料來源：衛星地面操控系統於衛星任務之應用</div>
-  <aside class="notes">休息 10 分鐘。</aside>
+</section>
+
+<!-- 第二節 休息與討論 -->
+<section class="b brk" data-background-color="#002B8A" data-background-image="images/bg_cover.jpg" data-background-opacity="0.35">
+  <div class="brk-l">
+    <div class="tag">第二節結束｜地面系統、TT&amp;C 與發射初期</div>
+    <h1>休息 10 分鐘</h1>
+    <div class="line"></div>
+    <p>起來走走，順便和旁邊同學聊聊這三題</p>
+    <div class="brk-timer" data-min="10"><span class="brk-t">10:00</span><button class="brk-go">開始計時</button></div>
+  </div>
+  <div class="brk-r">
+    <h3>想一想・聊一聊</h3>
+    <ol><li><b>Q1</b>只有台灣的地面站夠用嗎？什麼時候需要海外站？</li><li><b>Q2</b>一次通聯只有幾分鐘，如果你是操作員，最先要看什麼、做什麼？</li><li><b>Q3</b>發射後第一次接觸抓不到衛星，可能是哪些原因？下一步怎麼辦？</li></ol>
+  </div>
+  <aside class="notes">第二節結束。按「開始計時」倒數 10 分鐘；休息回來可請 1–2 位同學分享討論結果。</aside>
 </section>
 
 <!-- ================= Part 4 ================= -->
@@ -1184,6 +1215,22 @@
   </div>
 </section>
 
+<!-- 第三節 綜合討論 -->
+<section class="b brk" data-background-color="#002B8A" data-background-image="images/bg_cover.jpg" data-background-opacity="0.35">
+  <div class="brk-l">
+    <div class="tag">第三節結束｜次系統、異常處理、酬載與趨勢</div>
+    <h1>綜合討論<br>Q&amp;A</h1>
+    <div class="line"></div>
+    <p>今天的內容，還有哪裡想再問？</p>
+    
+  </div>
+  <div class="brk-r">
+    <h3>想一想・聊一聊</h3>
+    <ol><li><b>Q1</b>衛星的「自動保護」和地面的「人工判斷」，該怎麼分工？</li><li><b>Q2</b>如果由你設計一顆立方衛星，哪一個操作考量要最先寫進需求？</li><li><b>Q3</b>今天最想再深入的是哪個主題？任何問題都歡迎提出。</li></ol>
+  </div>
+  <aside class="notes">第三節結束：開放提問與綜合討論，之後進入致謝頁。</aside>
+</section>
+
 <!-- 56 謝謝 -->
 <section class="b" data-background-color="#002B8A" data-background-image="images/bg_cover.jpg" data-background-opacity="0.6">
   <div class="cover" style="top:300px">
@@ -1313,6 +1360,17 @@ document.querySelectorAll('#slide-viz .viz-range').forEach(r => r.addEventListen
   sec.querySelector('.after').style.clipPath = 'inset(0 ' + (100 - v) + '% 0 0)';
   sec.querySelector('.divider').style.left = v + '%';
 }));
+</script>
+<script>
+document.querySelectorAll('.brk-timer').forEach(function(box){
+  var t=box.querySelector('.brk-t'),b=box.querySelector('.brk-go'),id=null,left=+box.dataset.min*60;
+  function show(){t.textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');}
+  b.addEventListener('click',function(){
+    if(id){clearInterval(id);id=null;left=+box.dataset.min*60;show();b.textContent='開始計時';box.classList.remove('run','done');return;}
+    box.classList.add('run');b.textContent='重設';
+    id=setInterval(function(){left--;show();if(left<=0){clearInterval(id);id=null;box.classList.add('done');t.textContent='回來上課囉';b.textContent='重設';left=+box.dataset.min*60;}},1000);
+  });
+});
 </script>
 </body>
 </html>
