@@ -291,3 +291,20 @@ table.tb.sm td:first-child { white-space: nowrap; width: 1%; }
 .reveal section.w .socc-photo img { height: 320px; width: auto; margin: 0; border-radius: 12px; box-shadow: 0 6px 18px rgba(0,43,138,.18); }
 .reveal section.w .socc-photo .cap { flex: 1; font-size: 21px; line-height: 1.5; color: #333; border-left: 6px solid var(--orange); padding: 6px 0 6px 18px; display: flex; flex-direction: column; justify-content: center; }
 .reveal section.w .socc-photo .cap b { display: block; font-size: 25px; color: var(--tasa); margin-bottom: 8px; }
+
+/* p22 BPSK 面板（資訊圖表頁上的浮層） */
+.reveal section.info .bpsk-pop { position: absolute; left: 50px; top: 120px; width: 1500px; min-height: 680px; box-sizing: border-box; padding: 18px 28px; background: #fff; border: 3px solid var(--tasa); border-radius: 16px; box-shadow: 0 10px 30px rgba(0,43,138,.22); text-align: left; font-size: 20px; line-height: 1.45; color: #222; }
+.reveal section.info .bpsk-pop h4 { margin: 0 0 2px; font-size: 30px; font-weight: 800; color: var(--tasa); text-transform: none; }
+.reveal section.info .bpsk-pop .bp-sub { font-size: 19px; color: #555; }
+.reveal section.info .bpsk-pop .bp-top { display: grid; grid-template-columns: 860px 1fr; gap: 24px; align-items: start; margin-top: 10px; }
+.reveal section.info .bpsk-pop svg { display: block; width: 100%; height: auto; }
+.reveal section.info .bpsk-pop .bp-cap { font-size: 19px; color: #333; margin-top: 4px; }
+.reveal section.info .bpsk-pop .bp-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-top: 14px; font-size: 20px; }
+.reveal section.info .bpsk-pop .bp-3 > div { padding: 10px 14px; background: #f5f8fe; border-top: 5px solid var(--tasa); border-radius: 10px; }
+.reveal section.info .bpsk-pop .bp-3 > div > b:first-child { display: block; font-size: 22px; color: var(--tasa); margin-bottom: 2px; }
+.reveal section.info .bpsk-pop .bp-3 > div.ops { background: #fff6e5; border-top-color: var(--orange); }
+.reveal section.info .bpsk-pop .bp-3 > div.ops > b:first-child { color: #c77e00; }
+.reveal section.info .bpsk-pop .bp-3 span { display: block; margin-top: 6px; font-size: 18px; font-weight: 700; color: var(--tasa); }
+.reveal section.info .bpsk-pop .bp-3 > div.p8 { border-top-color: #c77e00; }
+.reveal section.info .bpsk-pop .bp-3 > div.p8 > b:first-child, .reveal section.info .bpsk-pop .bp-3 > div.p8 span { color: #c77e00; }
+.reveal section.info .bpsk-pop .bp-src { margin-top: 8px; font-size: 15px; color: #888; }
