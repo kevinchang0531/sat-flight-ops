@@ -1204,7 +1204,7 @@
 <!-- 47 GTM -->
 <section class="w">
   <h2>科學酬載的操作限制：GTM 伽瑪射線監測儀</h2>
-  <div class="sub">FS-8B 搭載的清華大學科學酬載，監測 30 keV – 2 MeV 的伽瑪射線暴</div>
+  <div class="sub">GTM（Gamma-ray Transients Monitor）：FS-8B 搭載的清華大學科學酬載，監測 30 keV – 2 MeV 的伽瑪射線暴</div>
   <div class="g4" style="margin-top:20px">
     <div class="c t"><h3>只在日蝕</h3>避開日照期操作</div>
     <div class="c t o"><h3>≤ 36%</h3>duty cycle 上限</div>
@@ -1216,7 +1216,7 @@
     <div class="c"><b>資料等級</b><br>Lv.0 原始 → Lv.1 校正 → Lv.2 快速 → Lv.3 精煉</div>
   </div>
   <div class="callout" style="margin-top:22px">學到什麼：酬載團隊提出的「約束條件」，最後都要變成操控中心排程規則。</div>
-  <div class="band grb fragment fade-up">
+  <div class="band grb fragment fade-in-then-out">
     <h4>「監測 30 keV – 2 MeV 的伽瑪射線暴」是什麼意思？</h4>
     <div class="orb-sub">eV（電子伏特）＝光子的能量；k＝千、M＝百萬。GTM 看的光子，每顆能量是可見光的 1 萬～100 萬倍</div>
     <svg viewBox="0 0 1400 190" aria-label="光子能量尺">
@@ -1238,8 +1238,28 @@
       <div class="ops"><b>跟操作限制的關係</b>SAA 與極區的高能粒子也會打亮晶體，造成假訊號，所以要避開；只在日蝕期、duty cycle ≤ 36%，每年預估約抓到 <b>50 個</b> GRB。也順便監測太陽閃焰、磁星爆發等。</div>
     </div>
   </div>
-  <div class="src">資料來源：GTM on board Formosat-8B（能量尺為物理通則）</div>
-  <aside class="notes">按一下出現伽瑪射線暴解說。eV 是光子能量單位：一個電子通過 1 伏特電壓得到的能量；可見光約 2–3 eV，醫療 X 光約數十 keV，GTM 的 30 keV–2 MeV 橫跨硬 X 光到伽瑪射線。這些光子穿不過大氣，所以只能在太空觀測。GRB 持續毫秒到數百秒，時間與方向不可預測，在天空均勻分布（GTM 教材 p.5–7）；短暴與中子星合併、重力波、千新星有關，長暴與大質量恆星塌縮、極超新星有關。偵測器為 GAGG 閃爍晶體＋Hamamatsu SiPM，一個 GTM 單元 4 模組 64 通道，Master/Slave 兩單元裝在不同面以定位（p.4、p.14）。其他目標：磁星爆發、太陽閃焰、蟹狀星雲與天鵝座 X-1 長期監測（p.11）。</aside>
+  <div class="band gtmop fragment fade-up">
+    <h4>GTM＝Gamma-ray Transients Monitor：伽瑪射線「暫態」監測儀怎麼運作？</h4>
+    <div class="orb-sub">「暫態」＝突然出現、很快消失的天體事件；GTM 不用指向特定目標（不要求衛星姿態），一開機就看整片天空，抓住那幾秒的爆發</div>
+    <div class="gt-3">
+      <div><div class="tg">① 長什麼樣</div>
+        <p>兩個單元：<b>Master</b>、<b>Slave</b> 裝在衛星不同面，每個約 <b>1 kg</b></p>
+        <p>每單元 4 個感測模組、64 通道：GAGG 晶體＋SiPM</p>
+        <p>讀出電路一片板子，約 <b>3 W</b>、無主動控溫；軌道平均約 <b>1.08 W</b>（上限 1.8 W）</p></div>
+      <div><div class="tg">② 怎麼開關機</div>
+        <p class="st"><em>開機前</em>確認 ±Y 面板溫度在 -10～+40℃</p>
+        <p class="st"><em>開機</em>衛星電腦開 GTM（A 或 B 側）→ 校時 → 送 8 道設定指令 → 每 10 秒送衛星位置姿態</p>
+        <p class="st"><em>關機</em>先送 5 道設定指令，把約 52 V 高壓降到 0，<b>再斷電</b></p></div>
+      <div><div class="tg">③ 誰跟誰合作</div>
+        <p class="st"><em>TASA</em>每週一、三、五提供 TLE 軌道根數；每週兩次星曆</p>
+        <p class="st"><em>清大</em>每週一、四 17:00 前上傳 GTM 排程（MTL）與指令程序（PRC）</p>
+        <p class="st"><em>TASA</em>回覆確認、排進操控中心排程；收到科學資料與健康資料（SOH）後轉給清大</p></div>
+    </div>
+    <div class="gt-flow"><b>清大科學資料中心找 GRB</b>
+      <span>Lv.0 原始</span><i>→</i><span>解碼：事件時間、位置、姿態</span><i>→</i><span>能量校正：用同位素建立「讀值→能量」表</span><i>→</i><span>觸發：8 個偵測器各自在 1 毫秒～10 秒時間格找「突然變多」，誤報率 &lt; 千分之一</span><i>→</i><span>定位、發布 Lv.2 快速／Lv.3 精煉</span></div>
+  </div>
+    <div class="src">資料來源：GTM on board Formosat-8B（能量尺為物理通則）</div>
+  <aside class="notes">按一下出現伽瑪射線暴解說。eV 是光子能量單位：一個電子通過 1 伏特電壓得到的能量；可見光約 2–3 eV，醫療 X 光約數十 keV，GTM 的 30 keV–2 MeV 橫跨硬 X 光到伽瑪射線。這些光子穿不過大氣，所以只能在太空觀測。GRB 持續毫秒到數百秒，時間與方向不可預測，在天空均勻分布（GTM 教材 p.5–7）；短暴與中子星合併、重力波、千新星有關，長暴與大質量恆星塌縮、極超新星有關。偵測器為 GAGG 閃爍晶體＋Hamamatsu SiPM，一個 GTM 單元 4 模組 64 通道，Master/Slave 兩單元裝在不同面以定位（p.4、p.14）。其他目標：磁星爆發、太陽閃焰、蟹狀星雲與天鵝座 X-1 長期監測（p.11）。按第二下出現 GTM 運作面板：全名 Gamma-ray Transients Monitor，「暫態」指突發、短暫的事件；GTM 不要求衛星姿態。硬體：Master／Slave 兩單元各約 1 kg，讀出板約 3 W 無主動控溫，軌道平均約 1.08 W 低於 1.8 W 上限（p.15、16、20）。開關機程序（p.21–22）：開機前確認 ±Y 面板溫度；開機後 CMD-UTC 校時一次、CMD-CFG 8 道、CMD-SAD 每 10 秒送輔助資料；關機前 5 道 CMD-CFG 讓約 52 V 高壓降到 0 再斷電——高壓先降是保護 SiPM。TASA 與清大分工（p.25）：TASA 一三五給 TLE、每週兩次星曆；清大週一、週四 17:00 前上傳 MTL 與 PRC，TASA 發 ASR 確認，再提供 VC3 科學資料與 SOH。資料處理（p.27–37）：解碼、同位素能量校正、觸發演算法（多種時間格、8 個偵測器各自搜尋、背景 Poisson 誤報率 &lt; 1e-3）、定位。</aside>
 </section>
 
 <!-- 48 INFO12 -->
