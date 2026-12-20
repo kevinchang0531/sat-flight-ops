@@ -350,3 +350,18 @@ table.tb.sm td:first-child { white-space: nowrap; width: 1%; }
 .reveal section.w .cdm-3 > div.cmp { background: #e9f6ee; border-left-color: #1C9F47; }
 .reveal section.w .cdm-3 b:first-child { display: block; color: #c77e00; }
 .reveal section.w .cdm-3 > div.cmp b:first-child { color: #1C9F47; }
+
+/* p43 福衛家族備援對照 */
+.reveal section.w .band.fsred { min-height: 600px; }
+.reveal section.w .rd-g { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px 20px; margin-top: 12px; }
+.reveal section.w .rd-g > div { padding: 10px 16px; border-radius: 12px; border-left: 8px solid #1C9F47; background: #eef8f1; font-size: 21px; line-height: 1.45; }
+.reveal section.w .rd-g > div.n { border-left-color: var(--red); background: #fff1f1; }
+.reveal section.w .rd-g > div.na { border-left-color: #9aa6c4; background: #f3f5f9; }
+.reveal section.w .rd-g > div.me { box-shadow: 0 0 0 3px var(--tasa) inset; }
+.reveal section.w .rd-g .tg { font-size: 28px; font-weight: 800; color: var(--tasa); }
+.reveal section.w .rd-g .tg i { font-style: normal; font-size: 17px; font-weight: 400; color: #666; margin-left: 10px; }
+.reveal section.w .rd-g .bd { display: inline-block; margin: 2px 0 2px; padding: 1px 12px; border-radius: 999px; background: #1C9F47; color: #fff; font-size: 17px; font-weight: 700; }
+.reveal section.w .rd-g .bd.no { background: var(--red); }
+.reveal section.w .rd-g .bd.q { background: #8a94ad; }
+.reveal section.w .rd-g p { margin: 4px 0 0 !important; }
+.reveal section.w .rd-g p.ls { font-size: 19px; color: #555; border-top: 1px dashed #c9d2e3; padding-top: 4px; }
